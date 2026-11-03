@@ -1,0 +1,33 @@
+# Implemented components
+
+Dependency-free ES module with small HTML-rendering functions in app.js. All content is local/static; no user HTML is injected.
+
+| Component | Inputs | Use / responsive behavior |
+|---|---|---|
+| CaseStudySection | id, theme, content, bleed | Semantic named regions; subtle or paper; contained or wide media composition |
+| SectionHeading | eyebrow, title, level | Rule and eyebrow; optional serif heading; document order preserved |
+| CaseStudyHero | none | Header, project label, h1, support; navigation wraps on narrow screens |
+| AtAGlance | none; facts data | Overview media and data-driven definition list; stacked on mobile |
+| EditorialSplit | left, right, variant | Dish media/copy; source order maintained when stacked |
+| MediaStage | label, caption, phones, variant | Neutral media or phone group; intro-media and wide variants; accessible image description |
+| PhoneGroup | labels, arrangement | Flexible group with stable 1:2 frame ratio; placeholder labels |
+
+Backlog for later passes: real-media input when assets arrive; comparable-assets interaction only if warranted; optional sticky section navigation. None implemented prematurely.
+
+## Structural review update
+
+Hero subline restored to cream/ivory (#FFF7DC) per user request. At-a-glance and Tanooki opening statements now span the full content container (1120px maximum). Removed onboarding eyebrow and its rule; retained narrative title. Removed temporary section navigation; replacement Semplice navigation awaits URL/details. Cream subline contrast is 3.86:1 on red, superseding the earlier small-text color choice.
+
+Navigation confirmed: Work and About are plain text labels, right-aligned in the hero header. Destinations deferred by user; no fake links or tab stops.
+
+Sticky navigation: header fixed to viewport so it persists beyond the hero. White on transparent over hero; black on current paper token when hero bottom reaches header bottom. Passive scroll listener and resize listener update theme. Section anchors reserve 88px for header clearance. Work/About remain unlinked labels.
+
+Navigation update: background remains transparent over both hero and main content. White-to-black text switching is unchanged.
+
+## Project-wide typography update
+
+Shared type-* classes in typography.css provide Display/H1/H2/H3/Body/Caption/Eyebrow roles independent of semantics. All legacy per-section font-size/line-height/weight declarations removed; layout CSS retains spacing and colors. Temporary type-scale/index.html demonstrates all seven roles.
+
+Navigation identity: user-supplied Profile Picture@2x.png copied unchanged to assets/profile-picture.png; displayed 48×48px, circular, beside SAMUEL BENDRIEM. Decorative empty alt avoids repeating adjacent name. Wordmark retains white Source Sans 3 bold; Work/About color switching unchanged.
+
+Wordmark color correction: SAMUEL BENDRIEM is white over the hero and black over main content, matching navigation. This supersedes the earlier always-white logo exception. Portrait remains unchanged.

@@ -1,0 +1,31 @@
+# Dependencies and generated builds
+node_modules/
+vendor/
+dist/
+build/
+out/
+.next/
+.vite/
+coverage/
+.cache/
+__pycache__/
+*.pyc
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+.npmrc
+
+# OS, editor, and runtime files
+.DS_Store
+*.log
+*.pid
+.idea/
+.vscode/
