@@ -40,3 +40,6 @@ Hero contour experiment: hidden by default, revealed by a radial CSS mask (200px
 
 ## V2 onboarding reference pass
 Onboarding uses CaseStudySection and shared typography, with reusable FlowScreens for the original and A/B placeholder rows. Desktop fan opens once after 1.4 seconds in view; Collapse/Replay controls retain focus and expose expanded state. At 1100px and below the sequence is static, with four columns then two on mobile. Reduced motion starts expanded without transitions. Claude copy and 12-screen count retained for review; editorial refinements and intro changes deferred.
+
+## Feed rough draft
+Feed follows onboarding with a reusable FeedComparison used inline and in a native dialog. Direction buttons update pressed state, schematic imagery and descriptive text. Modal inherits the inline selection, supports Escape, locks background scrolling and returns focus to its opener. Four provisional formats (Photos, Videos, Reels, Lists) follow in a responsive gallery. All visuals are explicitly schematic/placeholders, pending real screens. Earlier v2 white overview and width alignment edits are retained.
