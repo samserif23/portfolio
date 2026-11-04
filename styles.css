@@ -91,3 +91,26 @@
 @media(max-width:900px){.feed-layout{gap:32px;grid-template-columns:1fr 1.2fr}.feed-format-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.feed-layout{grid-template-columns:1fr}.feed-format-grid{gap:24px 16px}.feed-format-phone{border-radius:20px;border-width:3px}.feed-format-phone .type-eyebrow{font-size:9px}.feed-formats{margin-top:64px}.feed-dialog{padding:20px}.feed-dialog-header h2{font-size:24px;line-height:28px}}
 @media(prefers-reduced-motion:reduce){.feed-imagery{transition:none}}
+
+/* Compact inline comparison; retain the larger modal view. */
+#feed{padding-top:40px}
+#feed-title{margin-top:20px;margin-bottom:24px}
+.feed-layout{margin-top:24px}
+.feed-layout .feed-phone{width:230px;margin-inline:auto;border-width:4px;border-radius:28px;padding:16px 10px 12px}
+.feed-layout .feed-switch{margin-top:12px}
+.feed-layout .feed-screen-top,.feed-layout .feed-person,.feed-layout .feed-dish,.feed-layout .feed-conversion,.feed-layout .feed-indicator{font-size:11px;line-height:16px}
+.feed-layout .feed-bottom{font-size:9px;line-height:14px;padding-top:8px}
+.feed-layout .feed-conversion span{padding:6px 3px}
+.feed-layout .feed-imagery{top:48px;bottom:95px}
+.feed-layout [data-feed-state=conversion] .feed-imagery{bottom:180px}
+.feed-layout .feed-indicator{top:48px;right:10px}
+
+/* Find: two directions, with Discovery held constant for comparison. */
+.find-intro{max-width:780px;margin-bottom:40px}
+.find-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.find-pair h3{margin:0 0 24px}.find-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:484px;margin:auto}
+.find-phone{aspect-ratio:9/19.5;border:4px solid #141414;border-radius:28px;background:var(--fill);color:#4a2a18;display:grid;place-items:center;text-align:center;padding:12px}.find-phone small{display:block;margin-top:12px;font-size:9px;letter-spacing:.04em}
+.find-pair figcaption{padding-top:20px;max-width:484px;margin:auto}
+.find-decision{display:grid;grid-template-columns:1fr 1fr;gap:64px;border-top:1px solid var(--rule);margin-top:56px;padding-top:32px}.find-decision h3{margin:0;max-width:440px}.find-decision p:first-child{margin-top:0}
+@media(max-width:900px){.find-comparison,.find-decision{gap:32px}.find-screens{gap:16px}.find-phone{border-radius:20px;border-width:3px}}
+@media(max-width:600px){.find-comparison,.find-decision{grid-template-columns:1fr}.find-comparison{gap:40px}.find-phone .type-eyebrow{font-size:10px}.find-phone small{font-size:8px}.find-decision{margin-top:40px;gap:16px}}

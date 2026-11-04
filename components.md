@@ -43,3 +43,6 @@ Onboarding uses CaseStudySection and shared typography, with reusable FlowScreen
 
 ## Feed rough draft
 Feed follows onboarding with a reusable FeedComparison used inline and in a native dialog. Direction buttons update pressed state, schematic imagery and descriptive text. Modal inherits the inline selection, supports Escape, locks background scrolling and returns focus to its opener. Four provisional formats (Photos, Videos, Reels, Lists) follow in a responsive gallery. All visuals are explicitly schematic/placeholders, pending real screens. Earlier v2 white overview and width alignment edits are retained.
+
+## Find rough draft
+Static two-pair comparison after Feed: Discovery plus discovery-heavy search versus the identical Discovery placeholder plus focused search. Reduced copy describes the exploration, comparative audit and shipped direction. Paired columns stack on mobile. Additional results/map gallery deferred. Feed inline phone sizing is also preserved in this checkpoint.
