@@ -20,3 +20,7 @@ Logo: Source Sans 3 bold (700), downloaded from Google Fonts and served locally 
 New locally served fonts: newsreader-variable.ttf (Google Fonts repository; wght 200–800 and opsz axes), inter-regular.ttf (400), inter-medium.ttf (500), ibm-plex-mono-medium.ttf (500), sourced from Google Fonts. Existing source-sans-3-bold.ttf retained for logo.
 
 Navigation identity: user-supplied Profile Picture@2x.png copied unchanged to assets/profile-picture.png; displayed 48×48px, circular, beside SAMUEL BENDRIEM. Decorative empty alt avoids repeating adjacent name. Wordmark retains white Source Sans 3 bold; Work/About color switching unchanged.
+
+Hero topography: assets/hero-topography.svg is a locally generated decorative vector contour pattern, white strokes displayed at 30% opacity via CSS. Not geographic data. No external asset required.
+
+Topography revised: contour lines extracted from a single smooth synthetic elevation field with hills, valley and saddle transitions, replacing independently nested shapes. Decorative terrain, not an actual geographic location. Opacity remains 30%.

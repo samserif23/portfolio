@@ -55,3 +55,5 @@ Logo: Source Sans 3 bold (700), downloaded from Google Fonts and served locally 
 Wordmark color correction: SAMUEL BENDRIEM is white over the hero and black over main content, matching navigation. This supersedes the earlier always-white logo exception. Portrait remains unchanged.
 
 Hero project mark: Tanooki Labs in title case, Inter medium, 36/44px desktop and 32/40px mobile, ivory #FFF7DC. Dedicated project-mark size/leading tokens; no uppercase eyebrow treatment.
+
+Hero height: minimum 80vh; existing content, spacing and alignment retained. Content may expand beyond this minimum on smaller screens.

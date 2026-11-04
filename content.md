@@ -16,7 +16,7 @@ From shaping an MVP to expanding an established platform, I helped teams questio
 
 ## summary
 
-At Tanooki Labs, I worked with product managers and engineers to turn evolving requirements into coherent product experiences. My work spanned consumer mobile apps and enterprise platforms, combining user-flow exploration with visual design. This case study focuses on Dish, from its MVP direction to a recommendation for onboarding.
+Tanooki Labs is a design and development studio that helps companies build and launch digital products. As a senior product designer, I worked with product managers and engineers to turn evolving requirements into coherent product experiences, ranging from consumer mobile apps to complex enterprise platforms.
 
 ## overview
 
@@ -28,7 +28,7 @@ Working from early requirements and wireframes, I helped shape navigation, refin
 
 ## bridge
 
-The broader engagement included food discovery for Dish and complex contract workflows for Brightlines. Across that work, I balanced thoughtful interactions and visual quality with the practical constraints of fast-moving development teams. This prototype follows the Dish story.
+Across my work, I balanced thoughtful interactions and visual quality with the practical constraints of fast-moving development teams.
 
 ## dish
 
@@ -59,3 +59,5 @@ The decision was ultimately deferred so we could move more quickly into the appâ
 Working narrative: 497 whitespace-separated words. Original full export preserved separately; no original-versus-shortened comparison until refinement.
 
 Review update: removed the Decision deferred / Testing intended subheading and divider; retained the decision-status paragraph as continuous narrative.
+
+Section 02 update: removed the large opening overview paragraph from the page. Retained the section label as its semantic heading and the supporting paragraphs.

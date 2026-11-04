@@ -31,3 +31,9 @@ Shared type-* classes in typography.css provide Display/H1/H2/H3/Body/Caption/Ey
 Navigation identity: user-supplied Profile Picture@2x.png copied unchanged to assets/profile-picture.png; displayed 48×48px, circular, beside SAMUEL BENDRIEM. Decorative empty alt avoids repeating adjacent name. Wordmark retains white Source Sans 3 bold; Work/About color switching unchanged.
 
 Wordmark color correction: SAMUEL BENDRIEM is white over the hero and black over main content, matching navigation. This supersedes the earlier always-white logo exception. Portrait remains unchanged.
+
+Hero scroll control: 48px circular anchor at hero bottom links to #at-a-glance, with accessible label, keyboard focus style and reduced-motion-aware anchor scrolling. Project label bottom spacing increased to 48px.
+
+Removed structural-pass banner. Header contains a Warm background toggle button with aria-pressed state, switching the existing cool/warm tokens; inherits sticky navigation colors.
+
+Hero contour experiment: hidden by default, revealed by a radial CSS mask (200px radius, heavily feathered) positioned by pointer movement, batched with requestAnimationFrame. Uses 60% maximum line opacity. Hides on pointer exit/cancel, scroll, blur; disabled for touch/coarse pointers and reduced motion. No content or link interception.
