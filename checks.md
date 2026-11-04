@@ -17,3 +17,6 @@ Hero subline restored to cream/ivory (#FFF7DC) per user request. At-a-glance and
 ## Project-wide typography update
 
 Typography validation: Newsreader OpenType fvar confirms wght and opsz. Browser confirms all three font families loaded and optical sizing auto. All seven desktop and mobile computed sizes/line heights match requested values. Case study has no horizontal overflow at 390, 768, 1440px; type-scale has no overflow at 390px. JavaScript syntax passes. Hero remains semantic h1 and Dish semantic h2 despite H1 visual styling.
+
+## V2 reference checkpoint
+Validated JS syntax, desktop auto expansion, collapse and Enter-key replay; visually inspected desktop, tablet and 390px static layout. Responsive review reports no horizontal overflow at 1440px and 390px. Reduced-motion behavior implemented but not browser-emulated. Existing navigation and hero preserved.

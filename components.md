@@ -37,3 +37,6 @@ Hero scroll control: 48px circular anchor at hero bottom links to #at-a-glance, 
 Removed structural-pass banner. Header contains a Warm background toggle button with aria-pressed state, switching the existing cool/warm tokens; inherits sticky navigation colors.
 
 Hero contour experiment: hidden by default, revealed by a radial CSS mask (200px radius, heavily feathered) positioned by pointer movement, batched with requestAnimationFrame. Uses 60% maximum line opacity. Hides on pointer exit/cancel, scroll, blur; disabled for touch/coarse pointers and reduced motion. No content or link interception.
+
+## V2 onboarding reference pass
+Onboarding uses CaseStudySection and shared typography, with reusable FlowScreens for the original and A/B placeholder rows. Desktop fan opens once after 1.4 seconds in view; Collapse/Replay controls retain focus and expose expanded state. At 1100px and below the sequence is static, with four columns then two on mobile. Reduced motion starts expanded without transitions. Claude copy and 12-screen count retained for review; editorial refinements and intro changes deferred.
