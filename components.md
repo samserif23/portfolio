@@ -49,3 +49,10 @@ Static two-pair comparison after Feed: Discovery plus discovery-heavy search ver
 
 ## At-a-glance artboard update
 Replaced facts table with supplied headline and verbatim body copy, including bold emphasis and Sprint 0 placeholder wording. Left image bleeds to viewport edge; two neutral blocks remain noninteractive placeholders. Studio description and approximate one-year timeline now appear in hero. Recent Find copy, full-width bands, and refreshed user screen assets retained.
+
+## V3 layout variants
+- AtAGlance: left statement, right Role/Scope/Challenge/Outcome grid; project index below.
+- dish-project: continuous warm surface across intro, onboarding, feed and find.
+- v3-editorial: caption column with supporting content column, stacked on narrow screens.
+- PrototypeViewer: embedded Prototype 1 / Prototype 2 / Approach tabs, horizontal phone rails, keyboard tab selection and responsive tab orientation. No enlargement layer.
+- Original onboarding fan centered; expanded desktop flow uses two rows of six. Existing reduced-motion/static responsive handling retained.

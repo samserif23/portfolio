@@ -20,3 +20,11 @@ Typography validation: Newsreader OpenType fvar confirms wght and opsz. Browser 
 
 ## V2 reference checkpoint
 Validated JS syntax, desktop auto expansion, collapse and Enter-key replay; visually inspected desktop, tablet and 390px static layout. Responsive review reports no horizontal overflow at 1440px and 390px. Reduced-motion behavior implemented but not browser-emulated. Existing navigation and hero preserved.
+
+## V3 layout exploration checkpoint
+- Separate branch `v3-layout-explorations`; preview at http://127.0.0.1:4184/. V2 remains on port 4182.
+- Hero and typography.css preserved; overview retains the existing 48px trial.
+- Desktop overview, centered expanded onboarding flow, embedded prototype viewer and 390px overview/viewer visually inspected. Mobile document width equals viewport width.
+- Prototype tabs verified by click and arrow-key navigation; carousel next/previous state and per-tab position verified.
+- JavaScript syntax and git whitespace checks passed. Full responsive/accessibility audit remains for refinement.
+- Outcome and prototype screen assets remain placeholders. Approach is prospective; decision remains deferred.
