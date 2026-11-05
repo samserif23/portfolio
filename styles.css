@@ -114,3 +114,35 @@
 .find-decision{display:grid;grid-template-columns:1fr 1fr;gap:64px;border-top:1px solid var(--rule);margin-top:56px;padding-top:32px}.find-decision h3{margin:0;max-width:440px}.find-decision p:first-child{margin-top:0}
 @media(max-width:900px){.find-comparison,.find-decision{gap:32px}.find-screens{gap:16px}.find-phone{border-radius:20px;border-width:3px}}
 @media(max-width:600px){.find-comparison,.find-decision{grid-template-columns:1fr}.find-comparison{gap:40px}.find-phone .type-eyebrow{font-size:10px}.find-phone small{font-size:8px}.find-decision{margin-top:40px;gap:16px}}
+
+/* Find color study: dark screen stage and white decision panel. */
+.find-comparison{background:#111;color:#fff;padding:48px 32px;gap:48px}
+.find-comparison figcaption{color:#e2e2e2}
+.find-decision{background:#fff;color:#252521;border-top:0;margin-top:0;padding:48px 32px}
+@media(max-width:600px){.find-comparison{padding:32px 16px;gap:40px}.find-decision{padding:32px 16px}}
+
+/* Full-width Find bands with the shared content gutters. */
+#find{padding:0;background:#fff}
+.find-dark-band{background:#111;color:#fff;padding:64px 0}
+.find-dark-band .section-heading{border-color:#555}
+.find-dark-band .find-comparison{padding:0;background:transparent}
+.find-white-band{background:#fff;color:#252521;padding:48px 0 0}
+.find-white-band .find-decision{padding:0;background:transparent}
+.find-white-band footer{margin-top:48px}
+@media(max-width:600px){.find-dark-band{padding:40px 0}.find-white-band{padding-top:32px}}
+/* Maintain navigation legibility while the dark Find band passes behind it. */
+.hero .site-header.over-content.over-find-dark,.hero .site-header.over-content.over-find-dark .wordmark{color:#fff}
+
+.find-screen-asset{display:block;width:100%;height:auto;align-self:start}
+
+/* At-a-glance composition from the supplied artboard. */
+.glance-editorial{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+#at-a-glance .summary{max-width:none;margin:24px 0 48px}
+.glance-visual{margin-left:calc(-1 * max(32px,(100vw - 1312px)/2))}
+.glance-image-placeholder{min-height:420px;height:calc(100% - 36px);background:#ececee;border:1px solid #dedee0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#626267;padding:24px}
+.glance-image-placeholder p{margin:12px 0 4px}.glance-visual figcaption{padding-left:max(32px,calc((100vw - 1312px)/2))}
+.glance-narrative{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:16px 0 36px}.glance-narrative p{margin:0 0 20px}.glance-narrative p:last-child{margin-bottom:0}
+.glance-placeholder-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}.glance-placeholder-row>div{height:110px;border-radius:8px;background:#b5b0a7}
+.hero-engagement{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:48px;margin-top:32px}.hero-engagement p{margin:0 0 8px}.hero-engagement .type-eyebrow{opacity:.8}
+@media(max-width:800px){.glance-editorial{grid-template-columns:1fr}.glance-image-placeholder{min-height:340px}.glance-narrative{padding-bottom:0}.hero-engagement{gap:24px}}
+@media(max-width:600px){.glance-visual{margin-left:-24px}.glance-visual figcaption{padding-left:24px}.glance-placeholder-row{gap:16px}.glance-placeholder-row>div{height:90px}.hero-engagement{grid-template-columns:1fr;gap:16px}#at-a-glance .summary{margin-bottom:32px}}

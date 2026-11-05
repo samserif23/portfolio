@@ -46,3 +46,6 @@ Feed follows onboarding with a reusable FeedComparison used inline and in a nati
 
 ## Find rough draft
 Static two-pair comparison after Feed: Discovery plus discovery-heavy search versus the identical Discovery placeholder plus focused search. Reduced copy describes the exploration, comparative audit and shipped direction. Paired columns stack on mobile. Additional results/map gallery deferred. Feed inline phone sizing is also preserved in this checkpoint.
+
+## At-a-glance artboard update
+Replaced facts table with supplied headline and verbatim body copy, including bold emphasis and Sprint 0 placeholder wording. Left image bleeds to viewport edge; two neutral blocks remain noninteractive placeholders. Studio description and approximate one-year timeline now appear in hero. Recent Find copy, full-width bands, and refreshed user screen assets retained.
