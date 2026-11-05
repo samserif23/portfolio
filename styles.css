@@ -146,3 +146,38 @@
 .hero-engagement{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:48px;margin-top:32px}.hero-engagement p{margin:0 0 8px}.hero-engagement .type-eyebrow{opacity:.8}
 @media(max-width:800px){.glance-editorial{grid-template-columns:1fr}.glance-image-placeholder{min-height:340px}.glance-narrative{padding-bottom:0}.hero-engagement{gap:24px}}
 @media(max-width:600px){.glance-visual{margin-left:-24px}.glance-visual figcaption{padding-left:24px}.glance-placeholder-row{gap:16px}.glance-placeholder-row>div{height:90px}.hero-engagement{grid-template-columns:1fr;gap:16px}#at-a-glance .summary{margin-bottom:32px}}
+
+/* Full-bleed overview imagery on tablet and mobile. */
+@media(max-width:1100px){
+ .glance-editorial{grid-template-columns:1fr}
+ .glance-visual{margin-inline:-32px}
+ .glance-visual figcaption{padding-inline:32px}
+ .glance-image-placeholder{height:auto;min-height:340px}
+ .glance-narrative{padding-bottom:0}
+}
+@media(max-width:600px){
+ .glance-visual{margin-inline:-24px}
+ .glance-visual figcaption{padding-inline:24px}
+}
+
+/* Optional layout reference: decorative, fixed, and click-through. */
+.grid-toggle{border:1px solid currentColor;border-radius:5px;background:transparent;color:inherit;padding:6px 10px;cursor:pointer;white-space:nowrap;min-height:32px}
+.grid-toggle[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor;background:rgba(128,128,128,.18)}
+.grid-toggle:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.layout-guide{position:fixed;inset:0;z-index:19;pointer-events:none;user-select:none}
+.layout-guide[hidden]{display:none}
+.layout-guide-columns{width:min(1312px,calc(100% - 64px));height:100%;margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;border-inline:1px solid rgba(231,45,139,.8)}
+.layout-guide-columns span{background:rgba(231,45,139,.10);border-inline:1px solid rgba(231,45,139,.24)}
+@media(max-width:1100px){.layout-guide-columns{grid-template-columns:repeat(8,minmax(0,1fr))}.layout-guide-columns span:nth-child(n+9){display:none}}
+@media(max-width:600px){.layout-guide-columns{width:calc(100% - 48px);grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.layout-guide-columns span:nth-child(n+5){display:none}.grid-toggle{padding:4px 8px}}
+
+/* Editorial heading experiment: two-column label/title, left-bleeding rule. */
+.glance-heading{position:relative;display:grid;grid-template-columns:2fr 10fr;gap:24px;padding-top:32px;margin-bottom:48px}
+.glance-heading::before{content:'';position:absolute;top:0;right:0;left:calc(-1 * max(32px,(100vw - 1312px)/2));height:1px;background:var(--rule)}
+.glance-section-label{margin:8px 0 0}
+#at-a-glance .glance-heading .summary{margin:0;min-width:0}
+@media(max-width:800px){.glance-heading{grid-template-columns:1fr;gap:20px;padding-top:24px;margin-bottom:32px}.glance-section-label{margin:0}}
+@media(max-width:600px){.glance-heading::before{left:-24px}}
+
+/* Local 48px heading trial; shared H1 remains unchanged. */
+@media(min-width:601px){#at-a-glance .glance-heading .summary{font-size:48px;line-height:54px}}
