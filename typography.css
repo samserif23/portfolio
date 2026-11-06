@@ -18,3 +18,8 @@ body{font-family:var(--type-body-font);font-size:var(--type-body-size);line-heig
 :root{--type-project-mark-size:36px;--type-project-mark-leading:44px}
 @media(max-width:600px){:root{--type-project-mark-size:32px;--type-project-mark-leading:40px}}
 .hero .project-label{font-family:var(--font-sans);font-size:var(--type-project-mark-size);line-height:var(--type-project-mark-leading);font-weight:500;letter-spacing:normal;text-transform:none;color:var(--cream)}
+
+/* Section headings: shared 48px desktop role, existing 38px mobile scale. */
+:root{--type-section-heading-size:48px;--type-section-heading-leading:54px;--type-section-heading-weight:400}
+.type-section-heading{font-family:var(--font-editorial);font-size:var(--type-section-heading-size);line-height:var(--type-section-heading-leading);font-weight:var(--type-section-heading-weight);letter-spacing:var(--tracking-editorial);font-optical-sizing:auto}
+@media(max-width:600px){:root{--type-section-heading-size:38px;--type-section-heading-leading:44px}}
