@@ -60,7 +60,7 @@
 .flow-phone{aspect-ratio:9/19.5;border:4px solid #141414;border-radius:24px;background:var(--fill);color:var(--label);display:flex;align-items:center;justify-content:center;font:500 9px var(--font-mono)}
 .original-screens{display:contents}
 .original-screens .flow-phone{position:absolute;width:var(--phone);left:calc(75% - var(--phone)/2 + var(--fan)*130px);top:calc(30px + var(--fan)*var(--fan)*26px);transform:rotate(calc(var(--fan)*11deg));transform-origin:50% 100%;opacity:0;visibility:hidden;transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,visibility .6s;transition-delay:calc((11 - var(--i))*25ms)}
-.original-screens .flow-phone:nth-child(-n+3){opacity:1;visibility:visible}.original-screens .flow-phone:nth-child(2){z-index:1}
+.original-screens .flow-phone:is(:nth-child(2),:nth-child(6),:nth-child(11)){opacity:1;visibility:visible}.original-screens .flow-phone:nth-child(6){z-index:1}
 .is-open .original-screens .flow-phone{left:calc(var(--col)*(var(--phone) + var(--gap)));top:calc(var(--row)*(var(--phone-height) + var(--gap)));transform:rotate(0);opacity:1;visibility:visible;transition-delay:calc(var(--i)*35ms)}
 .flow-alternatives{display:flex;flex-direction:column;gap:24px;margin-top:40px;scroll-margin-top:110px}.flow-copy{max-width:640px}.flow-copy h3{margin:0 0 16px}.flow-copy p{margin:0}.flow-screens+.flow-copy{margin-top:24px}.flow-container footer{margin-top:48px}
 @media(min-width:1101px) and (max-width:1376px){.flow-stage{--phone-height:calc((100vw - 232px)/8 * 19.5/9)}}
@@ -288,3 +288,9 @@
 @media print{.review-settings{display:none}}
 
 .v3-meta{border-bottom:1px solid var(--project-rule, #ccc5c0)}
+
+.original-screens .flow-phone.has-screen-asset{border:0;border-radius:0;background:transparent}.has-screen-asset>img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Lift the hero's isolated stacking context, which contains the fixed nav. */
+.hero{z-index:30}
+.hero .site-header.over-content{background:transparent}

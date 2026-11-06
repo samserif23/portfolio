@@ -19,7 +19,7 @@ function EditorialSplit({left,right,variant=''}) {return `<div class="editorial-
 function PhoneGroup({labels,arrangement=''}) {return `<div class="phone-group ${arrangement}">${labels.map(label=>`<div class="phone"><span class="phone-mark" aria-hidden="true">＋</span><span>${label}</span><small>Screen placeholder</small></div>`).join('')}</div>`;}
 const flowColors = ['#FFE3B3','#FFD39A','#FFC27F','#FBB06E','#F69C62','#EE8858','#E3744F','#D46247','#C25241','#AF453E','#9E3B3D','#8C333C','#7C2C3A'];
 function FlowScreens({count,prefix='',offset=0,original=false}) {
- return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} flow screen placeholders">${Array.from({length:count},(_,i)=>`<div class="flow-phone" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===0?-1:i===2?1:0}"><span>[${prefix}${i+1}]</span></div>`).join('')}</div>`;
+ return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} onboarding flow">${Array.from({length:count},(_,i)=>`<div class="flow-phone ${original&&i<12?'has-screen-asset':''}" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===1?-1:i===10?1:0}">${original&&i<12?`<img src="assets/onboarding/${String(i+1).padStart(2,'0')}-screen.png?v=2" alt="Dish original onboarding, step ${i+1}" width="1218" height="2580">`:`<span>[${prefix}${i+1}]</span>`}</div>`).join('')}</div>`;
 }
 function PrototypeViewer() {
  const variants=[{id:'one',title:'Streamlined setup',count:8,prefix:'A',offset:0,text:copy.reasoning},{id:'two',title:'Value before signup',count:5,prefix:'B',offset:8,text:copy.recommendation}];
@@ -109,7 +109,7 @@ function setFlowOpen(open) {
  flowButton.textContent = open ? 'Collapse ↑' : flowPlayed ? 'Replay ↓' : 'See all 12 steps ↓';
  document.querySelector('.flow-count').textContent = open ? '12 of 12 steps' : '3 of 12 steps shown';
  document.querySelector('.flow-next').hidden = !open;
- document.querySelectorAll('.original-screens .flow-phone').forEach((phone,i)=>phone.setAttribute('aria-hidden',String(!open && i>2)));
+ document.querySelectorAll('.original-screens .flow-phone').forEach((phone,i)=>phone.setAttribute('aria-hidden',String(!open && ![1,5,10].includes(i))));
 }
 flowButton.addEventListener('click',()=>{clearTimeout(flowTimer);flowPlayed=true;setFlowOpen(flowButton.getAttribute('aria-expanded')!=='true');});
 function syncFlowMode() {

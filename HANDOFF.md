@@ -1,0 +1,51 @@
+# Tanooki portfolio — v3 handoff
+
+## Workspace and versions
+- Work in this folder: tanooki-v3, branch `v3-layout-explorations`.
+- Private GitHub: https://github.com/samserif23/tanooki-site (origin).
+- Other preserved branches: `v1-original`, `v2-narrative-onboarding`. Do not modify these for v3 work.
+- This is a Git worktree; its shared repository is in the sibling `tanooki-structural-pass` folder. Preserve both folders.
+- Local v3 preview: http://127.0.0.1:4184/ . If stopped, run `python3 -m http.server 4184 --bind 127.0.0.1` here.
+- Plain HTML/CSS/JS, no build dependencies: app.js renders content, styles.css handles layouts, typography.css holds shared type tokens, index.html has cache versions. Increment query versions when updating cached files.
+- Parent sources/ is read-only synced reference material.
+
+## User preferences
+- Preserve reusable components and concise shared typography. Plan substantial redesigns first; execute small requested edits directly.
+- Be concise and usage-conscious. No unsolicited redesign or full audit on each small edit.
+- User prefers transparent fixed navigation. Keep it ABOVE phone imagery. Hero's isolated stacking context now has z-index:30; do not restore an opaque header background.
+- Commit/push at requested checkpoints. Editing local files alone does not update GitHub.
+
+## Current design
+- Hero remains red with original copy, navigation and decorative cursor pattern.
+- At a glance: headline left, 2x2 Role/Scope/Challenge/Outcome grid begins at desktop column 6. Bottom border on metadata. Outcome still placeholder.
+- Dish project is one continuous warm background (#efeae7).
+- Desktop guide: 12 columns, 24px gutters, max content 1312px. Text blocks generally start at column 6. Tablet/mobile responsive layouts retained; full audit later.
+- H2 section headings: Across four products / Discovering food use shared `type-section-heading` 48px/54px (38/44 mobile), no local size override.
+- H3 subsection headings: Twelve steps / A feed that shows / Room to browse use `type-h2` 40px/46px (30/36 mobile).
+- H5 paragraph headings: My contribution / Earn trust / Make room for discovery / One feed system / Give search a distinct purpose use `type-h3` 28px/36px (24/31 mobile). These semantic levels are explicitly user requested.
+- My contribution and Give search headings sit directly above their supporting copy.
+- Full content-width dividers above Twelve steps, A feed that shows, Room to browse. No divider above One feed system. Dish/Feed and Dish/Find eyebrow labels removed.
+- Settings dropdown: Grid, Type Labels, Dish Sub-navigation. Sub-navigation hidden by default. Type Labels default off, annotate headings and prototype tab titles; hover gives token/font metrics; amber marks overrides. Grid persists in localStorage. Dropdown closes outside/Escape.
+
+## Onboarding
+- Twelve original screens in assets/onboarding/01-screen.png through 12-screen.png.
+- Collapsed fan shows sequence positions 2,6,11 left-to-right; 6 in front. Expanded keeps natural 1–12 order in two rows of six desktop. Existing auto expansion/collapse and responsive static grid retained.
+- Source folder: /Users/samuelbendriem/Desktop/Portfolio/portfolio-prototype-codex/dishAssets/Onboarding V3/
+- Mapping: unnumbered `1218 × 2580 PNG.png` =>01; suffixes -1 through -8 =>02–09. `1218 × 2580 PNG · display 406 × 860-9.png`, -10, -11 =>10–12.
+- Last three actual dimensions 812x1720; earlier 1218x2580, same aspect ratio. Images use object-fit:contain, already include phone borders, no added CSS border on real assets.
+- Embedded tabs, not modal: Streamlined setup / Value before signup / What I would test. No repeated titles in panels. Prototype image sequences remain placeholders.
+- Intro sentence beginning After prototyping is above viewer before I recommended. Deferred-decision paragraph is below viewer. Testing is proposed, not conducted. Decision remains deferred.
+
+## Other content and future plans
+- Feed before/after interactive schematic and modal remain placeholders. Four-format gallery remains placeholders.
+- Find uses real assets in assets/find. Requested direction vs Shipped direction.
+- Brightlines is the correct future project name. No fabricated outcome metrics.
+- Existing homepage sam-serif.com uses Flywheel/WordPress/Semplice and should remain. Preferred future case-study URL sam-serif.com/tanooki. External host + proxy is an option to investigate, not implemented.
+- User has Vercel account; hosting/preview deployment deferred. Repo is private; site is NOT deployed publicly.
+- GitHub CLI used from /tmp/tanooki-gh/gh_2.103.3_macOS_arm64/bin/gh; may disappear after cleanup. Account samserif23. Git push authentication configured. Never print credentials.
+
+## Validation and status
+- Recent image and navigation changes passed node --check app.js and git diff --check. Full visual QA of latest images is still pending; user is reviewing their sharpness.
+- Settings toggles previously verified in browser. Earlier desktop/mobile v3 pass verified tabs and carousel.
+- CSS contains incremental overrides; avoid broad cleanup until requested.
+- This handoff and latest image/navigation changes are being committed and pushed as the chat transition checkpoint.
