@@ -49,3 +49,20 @@
 - Settings toggles previously verified in browser. Earlier desktop/mobile v3 pass verified tabs and carousel.
 - CSS contains incremental overrides; avoid broad cleanup until requested.
 - This handoff and latest image/navigation changes are being committed and pushed as the chat transition checkpoint.
+
+## Next design pass
+- User approved planning navigation hide-on-scroll-down / reveal-on-scroll-up for the next pass; preserve transparency. Not implemented yet.
+- Duplicate annotations: no wireframe markers, red conversion markers, green visual markers. 1 compares visible conversion actions with visual overflow menu; 2 tracks avatar placement. Third marker deferred until user supplies a reel screen.
+
+- Latest navigation preference supersedes transparency: solid red over the hero and warm Dish background over content, retaining hide-down/reveal-up behavior.
+
+## November 11 checkpoint (supersedes earlier design/status notes)
+- Streamlined setup uses original screens 1,2,3,7,9,10,11,12. Shared onboarding/desktop tab styling; panels reserve the tallest panel height. Tabs are scoped per viewer.
+- Feed assets now live in assets/feed. Revised Feed is default; Settings > Original feed layout toggles the earlier version. Revised comparison has two floating controls, Conversion-first / Visual-first, paired photo/reel screens, red/green numbered markers, and three explanatory columns beneath. Wireframes retained as assets/original-view option.
+- Shared chapter spacing token: 64px desktop / 48px mobile; divider rhythm 2 units before, 1 after. Dividers are 2px dotted. Search phone gallery matches Feed widths, with 64px between stacked pairs.
+- Navigation hides downward and returns upward. Solid red over hero, warm neutral over Dish, white over Brightlines. This supersedes the old transparency preference.
+- Brightlines is a white section after Dish, linked in project index. Intro, Contracts, Mobile h5 + four phone placeholders, Status. Notion source 2aa8e0ad6be88051bc44f60af5a6cc35 has conflicting testing claims; implementation uses cautious untested language.
+- Contract assets: assets/brightlines/contracts; source Desktop/Portfolio/portfolio-prototype-codex/brightlinesAssets/contracts. Main viewer has Existing workflow / New listing / New detail page.
+- Sandbox at page end has full-width Original/Updated images and controls below. Updated first contract card opens detail; Contracts breadcrumb returns. Percentage hotspots resize with images. Pulse indicators are 16.2px, full opacity, aligned horizontally in blue gutter. Live prototype button is a disabled placeholder. Original expansion not wired yet.
+- Outstanding: investigate onboarding auto-expansion page jumps; comprehensive mobile QA; replace mobile/status placeholders and reconcile copy; broader module extraction is still incremental. No deployment requested.
+- This checkpoint passes node --check app.js and git diff --check. Earlier UI verification confirmed stable onboarding tab height, independent feed layout toggle, and navigation hide/reveal. Later sandbox interactions have not had a comprehensive browser QA pass.

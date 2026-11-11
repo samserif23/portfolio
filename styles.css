@@ -274,8 +274,8 @@
 
 /* Chapter rules span the shared content container, including the left column. */
 #onboarding-title,#feed-title,#find-title{border-top:0;padding-top:0}
-.flow-intro{border-top:1px solid var(--project-rule);padding-top:24px}
-#feed>.flow-container,#find>.find-dark-band>.flow-container{border-top:1px solid var(--project-rule);padding-top:24px}
+.flow-intro{border-top:2px dotted var(--project-rule);padding-top:24px}
+#feed>.flow-container,#find>.find-dark-band>.flow-container{border-top:2px dotted var(--project-rule);padding-top:24px}
 
 .review-settings{position:relative}
 .settings-panel{position:absolute;right:0;top:calc(100% + 12px);width:260px;max-width:calc(100vw - 48px);padding:8px;background:#fff;color:#252521;border:1px solid #ccc5c0;border-radius:8px;box-shadow:0 8px 24px #0002;z-index:100}
@@ -289,8 +289,218 @@
 
 .v3-meta{border-bottom:1px solid var(--project-rule, #ccc5c0)}
 
-.original-screens .flow-phone.has-screen-asset{border:0;border-radius:0;background:transparent}.has-screen-asset>img{display:block;width:100%;height:100%;object-fit:contain}
+.flow-phone.has-screen-asset{border:0;border-radius:0;background:transparent}.has-screen-asset>img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* Lift the hero's isolated stacking context, which contains the fixed nav. */
 .hero{z-index:30}
 .hero .site-header.over-content{background:transparent}
+
+.feed-format-image{display:block;width:100%;height:auto}
+
+.feed-visual-image{display:block;width:100%;height:auto}
+[data-feed-state=visual] .feed-phone,[data-feed-state=visual] .feed-placeholder-note,[data-feed-state=conversion] .feed-visual-image{display:none}
+
+.feed-wireframe-image{display:none;width:100%;height:auto}
+[data-feed-state=wireframe] .feed-wireframe-image{display:block}
+[data-feed-state=wireframe] .feed-phone,[data-feed-state=wireframe] .feed-visual-image,[data-feed-state=wireframe] .feed-placeholder-note{display:none}
+
+.feed-conversion-image{display:none;width:100%;height:auto}
+[data-feed-state=conversion] .feed-conversion-image{display:block}
+
+/* Match Search pairs to the four-format phone gallery. */
+.find-comparison,.find-screens{gap:32px}
+.find-screens{max-width:none}
+@media(max-width:900px){.find-comparison{grid-template-columns:1fr}}
+@media(max-width:600px){.find-comparison{gap:40px}.find-screens{gap:16px}}
+
+/* Contribution-to-onboarding spacing: two parts above, one below the divider. */
+#dish{padding-bottom:64px}
+#dish .contribution-row{margin-bottom:0}
+#dish .contribution-row p:last-child{margin-bottom:0}
+#onboarding{padding-top:64px}
+#onboarding .flow-intro{padding-top:64px}
+@media(max-width:600px){#dish{padding-bottom:48px}#onboarding{padding-top:48px}#onboarding .flow-intro{padding-top:48px}}
+
+.feed-duplicate{margin-top:96px}
+
+@media(min-width:601px){.feed-duplicate .feed-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.feed-duplicate .feed-layout>div:first-child{grid-column:1}.feed-duplicate .feed-layout>.feed-story{grid-column:2}}
+
+/* Floating direction selector: roughly 2.5 of the page's 12 columns. */
+.feed-comparison-floating{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,5.5fr);column-gap:24px;max-width:none;align-items:start}
+.feed-comparison-floating>:is(img,.annotated-phone){grid-column:2;grid-row:1;max-width:370px;justify-self:center}
+.feed-comparison-floating .feed-switch{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:0;margin:0;padding:0;border:0;border-radius:0;max-width:none;width:100%;align-self:center}
+.feed-comparison-floating .feed-switch button{flex:none;display:flex;flex-direction:column;gap:8px;text-align:left;padding:24px 20px;border:1px solid var(--project-rule);border-radius:0;background:transparent;color:var(--ink)}
+.feed-comparison-floating .feed-switch button[aria-pressed=true]{background:radial-gradient(ellipse at top left,#efc7bd,transparent 90%);border-color:var(--project-accent);color:var(--ink)}
+.feed-comparison-floating .feed-switch .type-h3{font-size:24px;line-height:1.2;overflow-wrap:break-word}
+.feed-comparison-floating .feed-switch .type-caption{color:var(--muted)}
+.feed-comparison-floating .feed-state-note{grid-column:2;max-width:370px;justify-self:center}
+.feed-duplicate .feed-explore{margin-left:calc(31.25% + 12px);width:calc(68.75% - 12px)}
+@media(max-width:900px){.feed-comparison-floating .feed-switch button{padding:16px 12px}.feed-comparison-floating .feed-switch .type-h3{font-size:18px}}
+@media(max-width:600px){.feed-comparison-floating{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:16px}.feed-duplicate .feed-explore{margin-inline:auto;width:auto}}
+
+.feed-comparison-floating .feed-switch button+button{margin-top:-1px}
+.feed-comparison-floating .feed-switch button[aria-pressed=true]{position:relative;z-index:1}
+
+.feed-duplicate .feed-state-note,.feed-duplicate .feed-explore{display:none}
+
+.annotated-phone{position:relative;width:100%}
+.annotated-phone-image{display:block;width:100%;height:auto}
+.phone-annotation{position:absolute;left:var(--annotation-x);top:var(--annotation-y);transform:translate(-50%,-50%);width:30px;height:30px;display:grid;place-items:center;border:2px solid white;border-radius:50%;background:var(--project-accent);color:white;font:600 13px/1 var(--font-sans);box-shadow:0 2px 8px #0004;pointer-events:none}
+.phone-annotation::before{content:"";position:absolute;inset:-3px;border:2px solid var(--project-accent);border-radius:50%;animation:annotation-pulse 2.4s ease-out infinite;animation-delay:var(--annotation-delay)}
+@keyframes annotation-pulse{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.phone-annotation::before{animation:none}}
+
+.feed-duplicate-intro h3{margin:0 0 24px}
+.feed-duplicate-intro p{margin:0}
+.feed-duplicate .feed-layout{margin-top:64px}
+.feed-duplicate .feed-story>h5:first-child{margin-top:0}
+@media(min-width:1101px){.feed-duplicate-intro{margin-left:calc((100% + 24px) * 5 / 12)}}
+@media(max-width:600px){.feed-duplicate .feed-layout{margin-top:40px}}
+
+.feed-conversion-image.annotated-phone{--annotation-color:#c33b28}
+.feed-visual-image.annotated-phone{--annotation-color:#267344}
+.phone-annotation{background:var(--annotation-color,var(--project-accent))}
+.phone-annotation::before{border-color:var(--annotation-color,var(--project-accent))}
+
+/* Shared chapter rhythm: 2 units before the divider, 1 after. */
+:root{--chapter-space:64px}
+#dish,#onboarding,#feed{padding-bottom:var(--chapter-space)}
+#onboarding,#feed,#find>.find-dark-band{padding-top:var(--chapter-space)}
+#onboarding .flow-intro,#feed>.flow-container,#find>.find-dark-band>.flow-container{padding-top:var(--chapter-space)}
+#feed-title,#find-title{margin-top:0}
+.decision-after-viewer,.decision-after-viewer p:last-child,.feed-format-grid figcaption p:last-child{margin-bottom:0}
+@media(max-width:600px){:root{--chapter-space:48px}}
+
+/* Duplicate experiment: paired phones with a gentle stagger. */
+.feed-duplicate .feed-comparison-floating{grid-template-columns:minmax(0,2.5fr) minmax(0,2.75fr) minmax(0,2.75fr);column-gap:16px}
+.feed-duplicate .feed-comparison-floating>.feed-reel-companion{display:block;grid-column:3;grid-row:1;width:100%;height:auto;margin-top:48px}
+.feed-duplicate .feed-comparison-floating .feed-switch{align-self:center}
+@media(max-width:900px){.feed-duplicate .feed-comparison-floating{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-duplicate .feed-comparison-floating .feed-switch{grid-column:1 / -1;grid-row:1;margin-bottom:24px}.feed-duplicate .feed-comparison-floating>.annotated-phone{grid-column:1;grid-row:2}.feed-duplicate .feed-comparison-floating>.feed-reel-companion{grid-column:2;grid-row:2;margin-top:32px}}
+
+.feed-reel-companion{--annotation-color:#267344}
+
+/* Duplicate annotation notes sit beneath the phone comparison. */
+.feed-duplicate .feed-layout{grid-template-columns:minmax(0,1fr);row-gap:40px}
+.feed-duplicate .feed-layout>div:first-child,.feed-duplicate .feed-layout>.feed-story{grid-column:1}
+.feed-duplicate .feed-comparison-floating{grid-template-columns:minmax(0,2.5fr) minmax(0,4.75fr) minmax(0,4.75fr);column-gap:24px}
+.feed-duplicate .feed-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;counter-reset:feed-annotation;padding:0;margin:0;border-top:1px solid var(--project-rule);border-bottom:1px solid var(--project-rule)}
+.feed-duplicate .feed-notes li{counter-increment:feed-annotation;margin:0;padding:24px 32px}
+.feed-duplicate .feed-notes li+li{border-left:1px solid var(--project-rule)}
+.feed-duplicate .feed-notes li::before{content:counter(feed-annotation,decimal-leading-zero);display:block;margin-bottom:16px;font:500 13px/1.4 var(--font-mono);color:var(--project-accent)}
+@media(max-width:900px){.feed-duplicate .feed-comparison-floating{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feed-duplicate .feed-notes{grid-template-columns:1fr}.feed-duplicate .feed-notes li{padding:24px 0}.feed-duplicate .feed-notes li+li{border-left:0;border-top:1px solid var(--project-rule)}}
+
+/* Keep the smaller reel close to the primary phone. */
+.feed-duplicate .feed-comparison-floating>.feed-reel-companion{width:80%;max-width:296px;justify-self:start}
+@media(min-width:901px){.feed-duplicate .feed-comparison-floating>.annotated-phone:not(.feed-reel-companion){justify-self:end}}
+
+[data-feed-state=wireframe] .feed-reel-companion .phone-annotation{display:none}
+[data-feed-state=conversion] .feed-reel-companion{--annotation-color:#c33b28}
+[data-feed-state=conversion] .feed-reel-companion .phone-annotation{top:27.5%}
+
+/* Stable onboarding panel height: all panels share the same grid cell. */
+.prototype-content{display:grid;align-items:start}
+.prototype-content>[role=tabpanel]{grid-area:1 / 1;min-width:0}
+.prototype-content>[role=tabpanel][hidden]{display:block;visibility:hidden;pointer-events:none}
+
+/* Shared direction-tab tokens across embedded and floating viewers. */
+:root{--direction-tab-padding:24px 20px;--direction-tab-gap:8px;--direction-tab-size:24px;--direction-tab-leading:1.2;--direction-tab-active:radial-gradient(ellipse at top left,#efc7bd,transparent 90%)}
+.prototype-tab,.feed-comparison-floating .feed-switch button{padding:var(--direction-tab-padding);gap:var(--direction-tab-gap)}
+.prototype-tab .type-h3,.feed-comparison-floating .feed-switch .type-h3{font-size:var(--direction-tab-size);line-height:var(--direction-tab-leading)}
+.prototype-tab[aria-selected=true],.feed-comparison-floating .feed-switch button[aria-pressed=true]{background:var(--direction-tab-active);box-shadow:inset 3px 0 var(--project-accent)}
+.feed-comparison-floating .feed-switch button[aria-pressed=true]{border-color:var(--project-rule)}
+.feed-duplicate{margin-top:0}
+.feed-duplicate-intro p+p{margin-top:20px}
+.hero .site-header{transition:transform .2s ease,opacity .2s ease;background:transparent}
+.hero .site-header.nav-hidden{transform:translateY(-110%);opacity:0;pointer-events:none}
+@media(max-width:900px){:root{--direction-tab-padding:16px 12px;--direction-tab-size:18px}}
+@media(max-width:600px){:root{--direction-tab-size:16px;--direction-tab-padding:16px 10px}}
+@media(prefers-reduced-motion:reduce){.hero .site-header{transition:none}}
+
+/* Opaque navigation surface paired with scroll-to-hide behavior. */
+.hero .site-header{background:var(--red)}
+.hero .site-header.over-content{background:var(--dish-paper)}
+
+/* Separate stacked Search comparisons while keeping captions with their phones. */
+@media(max-width:900px){.find-comparison{row-gap:64px}}
+
+/* Brightlines shares Dish's editorial scale and chapter spacing. */
+.brightlines-project{background:#fff;color:var(--ink);padding:96px 0 0;scroll-margin-top:96px}
+.brightlines-intro{padding-bottom:calc(var(--chapter-space)*2)}
+.brightlines-intro .v3-editorial{margin-bottom:0}
+.brightlines-intro .dish-opening>div>p:first-child{margin-top:8px}
+.brightlines-intro p:last-child,.project-copy>p:last-child,.project-subsection p:last-child{margin-bottom:0}
+.project-chapter{border-top:2px dotted var(--project-rule);padding-top:var(--chapter-space);padding-bottom:calc(var(--chapter-space)*2)}
+.project-copy h3{margin:0 0 24px}
+.project-copy p{margin:0 0 24px}
+.project-subsection{margin-top:64px}
+.project-subsection h5{margin:0 0 24px}
+@media(min-width:1101px){.brightlines-intro .dish-opening>div{grid-column:6 / -1}.project-copy{margin-left:calc((100% + 24px)*5/12)}}
+@media(max-width:600px){.brightlines-project{padding-top:64px}.project-subsection{margin-top:48px}}
+
+/* Four-screen gallery shares the Feed gallery's widths and responsive columns. */
+.brightlines-mobile-gallery{margin-top:48px}
+.brightlines-phone-placeholder{position:relative;aspect-ratio:940/1848;border:4px solid var(--ink);border-radius:32px;background:#f6f7f8;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.brightlines-phone-placeholder .type-eyebrow{line-height:1.8}
+.brightlines-phone-placeholder::after{content:"";position:absolute;bottom:12px;left:35%;right:35%;height:4px;background:var(--ink);border-radius:4px}
+
+.desktop-contract-viewer{margin:48px 0 64px}
+.desktop-contract-viewer .prototype-content{padding:32px}
+.desktop-browser-placeholder{border:1px solid var(--project-rule);border-radius:10px;overflow:hidden;background:#fff}
+.desktop-browser-toolbar{height:36px;display:flex;align-items:center;gap:20px;padding:0 14px;background:#eae9e6;color:#aaa;border-bottom:1px solid var(--project-rule);font-size:10px}
+.desktop-browser-toolbar>div{height:16px;width:60%;margin:auto;background:#fff;border-radius:4px}
+.desktop-browser-canvas{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;background:#f6f7f8;color:var(--muted)}
+.desktop-browser-canvas .type-eyebrow{line-height:1.8}
+@media(max-width:600px){.desktop-contract-viewer .prototype-content{padding:16px}}
+
+.contract-screen-image{display:block;width:100%;height:auto}
+
+.hero .site-header.over-content.over-brightlines{background:#fff}
+
+.sandbox-section{border-top:2px dotted var(--project-rule);padding-top:var(--chapter-space);padding-bottom:var(--chapter-space);scroll-margin-top:112px}
+.sandbox-section>h2{margin:0 0 40px}
+
+/* Sandbox: full-width comparison with controls beneath the screen. */
+.sandbox-contract-viewer{display:flex;flex-direction:column;background:transparent;border:0;border-radius:0;overflow:visible}
+.sandbox-contract-viewer .prototype-content{padding:0}
+.sandbox-contract-viewer .prototype-tabs{flex-direction:row;border:1px solid var(--project-rule);margin-top:24px;align-items:stretch}
+.sandbox-contract-viewer .prototype-tab{min-height:0;padding:24px;gap:12px;border:0;flex:1}
+.sandbox-contract-viewer .prototype-tab+.prototype-tab{border-left:1px solid var(--project-rule)}
+.sandbox-contract-viewer .prototype-tab .type-caption{color:var(--muted)}
+.sandbox-prototype-link{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:32px;color:var(--muted)}
+.live-prototype-button{padding:12px 20px;border:1px solid var(--project-rule);border-radius:24px;background:transparent;color:var(--muted);cursor:not-allowed}
+@media(max-width:600px){.sandbox-contract-viewer .prototype-tab{padding:16px}.sandbox-prototype-link{flex-wrap:wrap}}
+
+.contract-clickthrough{position:relative}
+.contract-hotspot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:4px}
+.contract-open{left:12.2%;top:42%;width:43%;height:11.7%}
+.contract-back{left:21.8%;top:13.8%;width:5.5%;height:3.4%}
+.contract-hotspot:hover{background:rgba(255,105,65,.08);outline:2px solid rgba(195,59,40,.4)}
+.contract-hotspot:focus-visible{outline:3px solid var(--project-accent);outline-offset:2px}
+.contract-clickthrough-hint{margin:16px 0 0;color:var(--muted)}
+
+/* Full-card target with a quiet cue outside its left edge. */
+.contract-open{width:53.2%}
+.contract-open::before,.contract-open::after{content:"";position:absolute;left:-12px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--project-accent);transform:translate(-50%,-50%);pointer-events:none}
+.contract-open::after{background:transparent;border:1px solid var(--project-accent);animation:contract-cue-pulse 2.8s ease-out infinite}
+@keyframes contract-cue-pulse{0%{transform:translate(-50%,-50%) scale(1);opacity:.5}75%,100%{transform:translate(-50%,-50%) scale(2.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.contract-open::after{animation:none;opacity:0}}
+
+/* Place cues on the card and above the return breadcrumb. */
+.contract-open::before,.contract-open::after{left:3%;top:25%}
+.contract-back::before,.contract-back::after{content:"";position:absolute;left:50%;top:-8px;width:6px;height:6px;border-radius:50%;background:var(--project-accent);transform:translate(-50%,-50%);pointer-events:none}
+.contract-back::after{background:transparent;border:1px solid var(--project-accent);animation:contract-cue-pulse 2.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.contract-back::after{animation:none;opacity:0}}
+
+/* Larger prototype cues; list cue sits beside the Current Contracts panel. */
+.contract-open::before,.contract-open::after,.contract-back::before,.contract-back::after{width:18px;height:18px}
+.contract-open::before,.contract-open::after{left:calc(-2.75% - 16px);top:50%}
+
+.contract-open::before,.contract-back::before{opacity:.7}
+.contract-open::after,.contract-back::after{border-color:color-mix(in srgb,var(--project-accent) 70%,transparent)}
+
+/* Match cue x positions across listing and detail views. */
+.contract-open::before,.contract-open::after,.contract-back::before,.contract-back::after{width:16.2px;height:16.2px}
+.contract-open::before,.contract-back::before{opacity:1}
+.contract-open::after,.contract-back::after{border-color:var(--project-accent)}
+.contract-back::before,.contract-back::after{left:calc(-201.14545% - 16px);top:50%}
