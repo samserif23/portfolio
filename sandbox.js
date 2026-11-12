@@ -1,0 +1,15 @@
+import {FeedComparison,FeedLayout,DesktopContractViewer} from './shared-viewers.js?v=384';
+document.querySelector('#sandbox-app').innerHTML=`<section class="sandbox-example" aria-labelledby="sandbox-feed-title"><h2 id="sandbox-feed-title" class="type-h2">Original Feed layout</h2>${FeedLayout({id:'sandbox-feed'})}</section><section class="sandbox-example" aria-labelledby="sandbox-contracts-title"><h2 id="sandbox-contracts-title" class="type-h2">Contracts — three-tab layout</h2>${DesktopContractViewer({prefix:'sandbox-contract'})}</section><dialog class="feed-dialog" aria-labelledby="sandbox-dialog-title"><div class="feed-dialog-header"><h2 id="sandbox-dialog-title" class="type-h2">Explore the feed directions</h2><button class="feed-close type-caption" autofocus>Close ✕</button></div>${FeedComparison({id:'sandbox-feed-modal'})}</dialog>`;
+const descriptions={wireframe:'Wireframe: feed layout and information hierarchy.',conversion:'Conversion-first: reservation and delivery stay visible for direct access.',visual:'Visual-first: imagery leads; reservation and delivery move into the menu.'};
+function selectFeed(view,state){view.dataset.feedState=state;view.querySelectorAll('[data-feed-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feedChoice===state)));view.querySelector('.feed-state-note').textContent=descriptions[state];}
+document.querySelectorAll('[data-feed-choice]').forEach(b=>b.addEventListener('click',()=>selectFeed(b.closest('.feed-comparison'),b.dataset.feedChoice)));
+const dialog=document.querySelector('dialog'),opener=document.querySelector('.feed-explore');
+opener.addEventListener('click',()=>{selectFeed(dialog.querySelector('.feed-comparison'),opener.closest('.feed-layout').querySelector('.feed-comparison').dataset.feedState);dialog.showModal();document.body.classList.add('feed-modal-open');});
+document.querySelector('.feed-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{document.body.classList.remove('feed-modal-open');opener.focus();});
+document.querySelectorAll('.prototype-tabs').forEach(list=>{
+ const tabs=[...list.querySelectorAll('[role=tab]')];
+ const select=(tab,focus=false)=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});if(focus)tab.focus();};
+ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{let next;if(['ArrowDown','ArrowRight'].includes(event.key))next=(i+1)%tabs.length;if(['ArrowUp','ArrowLeft'].includes(event.key))next=(i+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();select(tabs[next],true);}});});
+ const media=matchMedia('(max-width:800px)');const orient=()=>list.setAttribute('aria-orientation',media.matches?'horizontal':'vertical');media.addEventListener('change',orient);orient();
+});

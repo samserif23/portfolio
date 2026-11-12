@@ -66,3 +66,17 @@
 - Sandbox at page end has full-width Original/Updated images and controls below. Updated first contract card opens detail; Contracts breadcrumb returns. Percentage hotspots resize with images. Pulse indicators are 16.2px, full opacity, aligned horizontally in blue gutter. Live prototype button is a disabled placeholder. Original expansion not wired yet.
 - Outstanding: investigate onboarding auto-expansion page jumps; comprehensive mobile QA; replace mobile/status placeholders and reconcile copy; broader module extraction is still incremental. No deployment requested.
 - This checkpoint passes node --check app.js and git diff --check. Earlier UI verification confirmed stable onboarding tab height, independent feed layout toggle, and navigation hide/reveal. Later sandbox interactions have not had a comprehensive browser QA pass.
+
+## Sandbox page separation
+- Main Brightlines now uses the full-width Original/Updated contract comparison with listing-to-detail hotspots.
+- /tanooki-sandbox/ holds the original Feed layout and the former three-tab contracts viewer. Settings links to it; original-feed toggle removed.
+- shared-viewers.js supplies FeedComparison, FeedLayout, DesktopContractViewer to both pages. sandbox.js owns sandbox-page interactions; styles/assets remain shared. Base URL in sandbox HTML points to parent assets.
+- Footer/reflections were added after the previous Git checkpoint; footer uses the hero cursor reveal, email copy, and supplied LinkedIn URL. Reflections contains three native expandable items.
+
+## November 12 checkpoint
+- Shared hero/footer orange is now #db472b via --red. Navigation matches white At a glance/Brightlines, tan Dish/Reflections, and orange hero/footer; hide-down/reveal-up retained.
+- Main Brightlines uses full-width Original/Updated contracts viewer with updated listing/detail interaction. Four actual mobile assets replace placeholders, numbered 01–04.
+- /tanooki-sandbox/ contains original Feed and three-tab desktop contracts. Settings link is last, below a divider, without toggle indicator. Warm-background toggle removed.
+- Reflections is tan with three user-provided expandable items; no eyebrow. Footer uses shared hero pattern and cursor reveal, “Let’s design what’s next.”, email copy and LinkedIn https://www.linkedin.com/in/samserif23/. Email only is explicitly underlined.
+- Status remains the last major section awaiting visual evidence. Responsive and final content QA remain; no public deployment.
+- Checkpoint validation: JavaScript syntax checks for app.js, shared-viewers.js, sandbox.js and git diff --check pass.
