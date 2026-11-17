@@ -1,0 +1,9 @@
+#sandbox-search .sandbox-search-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+#sandbox-search .sandbox-search-surface{margin:0;padding:24px;background:var(--prototype-paper);border:1px solid rgba(0,0,0,.06);border-radius:20px;box-shadow:0 4px 12px rgba(35,30,25,.04),0 18px 48px rgba(35,30,25,.07)}
+#sandbox-search .sandbox-search-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#sandbox-search .sandbox-search-screens img{display:block;width:100%;height:auto}
+#sandbox-search figcaption{padding-top:20px;color:var(--muted)}
+@media(max-width:900px){#sandbox-search .sandbox-search-comparison{grid-template-columns:1fr;gap:40px}}
+@media(max-width:600px){#sandbox-search .sandbox-search-surface{padding:16px;border-radius:16px}#sandbox-search .sandbox-search-screens{gap:12px}}
+
+#sandbox-search .sandbox-search-surface>h4{margin:0 0 24px}

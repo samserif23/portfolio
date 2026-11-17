@@ -1,0 +1,70 @@
+/* Onboarding layout: a compact navigation rail beside a raised content surface. */
+.onboarding-elevated{
+ width:calc(100vw - 64px);
+ max-width:none;
+ margin-inline:calc(50% - 50vw + 32px);
+}
+.onboarding-elevated .prototype-viewer{
+ grid-template-columns:220px minmax(0,1fr);
+ gap:32px;
+ background:transparent;
+ border:0;
+ border-radius:0;
+ overflow:visible;
+}
+.onboarding-elevated .prototype-tabs{
+ align-self:start;
+ flex-direction:column;
+ gap:4px;
+ border:0;
+ padding-top:16px;
+}
+.onboarding-elevated .prototype-tab{
+ flex:none;
+ min-height:0;
+ padding:12px 16px;
+ border:0;
+ border-radius:8px;
+ gap:0;
+ background:transparent;
+ box-shadow:none;
+}
+.onboarding-elevated .prototype-tab>.type-eyebrow{display:none}
+.onboarding-elevated .prototype-tab>.type-h3{
+ font:400 16px/1.5 var(--font-sans);
+}
+.onboarding-elevated .prototype-tab:hover{background:rgba(0,0,0,.035)}
+.onboarding-elevated .prototype-tab[aria-selected=true]{background:rgba(0,0,0,.055);box-shadow:none}
+.onboarding-elevated .prototype-tab[aria-selected=true]>.type-h3{font-weight:600}
+.onboarding-elevated .prototype-content{
+ padding:40px;
+ background:var(--prototype-paper);
+ border:1px solid rgba(0,0,0,.06);
+ border-radius:20px;
+ box-shadow:0 4px 12px rgba(35,30,25,.04),0 18px 48px rgba(35,30,25,.07);
+}
+.onboarding-elevated .prototype-rationale{max-width:840px}
+@media(max-width:800px){
+ .onboarding-elevated{width:calc(100vw - 40px);margin-inline:calc(50% - 50vw + 20px)}
+ .onboarding-elevated .prototype-viewer{grid-template-columns:minmax(0,1fr);gap:16px}
+ .onboarding-elevated .prototype-tabs{flex-direction:row;flex-wrap:wrap;padding-top:0}
+ .onboarding-elevated .prototype-tab{padding:10px 12px}
+ .onboarding-elevated .prototype-content{padding:24px;border-radius:16px}
+}
+@media(max-width:480px){
+ .onboarding-elevated .prototype-tab>.type-h3{font-size:14px}
+ .onboarding-elevated .prototype-content{padding:20px}
+}
+
+.onboarding-elevated .onboarding-viewer-intro{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+ gap:32px;
+ align-items:start;
+ margin-bottom:32px;
+}
+.onboarding-elevated .onboarding-viewer-intro h4,
+.onboarding-elevated .onboarding-viewer-intro p{margin:0;max-width:none}
+@media(max-width:800px){
+ .onboarding-elevated .onboarding-viewer-intro{grid-template-columns:1fr;gap:16px}
+}

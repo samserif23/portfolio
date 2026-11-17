@@ -1,0 +1,23 @@
+/* Brightlines sandbox: light gray canvas with white elevated surfaces. */
+.brightlines-sandbox{background:#fafafa;box-shadow:0 0 0 100vmax #fafafa;clip-path:inset(0 -100vmax)}
+.brightlines-sandbox .onboarding-elevated .prototype-content{background:#fff}
+.brightlines-sandbox .desktop-contract-viewer{background:#fff;box-shadow:0 4px 12px rgba(35,30,25,.04),0 18px 48px rgba(35,30,25,.07)}
+
+#sandbox-contracts-elevated .original-contract-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+#sandbox-contracts-elevated .original-contract-toggle{border:1px solid var(--project-rule);border-radius:20px;background:transparent;padding:8px 16px;cursor:pointer;color:var(--ink)}
+#sandbox-contracts-elevated .original-contract-scroll{height:auto;aspect-ratio:3424 / 2048;overflow-y:auto;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px}
+#sandbox-contracts-elevated .original-contract-scroll img{display:block;width:100%;height:auto}
+
+#sandbox-contracts-elevated .original-contract-toggle{left:67.52%;top:58.18%;width:32px;height:32px;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);background:transparent}
+#sandbox-contracts-elevated .original-contract-toggle[aria-expanded=true]{top:26.95%}
+.original-contract-toggle::before,.original-contract-toggle::after{content:"";position:absolute;left:50%;top:50%;width:16.2px;height:16.2px;border-radius:50%;background:var(--project-accent);transform:translate(-50%,-50%);pointer-events:none}
+.original-contract-toggle::after{background:transparent;border:1px solid var(--project-accent);animation:contract-cue-pulse 2.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.original-contract-toggle::after{animation:none;opacity:0}}
+
+/* Chevron hover target, while the pulse remains in the column gap. */
+#sandbox-contracts-elevated .original-contract-scroll .contract-clickthrough{container-type:inline-size}
+#sandbox-contracts-elevated .original-contract-toggle:hover,
+#sandbox-contracts-elevated .original-contract-toggle:focus-visible{background:transparent;outline:0}
+#sandbox-contracts-elevated .original-chevron-highlight{position:absolute;left:calc(50% - 3.62cqw);top:50%;width:calc(.6cqw + 24px);height:28px;transform:translate(-50%,-50%);border-radius:4px;background:transparent;pointer-events:auto}
+#sandbox-contracts-elevated .original-contract-toggle:hover .original-chevron-highlight,
+#sandbox-contracts-elevated .original-contract-toggle:focus-visible .original-chevron-highlight{background:rgba(255,105,65,.08);outline:2px solid rgba(195,59,40,.4)}

@@ -685,9 +685,12 @@
 .feed-outcome>div{grid-column:2}
 .feed-outcome p:first-child{margin-top:0}
 .feed-outcome p:last-child{margin-bottom:0}
-.feed-formats{border-top:0;margin-top:calc(var(--chapter-space)*2);padding-top:var(--chapter-space)}
+.feed-formats{border-top:0;margin-top:var(--chapter-space);padding-top:0}
 @media(min-width:1101px){
  .feed-outcome{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
  .feed-outcome>div{grid-column:6 / -1}
 }
 @media(max-width:800px){.feed-outcome>div{grid-column:1}}
+
+/* Subtle navigation edge across section themes. */
+.hero .site-header{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}

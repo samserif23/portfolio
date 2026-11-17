@@ -1,0 +1,29 @@
+/* Feed experiment only: equal phones with a left-hand annotation column. */
+#sandbox-feed-elevated .feed-layout{grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:32px;margin-top:0;align-items:start}
+#sandbox-feed-elevated .feed-layout>div:first-child{grid-column:2;grid-row:1;min-width:0}
+#sandbox-feed-elevated .feed-layout>.feed-story{grid-column:1;grid-row:1;min-width:0}
+#sandbox-feed-elevated .feed-comparison-floating{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-inline:16px}
+#sandbox-feed-elevated .feed-comparison-floating>.annotated-phone{width:85%;max-width:none;margin-top:0;align-self:start;justify-self:center}
+#sandbox-feed-elevated .feed-notes{grid-template-columns:1fr}
+#sandbox-feed-elevated .feed-notes li{padding:20px 0}
+#sandbox-feed-elevated .feed-notes li+li{border-left:0;border-top:1px solid var(--project-rule)}
+#sandbox-feed-elevated .feed-notes li::before{margin-bottom:8px}
+@media(max-width:1100px){
+ #sandbox-feed-elevated .feed-layout{grid-template-columns:minmax(0,1fr);gap:32px}
+ #sandbox-feed-elevated .feed-layout>.feed-story{grid-column:1;grid-row:2}
+ #sandbox-feed-elevated .feed-layout>div:first-child{grid-column:1;grid-row:1}
+ #sandbox-feed-elevated .feed-comparison-floating{max-width:680px;margin-inline:auto}
+}
+
+#sandbox-feed-elevated .feed-story>h4{margin:0 0 24px}
+
+#sandbox-feed-elevated .feed-comparison-floating>.annotated-phone:not(.feed-reel-companion){justify-self:end}
+#sandbox-feed-elevated .feed-comparison-floating>.feed-reel-companion{justify-self:start}
+
+/* Shift the compact phone pair toward the panel’s right edge. */
+#sandbox-feed-elevated .feed-comparison-floating{grid-template-columns:repeat(2,minmax(0,1fr));width:85%;margin-left:auto;margin-right:0}
+#sandbox-feed-elevated .feed-comparison-floating>.annotated-phone{width:100%}
+
+@media(max-width:1100px){
+ #sandbox-feed-elevated .feed-comparison-floating{width:100%;max-width:none;margin-inline:auto}
+}

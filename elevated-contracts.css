@@ -1,0 +1,22 @@
+#brightlines-contracts-elevated .original-contract-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+#brightlines-contracts-elevated .original-contract-toggle{border:1px solid var(--project-rule);border-radius:20px;background:transparent;padding:8px 16px;cursor:pointer;color:var(--ink)}
+#brightlines-contracts-elevated .original-contract-scroll{height:auto;aspect-ratio:3424 / 2048;overflow-y:auto;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px}
+#brightlines-contracts-elevated .original-contract-scroll img{display:block;width:100%;height:auto}
+
+#brightlines-contracts-elevated .original-contract-toggle{left:67.52%;top:58.18%;width:32px;height:32px;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);background:transparent}
+#brightlines-contracts-elevated .original-contract-toggle[aria-expanded=true]{top:26.95%}
+.original-contract-toggle::before,.original-contract-toggle::after{content:"";position:absolute;left:50%;top:50%;width:16.2px;height:16.2px;border-radius:50%;background:var(--project-accent);transform:translate(-50%,-50%);pointer-events:none}
+.original-contract-toggle::after{background:transparent;border:1px solid var(--project-accent);animation:contract-cue-pulse 2.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.original-contract-toggle::after{animation:none;opacity:0}}
+
+/* Chevron hover target, while the pulse remains in the column gap. */
+#brightlines-contracts-elevated .original-contract-scroll .contract-clickthrough{container-type:inline-size}
+#brightlines-contracts-elevated .original-contract-toggle:hover,
+#brightlines-contracts-elevated .original-contract-toggle:focus-visible{background:transparent;outline:0}
+#brightlines-contracts-elevated .original-chevron-highlight{position:absolute;left:calc(50% - 3.62cqw);top:50%;width:calc(.6cqw + 24px);height:28px;transform:translate(-50%,-50%);border-radius:4px;background:transparent;pointer-events:auto}
+#brightlines-contracts-elevated .original-contract-toggle:hover .original-chevron-highlight,
+#brightlines-contracts-elevated .original-contract-toggle:focus-visible .original-chevron-highlight{background:rgba(255,105,65,.08);outline:2px solid rgba(195,59,40,.4)}
+
+#brightlines-contracts-elevated .prototype-content{background:#fff}
+body:has(#brightlines-contracts-elevated) .brightlines-project{background:#fafafa}
+.hero .site-header.over-content.over-brightlines{background:#fafafa}
