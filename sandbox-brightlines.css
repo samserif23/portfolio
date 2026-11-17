@@ -21,3 +21,10 @@
 #sandbox-contracts-elevated .original-chevron-highlight{position:absolute;left:calc(50% - 3.62cqw);top:50%;width:calc(.6cqw + 24px);height:28px;transform:translate(-50%,-50%);border-radius:4px;background:transparent;pointer-events:auto}
 #sandbox-contracts-elevated .original-contract-toggle:hover .original-chevron-highlight,
 #sandbox-contracts-elevated .original-contract-toggle:focus-visible .original-chevron-highlight{background:rgba(255,105,65,.08);outline:2px solid rgba(195,59,40,.4)}
+
+/* Status comparison experiment uses the shared elevated tab layout. */
+#sandbox-status .status-elevated{margin-top:64px}
+#sandbox-status .status-export-placeholder{aspect-ratio:2.2;min-height:360px}
+@media(max-width:800px){#sandbox-status .status-elevated{margin-top:40px}#sandbox-status .status-export-placeholder{aspect-ratio:auto;min-height:280px}}
+
+#sandbox-status .status-screen-image{display:block;width:100%;height:auto;border-radius:12px}

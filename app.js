@@ -1,7 +1,7 @@
-import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=453';
+import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=463';
 import {ElevatedSearch} from './elevated-search.js?v=440';
 import {ElevatedFeed} from './elevated-feed.js?v=438';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=394';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=461';
 import {FeedComparison,FeedLayout,DesktopContractViewer} from './shared-viewers.js?v=384';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',
@@ -62,7 +62,7 @@ function Brightlines() {
  'I recommended giving each contract its own detail page. This provided more room for the agreement and its supporting information while bringing actions closer to the content they affected.',
  'The new workspace centered on the contract preview, with related documents, comments, and activity history available for reference. A separate column showed signatories and their progress, making it easier to see what remained before an agreement could be completed.',
  'The tradeoff was an extra step to open a contract. The team adopted my recommendation for the new client experience and applied the same structure to the existing administrator experience. Its effect on task efficiency was not measured.'
- ],extra:mobile,inset:`<div class="contracts-review-module">${ElevatedContracts()}</div>`,media:`<div class="feed-format-grid brightlines-mobile-gallery" aria-label="Mobile contract screens"><figure><img class="feed-format-image" src="assets/brightlines/contracts/contracts-mobile-01-contracts@2x.png?v=1" alt="Brightlines mobile — contracts listing" width="812" height="1504" loading="lazy"></figure><figure><img class="feed-format-image" src="assets/brightlines/contracts/contracts-mobile-02-signatories@2x.png?v=1" alt="Brightlines mobile — contract signatories" width="812" height="1504" loading="lazy"></figure><figure><img class="feed-format-image" src="assets/brightlines/contracts/contracts-mobile-03-contract-detail@2x.png?v=1" alt="Brightlines mobile — contract detail" width="812" height="1504" loading="lazy"></figure><figure><img class="feed-format-image" src="assets/brightlines/contracts/contracts-mobile-04-recent-activity@2x.png?v=1" alt="Brightlines mobile — recent activity" width="812" height="1504" loading="lazy"></figure></div>`})}${StatusSection()}</div></article>`;
+ ],extra:mobile,inset:`<div class="contracts-review-module">${ElevatedContracts()}</div>`,media:`<div class="feed-format-grid brightlines-mobile-gallery" aria-label="Mobile contract screens"><figure><img class="feed-format-image" src="assets/brightlines/mobile/contracts-mobile-01-contracts-v2@2x.png?v=1" alt="Brightlines mobile — contracts listing" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="assets/brightlines/mobile/contracts-mobile-02-signatories-v2@2x.png?v=1" alt="Brightlines mobile — contract signatories" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="assets/brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.png?v=1" alt="Brightlines mobile — contract detail" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="assets/brightlines/mobile/contracts-mobile-04-recent-activity-v2@2x.png?v=1" alt="Brightlines mobile — recent activity" width="812" height="1720" loading="lazy"></figure></div>`})}${StatusSection()}</div></article>`;
 }
 
 function Reflections() {

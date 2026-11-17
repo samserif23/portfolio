@@ -1,0 +1,6 @@
+.status-section .status-elevated{margin-top:64px}
+.status-section .status-elevated .prototype-content{background:#fff}
+.status-section .status-screen-image{display:block;width:100%;height:auto;border-radius:12px}
+@media(max-width:800px){.status-section .status-elevated{margin-top:40px}}
+
+#brightlines-status .status-audit{border-top:0;margin-top:32px;padding-top:0}

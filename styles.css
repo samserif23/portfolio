@@ -694,3 +694,6 @@
 
 /* Subtle navigation edge across section themes. */
 .hero .site-header{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+
+/* Let the hero headline and supporting divider span the full content grid. */
+.hero h1,.hero .hero-support{max-width:none;width:100%}
