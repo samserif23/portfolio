@@ -28,3 +28,13 @@
 @media(max-width:800px){#sandbox-status .status-elevated{margin-top:40px}#sandbox-status .status-export-placeholder{aspect-ratio:auto;min-height:280px}}
 
 #sandbox-status .status-screen-image{display:block;width:100%;height:auto;border-radius:12px}
+
+/* Preview the closing sections at the same width as the portfolio. */
+#sandbox-closing .sandbox-closing-preview{width:100vw;margin-inline:calc(50% - 50vw)}
+#sandbox-closing .contact-footer{margin-top:0}
+
+/* Match the main Dish introduction while keeping this copy independent. */
+#sandbox-dish .sandbox-dish-preview{width:100vw;margin-inline:calc(50% - 50vw)}
+#sandbox-dish-intro{padding-bottom:var(--chapter-space)}
+#sandbox-dish-intro .contribution-row{margin-bottom:0}
+#sandbox-dish-intro .contribution-row p:last-child{margin-bottom:0}

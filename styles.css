@@ -281,7 +281,7 @@
 .settings-panel{position:absolute;right:0;top:calc(100% + 12px);width:260px;max-width:calc(100vw - 48px);padding:8px;background:#fff;color:#252521;border:1px solid #ccc5c0;border-radius:8px;box-shadow:0 8px 24px #0002;z-index:100}
 .settings-panel[hidden],.dish-index[hidden]{display:none!important}
 .settings-panel .setting-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:12px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:inherit;text-align:left;cursor:pointer;font:400 14px/21px var(--font-sans)}
-.setting-toggle::after{content:'';flex:0 0 30px;height:18px;border:1px solid #777;border-radius:12px;background:radial-gradient(circle at 8px 50%,#fff 5px,transparent 6px),#777}
+.setting-toggle[aria-pressed]::after{content:'';flex:0 0 30px;height:18px;border:1px solid #777;border-radius:12px;background:radial-gradient(circle at 8px 50%,#fff 5px,transparent 6px),#777}
 .setting-toggle[aria-pressed=true]::after{background:radial-gradient(circle at 22px 50%,#fff 5px,transparent 6px),#252521;border-color:#252521}
 .settings-panel .setting-toggle:hover{background:#f1eeeb}
 .setting-toggle:focus-visible{outline:2px solid #252521;outline-offset:-2px}
@@ -510,7 +510,7 @@
 @media(min-width:1101px){.reflections-section .dish-opening>div{grid-column:6 / -1}}
 .contact-footer{position:relative;display:block;border:0;overflow:hidden;background:var(--red);color:var(--cream);padding:88px 0 40px}
 .contact-footer>.flow-container{position:relative}
-.contact-footer h2{font-family:var(--font-serif,var(--serif));font-size:clamp(48px,6vw,92px);font-weight:400;line-height:1.08;letter-spacing:-.035em;max-width:none;margin:0 0 32px}
+.contact-footer h2{font-family:var(--font-editorial);font-size:clamp(48px,6vw,92px);font-weight:400;line-height:1.08;letter-spacing:-.035em;max-width:none;margin:0 0 32px}
 .footer-invitation{font-size:clamp(28px,3.2vw,48px);line-height:1.2;margin:0 0 36px}
 .footer-availability{border-top:1px solid #fff7dc55;padding-top:32px;margin:0 0 48px}
 .footer-columns{display:grid;grid-template-columns:1fr 2fr;gap:64px}
