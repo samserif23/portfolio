@@ -1,7 +1,7 @@
 import {ThanksSection,initializeThanksSection} from './thanks-section.js?v=484';
-import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=463';
+import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=504';
 import {ElevatedSearch} from './elevated-search.js?v=440';
-import {ElevatedFeed} from './elevated-feed.js?v=438';
+import {ElevatedFeed} from './elevated-feed.js?v=505';
 import {StatusSection,initializeStatusComparison} from './status-section.js?v=461';
 import {FeedComparison,FeedLayout,DesktopContractViewer} from './shared-viewers.js?v=384';
 const copy = {
@@ -37,14 +37,14 @@ function Onboarding() {
 }
 function Feed() {
  const formats=[['Photos','A single image gives the dish room to lead.'],['Videos','Motion shares the same information and action hierarchy.'],['Reels','Compact position indicators leave more room for content.'],['Lists','A collection brings several dishes into one post.']];
- return CaseStudySection({id:'feed',content:`<div class="flow-container"><section class="feed-duplicate" aria-labelledby="feed-duplicate-title"><div class="feed-duplicate-intro"><h3 id="feed-duplicate-title" class="type-h2">A feed that shows the food first.</h3><p>Central to Dish is the feed: a place to discover food through imagery, videos, reels, and lists, then move toward a restaurant visit or delivery.</p><p>Inherited wireframes included certain information across each feed media type, such as the poster’s handle, dish information and rating, and buttons for supporting actions, but was all of that information needed to explore or move on? The obvious tradeoff centered around conversion: our reservation and delivery buttons allowed for quick access, but used up valuable space in an experience guided by food imagery.</p></div>${ElevatedFeed()}<div class="v3-editorial feed-outcome"><div><p>As an update, I reduced the amount of persistent UI elements to not compete with the content. This included moving delivery and reservation CTAs behind a menu, using smaller reel indicators, and reorganizing information between the poster and the dish.</p><p>This allowed access to exploratory actions (learn about the dish, restaurant, or poster), keep content as the primary experience, and still have conversion one-tap away. This direction was ultimately accepted and shipped.</p></div></div></section><div class="feed-formats"><h5 class="type-h3">One feed system, four content formats.</h5><p>The same information hierarchy adapted to different ways of sharing and discovering food.</p><div class="feed-format-grid">${formats.map(([name,caption],i)=>`<figure><img class="feed-format-image" src="assets/feed/${['feed-01-image@2x.png','feed-02-video@2x.png','feed-03-reel@2x.png','feed-04-list@2x.png'][i]}?v=2" alt="Dish feed — ${name.toLowerCase()} format" width="940" height="1848" loading="lazy"><figcaption><strong>${name}</strong><p>${caption}</p></figcaption></figure>`).join('')}</div></div></div><dialog class="feed-dialog" aria-labelledby="feed-dialog-title"><div class="feed-dialog-header"><h2 id="feed-dialog-title" class="type-h2">Explore the feed directions</h2><button type="button" class="feed-close type-caption" autofocus>Close ✕</button></div>${FeedComparison({id:'feed-modal'})}</dialog>`});
+ return CaseStudySection({id:'feed',content:`<div class="flow-container"><section class="feed-duplicate" aria-labelledby="feed-duplicate-title"><div class="feed-duplicate-intro"><h3 id="feed-duplicate-title" class="type-h2">A feed that shows the food first.</h3><p>Central to Dish is the feed: a place to discover food through imagery, videos, reels, and lists, then move toward a restaurant visit or delivery.</p><p>Inherited wireframes included certain information across each feed media type, such as the poster’s handle, dish information and rating, and buttons for supporting actions, but was all of that information needed to explore or move on? The obvious tradeoff centered around conversion: our reservation and delivery buttons allowed for quick access, but used up valuable space in an experience guided by food imagery.</p></div>${ElevatedFeed()}<div class="v3-editorial feed-outcome"><div><p>As an update, I reduced the amount of persistent UI elements to not compete with the content. This included moving delivery and reservation CTAs behind a menu, using smaller reel indicators, and reorganizing information between the poster and the dish.</p><p>This allowed access to exploratory actions (learn about the dish, restaurant, or poster), keep content as the primary experience, and still have conversion one-tap away. This direction was ultimately accepted and shipped.</p></div></div></section><div class="feed-formats"><h5 class="type-h3">One feed system, four content formats.</h5><p>The same information hierarchy adapted to different ways of sharing and discovering food.</p><div class="feed-format-grid">${formats.map(([name,caption],i)=>`<figure><div class="feed-format-crop"><img class="feed-format-image" src="assets/feed/${['feed-01-image@2x.png','feed-02-video@2x.png','feed-03-reel@2x.png','feed-04-list@2x.png'][i]}?v=2" alt="Dish feed — ${name.toLowerCase()} format" width="940" height="1848" loading="lazy"></div><figcaption><strong>${name}</strong><p>${caption}</p></figcaption></figure>`).join('')}</div></div></div><dialog class="feed-dialog" aria-labelledby="feed-dialog-title"><div class="feed-dialog-header"><h2 id="feed-dialog-title" class="type-h2">Explore the feed directions</h2><button type="button" class="feed-close type-caption" autofocus>Close ✕</button></div>${FeedComparison({id:'feed-modal'})}</dialog>`});
 }
 function Find() {
 
  return CaseStudySection({id:'find',content:`<div class="find-dark-band"><div class="flow-container"><h3 id="find-title" class="type-h2">Room to browse. A clearer path to search.</h3><p class="find-intro">The Dish App’s find page offers open-ended inspiration. As the discovery surface, it provides personalized browsing for users via content carousels and recommended sections, while the search bar navigates them to a targeted natural language search.</p>${ElevatedSearch()}</div></div><div class="find-white-band"><div class="flow-container"><div class="find-decision"><div class="paragraph-heading-group"><h5 class="type-h3">Give search a distinct purpose.</h5><p>A point of tension arose here around the search page’s empty state. Stakeholders wanted to add more discovery content to the search window, in hopes of guiding users with visual cuisine suggestions and trending posts.</p><p>However, I pushed for a more restrained interface to keep search focused on looking for something specific rather than repeating the discovery experience that was already available. To support this decision, I ran a comparative audit of related products, reinforcing the simpler direction of separating browsing from search.</p><p>We shipped the simplified approach, with text-only suggestions and a dedicated location input, to provide guidance without turning the page into another discovery feed.</p></div></div></div></div>`});
 }
 function MediaStage({label,caption,phones=null,variant=''}) {return `<figure class="media-stage ${variant}"><div class="media-surface" role="img" aria-label="${label}. Placeholder: product assets not supplied."><span class="media-label">${label}</span>${phones ? PhoneGroup({labels:phones}) : '<div class="empty-media"><span aria-hidden="true">＋</span><p class="type-h3">Project imagery</p><small>Asset to be supplied</small></div>'}</div><figcaption class="type-caption">${caption}</figcaption></figure>`;}
-function CaseStudyHero() {return `<header class="hero" id="top"><div class="container"><div class="site-header"><a href="#top" class="wordmark"><img class="nav-portrait" src="assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><nav aria-label="Portfolio"><span>Work</span><span>About</span><div class="review-settings"><button class="settings-trigger grid-toggle type-caption" type="button" aria-expanded="false" aria-controls="review-settings-panel">Settings ▾</button><div id="review-settings-panel" class="settings-panel" hidden><button class="grid-toggle setting-toggle type-caption" type="button" aria-pressed="false" aria-label="Show layout grid">Grid</button><button class="type-label-toggle setting-toggle type-caption" type="button" aria-pressed="false">Type Labels</button><button class="thanks-toggle setting-toggle type-caption" type="button" aria-pressed="true" aria-controls="thanks-reading">Thank-you animation</button><a class="setting-toggle sandbox-link type-caption" href="tanooki-sandbox/"><span>Open Sandbox</span><span aria-hidden="true">↗</span></a><a class="setting-toggle type-caption" href="brightlines.html"><span>Open Brightlines</span><span aria-hidden="true">↗</span></a></div></div></nav></div><p class="project-label">Tanooki Labs</p><h1 class="type-display">${copy.hero}</h1><p class="hero-support type-body">${copy.supporting}</p><div class="hero-engagement"><div><p class="type-eyebrow">Client</p><p class="type-body">Tanooki Labs</p><p class="type-caption">Design and development studio helping companies build and launch digital products.</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 — Oct 2026</p></div></div></div><div class="container hero-scroll"><a class="hero-scroll-button" href="#at-a-glance" aria-label="Scroll to At a glance"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>`;}
+function CaseStudyHero() {return `<header class="hero" id="top"><div class="container"><div class="site-header"><a href="#top" class="wordmark"><img class="nav-portrait" src="assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button><nav aria-label="Portfolio"><a href="#at-a-glance">Work</a><a href="#about">About</a><div class="review-settings"><button class="settings-trigger grid-toggle type-caption" type="button" aria-expanded="false" aria-controls="review-settings-panel">Settings ▾</button><div id="review-settings-panel" class="settings-panel" hidden><button class="grid-toggle setting-toggle type-caption" type="button" aria-pressed="false" aria-label="Show layout grid">Grid</button><button class="type-label-toggle setting-toggle type-caption" type="button" aria-pressed="false">Type Labels</button><button class="thanks-toggle setting-toggle type-caption" type="button" aria-pressed="true" aria-controls="thanks-reading">Thank-you animation</button><a class="setting-toggle sandbox-link type-caption" href="tanooki-sandbox/"><span>Open Sandbox</span><span aria-hidden="true">↗</span></a><a class="setting-toggle type-caption" href="brightlines.html"><span>Open Brightlines</span><span aria-hidden="true">↗</span></a></div></div></nav></div><p class="project-label">Tanooki Labs</p><h1 class="type-display">${copy.hero}</h1><p class="hero-support type-body">${copy.supporting}</p><div class="hero-engagement"><div><p class="type-eyebrow">Client</p><p class="type-body">Tanooki Labs</p><p class="type-caption">Design and development studio helping companies build and launch digital products.</p></div><div><p class="type-eyebrow">Untitled</p><p class="type-body">iOS, Mobile, Enterprise, Early-stage</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 — Oct 2026</p></div></div></div><div class="container hero-scroll"><a class="hero-scroll-button" href="#at-a-glance" aria-label="Scroll to At a glance"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>`;}
 function AtAGlance() {
  const metadata=[["Role & Team", "Senior Product Designer, collaborating with product managers, engineers, and client stakeholders."], ["Scope", "I shaped product direction, challenged assumptions, and worked with my team to balance competing priorities. My work spanned navigation, content hierarchy, user flows, and interaction patterns."], ["Challenge", "Turn early, feature-heavy product concepts into cohesive, build-ready experiences within tight 8–10 week timelines."], ["Outcomes", "Three early-stage products progressed from initial concepts to development and App Store review. I also helped launch new customer-facing features and expand an existing enterprise platform's mobile experience."]];
  return CaseStudySection({id:'at-a-glance',theme:'glance-white',content:`<div class="flow-container"><p class="type-eyebrow v3-label">At a glance</p><div class="v3-overview"><h2 id="at-a-glance-title" class="type-section-heading">Across multiple products, I helped bring ideas to launch through thoughtful design decisions and polished interfaces.</h2><dl class="v3-meta">${metadata.map(([label,text])=>`<div><dt class="type-eyebrow v3-label">${label}</dt><dd class="type-body">${text}</dd></div>`).join('')}</dl></div><nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Dish App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav></div>`});
@@ -190,11 +190,20 @@ const layoutGuide = document.createElement('div');
 layoutGuide.className = 'layout-guide';
 layoutGuide.setAttribute('aria-hidden','true');
 layoutGuide.hidden = true;
-layoutGuide.innerHTML = `<div class="layout-guide-columns">${'<span></span>'.repeat(12)}</div>`;
+const guideColumns = `<div class="layout-guide-columns">${'<span></span>'.repeat(12)}</div>`;
+layoutGuide.innerHTML = `<div class="layout-guide-body">${guideColumns}</div><div class="layout-guide-hero">${guideColumns}</div>`;
+function syncHeroGuide(){
+ const height=Math.max(0,Math.min(window.innerHeight,hero.getBoundingClientRect().bottom));
+ layoutGuide.style.setProperty('--hero-guide-height',height+'px');
+}
+window.addEventListener('scroll',syncHeroGuide,{passive:true});
+window.addEventListener('resize',syncHeroGuide);
+syncHeroGuide();
 document.body.append(layoutGuide);
 const gridToggle = document.querySelector('.setting-toggle.grid-toggle');
 function setLayoutGuide(visible) {
  layoutGuide.hidden = !visible;
+ if(visible) syncHeroGuide();
  gridToggle.setAttribute('aria-pressed',String(visible));
  gridToggle.setAttribute('aria-label',visible?'Hide layout grid':'Show layout grid');
  try {localStorage.setItem('tanooki-layout-grid',String(visible));} catch {}
@@ -280,10 +289,10 @@ document.fonts.ready.then(refreshHeadingLabels);
 const settings=document.querySelector('.review-settings');
 const settingsTrigger=settings.querySelector('.settings-trigger');
 const settingsPanel=settings.querySelector('.settings-panel');
-function setSettingsOpen(open){settingsPanel.hidden=!open;settingsTrigger.setAttribute('aria-expanded',String(open));}
+function setSettingsOpen(open){const visible=Boolean(settings.closest('.mobile-menu'))||open;settingsPanel.hidden=!visible;settingsTrigger.setAttribute('aria-expanded',String(visible));}
 settingsTrigger.addEventListener('click',()=>setSettingsOpen(settingsPanel.hidden));
 document.addEventListener('click',event=>{if(!settings.contains(event.target))setSettingsOpen(false);});
-settings.addEventListener('keydown',event=>{if(event.key==='Escape'){setSettingsOpen(false);settingsTrigger.focus();}});
+settings.addEventListener('keydown',event=>{if(event.key==='Escape'&&!settings.closest('.mobile-menu')){setSettingsOpen(false);settingsTrigger.focus();}});
 settings.addEventListener('focusout',event=>{if(!settings.contains(event.relatedTarget))setSettingsOpen(false);});
 document.querySelector('#feed').setAttribute('aria-labelledby','feed-duplicate-title');
 
@@ -319,3 +328,55 @@ let thanksVisible=true;
 try {thanksVisible=localStorage.getItem('tanooki-thanks-visible')!=='false';} catch {}
 setThanksVisible(thanksVisible);
 thanksToggle.addEventListener('click',()=>setThanksVisible(thanksSection.hidden));
+
+// Native modal navigation provides keyboard focus containment on mobile.
+const mobileMenu=document.createElement('dialog');
+mobileMenu.id='mobile-menu';
+mobileMenu.className='mobile-menu';
+mobileMenu.setAttribute('aria-label','Navigation');
+mobileMenu.innerHTML=`<div class="mobile-menu-header"><a class="mobile-menu-name" href="#top"><img class="nav-portrait" src="assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button type="button" class="mobile-menu-close type-caption" autofocus>Close</button></div><nav class="mobile-menu-links" aria-label="Mobile portfolio"><a href="#at-a-glance">Work</a><a href="#about">About</a></nav><section class="mobile-menu-settings" aria-labelledby="mobile-settings-title"><h2 id="mobile-settings-title" class="type-eyebrow">Settings</h2></section>`;
+document.body.append(mobileMenu);
+const mobileMenuTrigger=document.querySelector('.mobile-menu-trigger');
+const desktopNav=settings.parentElement;
+const mobileNavMedia=matchMedia('(max-width:600px)');
+let menuTransition=null;
+let menuClosing=false;
+const menuMotion=matchMedia('(prefers-reduced-motion: reduce)');
+async function closeMobileMenu({immediate=false}={}){
+ if(!mobileMenu.open || (menuClosing&&!immediate)) return;
+ menuClosing=true;
+ const opacity=getComputedStyle(mobileMenu).opacity;
+ menuTransition?.cancel();
+ if(!immediate&&!menuMotion.matches){
+  menuTransition=mobileMenu.animate([{opacity},{opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  try {await menuTransition.finished;} catch {return;}
+ }
+ mobileMenu.close();
+}
+mobileMenu.addEventListener('cancel',event=>{event.preventDefault();closeMobileMenu();});
+function syncMobileNavigation(){
+ closeMobileMenu({immediate:true});
+ (mobileNavMedia.matches?mobileMenu.querySelector('.mobile-menu-settings'):desktopNav).append(settings);
+ setSettingsOpen(false);
+}
+syncMobileNavigation();
+mobileNavMedia.addEventListener('change',syncMobileNavigation);
+mobileMenuTrigger.addEventListener('click',()=>{
+ setSettingsOpen(false);
+ mobileMenu.showModal();
+ if(!menuMotion.matches) menuTransition=mobileMenu.animate([{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)'});
+ mobileMenuTrigger.textContent='Close';
+ mobileMenuTrigger.setAttribute('aria-expanded','true');
+ document.body.classList.add('mobile-menu-open');
+});
+mobileMenu.querySelector('.mobile-menu-close').addEventListener('click',closeMobileMenu);
+mobileMenu.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',closeMobileMenu));
+mobileMenu.addEventListener('close',()=>{
+ menuTransition?.cancel();
+ menuTransition=null;
+ menuClosing=false;
+ document.body.classList.remove('mobile-menu-open');
+ mobileMenuTrigger.textContent='Menu';
+ mobileMenuTrigger.setAttribute('aria-expanded','false');
+ setSettingsOpen(false);
+});

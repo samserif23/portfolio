@@ -1,6 +1,6 @@
 #brightlines-contracts-elevated .original-contract-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 #brightlines-contracts-elevated .original-contract-toggle{border:1px solid var(--project-rule);border-radius:20px;background:transparent;padding:8px 16px;cursor:pointer;color:var(--ink)}
-#brightlines-contracts-elevated .original-contract-scroll{height:auto;aspect-ratio:3424 / 2048;overflow-y:auto;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px}
+#brightlines-contracts-elevated .original-contract-scroll{height:auto;aspect-ratio:3424 / 2048;overflow-y:hidden;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px}
 #brightlines-contracts-elevated .original-contract-scroll img{display:block;width:100%;height:auto}
 
 #brightlines-contracts-elevated .original-contract-toggle{left:67.52%;top:58.18%;width:32px;height:32px;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);background:transparent}
@@ -20,3 +20,21 @@
 #brightlines-contracts-elevated .prototype-content{background:#fff}
 body:has(#brightlines-contracts-elevated) .brightlines-project{background:#fafafa}
 .hero .site-header.over-content.over-brightlines{background:#fafafa}
+
+/* Disabled prototype destination sits with the contract tabs. */
+.contract-prototype-action{position:relative;border-radius:8px}
+.contract-prototype-action .prototype-link-tab{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px 16px;border:0;background:transparent;color:var(--muted);opacity:.55;text-align:left;font:400 16px/1.5 var(--font-sans);cursor:not-allowed}
+.prototype-link-tab svg{flex-shrink:0}
+.contract-prototype-tooltip{position:absolute;z-index:2;top:100%;left:16px;padding:6px 10px;border-radius:6px;background:var(--ink);color:#fff;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none}
+.contract-prototype-action:hover .contract-prototype-tooltip,.contract-prototype-action:focus-visible .contract-prototype-tooltip{visibility:visible;opacity:1}
+.contract-prototype-action:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:800px){.contract-prototype-action .prototype-link-tab{padding:10px 12px}}
+@media(max-width:480px){.contract-prototype-action .prototype-link-tab{font-size:14px}}
+
+#brightlines-contracts-elevated .original-contract-scroll.is-expanded{overflow-y:auto}
+
+/* Updated full-page exports scroll inside the same desktop preview frame. */
+#brightlines-contracts-elevated .updated-contract-scroll{aspect-ratio:3424 / 2048;overflow-y:auto;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px}
+#brightlines-contracts-elevated .updated-contract-scroll img{display:block;width:100%;height:auto}
+#brightlines-contracts-elevated .updated-contract-scroll .contract-open{left:12.2%;top:32.58%;width:53.2%;height:9.07%}
+#brightlines-contracts-elevated .updated-contract-scroll .contract-back{left:22.2%;top:8.5%;width:5.5%;height:1.5%}

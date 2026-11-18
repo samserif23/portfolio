@@ -1,8 +1,10 @@
 /* Onboarding layout: a compact navigation rail beside a raised content surface. */
 .onboarding-elevated{
- width:calc(100vw - 64px);
+ width:auto;
  max-width:none;
- margin-inline:calc(50% - 50vw + 32px);
+ /* Keep the tab rail wide; align the panel’s outer right edge to the grid. */
+ margin-left:calc(50% - 50vw + 32px);
+ margin-right:0;
 }
 .onboarding-elevated .prototype-viewer{
  grid-template-columns:220px minmax(0,1fr);
@@ -67,4 +69,9 @@
 .onboarding-elevated .onboarding-viewer-intro p{margin:0;max-width:none}
 @media(max-width:800px){
  .onboarding-elevated .onboarding-viewer-intro{grid-template-columns:1fr;gap:16px}
+}
+
+/* Tighten the rail-to-panel gap on desktop without narrowing the tabs. */
+@media(min-width:1101px){
+ .onboarding-elevated .prototype-viewer{gap:12px}
 }

@@ -29,3 +29,10 @@
 }
 
 #feed-elevated{margin-top:64px}
+
+/* Give the paired feed mockups more room on phones. */
+@media(max-width:600px){
+ #feed-elevated .prototype-content{padding:20px 12px}
+ #feed-elevated .feed-comparison-floating{padding-inline:0;gap:8px;width:100%}
+ #feed-elevated .feed-comparison-floating>.annotated-phone{width:100%;max-width:none}
+}

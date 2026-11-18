@@ -24,7 +24,7 @@ export function ArchivedStatus(){
  </section>`;
 }
 export function initializeArchivedStatus(){
- const section=document.querySelector('.status-section');
+ const section=document.querySelector('#archived-status');
  section?.querySelectorAll('[data-status-view]').forEach(button=>button.addEventListener('click',()=>{
   const after=button.dataset.statusView==='after';
   section.querySelectorAll('[data-status-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));

@@ -1,0 +1,7 @@
+.status-drag-labels{display:flex;justify-content:space-between;margin-bottom:12px;color:var(--muted)}
+.status-drag{position:relative;isolation:isolate;aspect-ratio:3424 / 1816;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.status-drag>img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.status-drag-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.status-drag-handle{position:absolute;inset-block:0;left:var(--split);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.24);transform:translateX(-50%);touch-action:none}
+.status-drag-handle>span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(0,0,0,.2);border-radius:50%;background:#fff;color:#252521;font:24px/1 var(--font-sans);box-shadow:0 2px 12px #0003}
+.status-drag-handle:focus-visible{outline:0}.status-drag-handle:focus-visible>span{outline:3px solid var(--project-accent);outline-offset:3px}
