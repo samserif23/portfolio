@@ -1,5 +1,6 @@
 # Dependencies and generated builds
 node_modules/
+public/
 vendor/
 dist/
 build/
