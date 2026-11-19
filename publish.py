@@ -15,6 +15,9 @@ for name in ("index.html", "brightlines.html"):
     shutil.copy2(source / name, site / name)
 for name in ("assets", "fonts", "tanooki-sandbox"):
     shutil.copytree(source / name, site / name)
+# The thank-you animation imports this locally; fail publishing if it is absent.
+(site / "vendor").mkdir()
+shutil.copy2(source / "vendor" / "p5.min.js", site / "vendor" / "p5.min.js")
 for path in site.rglob("*.html"):
     if '<meta name="robots" content="noindex">' not in path.read_text():
         raise SystemExit(f"Missing noindex: {path}")
