@@ -38,3 +38,9 @@ body:has(#brightlines-contracts-elevated) .brightlines-project{background:#fafaf
 #brightlines-contracts-elevated .updated-contract-scroll img{display:block;width:100%;height:auto}
 #brightlines-contracts-elevated .updated-contract-scroll .contract-open{left:12.2%;top:32.58%;width:53.2%;height:9.07%}
 #brightlines-contracts-elevated .updated-contract-scroll .contract-back{left:22.2%;top:8.5%;width:5.5%;height:1.5%}
+
+/* Match the V3 exports while retaining the shared preview height and cues. */
+#brightlines-contracts-elevated .original-contract-toggle{top:42.87%}
+#brightlines-contracts-elevated .original-contract-toggle[aria-expanded=true]{top:27.1%}
+#brightlines-contracts-elevated .original-chevron-highlight{left:calc(50% - 3.78cqw)}
+#brightlines-contracts-elevated .exploration-contract-scroll .contract-back{top:9.6%;height:1.7%}

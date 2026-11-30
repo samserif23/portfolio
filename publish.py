@@ -13,7 +13,7 @@ for pattern in ("*.css", "*.js"):
         shutil.copy2(path, site / path.name)
 for name in ("index.html", "brightlines.html"):
     shutil.copy2(source / name, site / name)
-for name in ("assets", "fonts", "tanooki-sandbox"):
+for name in ("assets", "fonts", "tanooki-sandbox", "shared"):
     shutil.copytree(source / name, site / name)
 # The thank-you animation imports this locally; fail publishing if it is absent.
 (site / "vendor").mkdir()

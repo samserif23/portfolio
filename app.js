@@ -1,5 +1,6 @@
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from './shared/case-study-blocks.js';
 import {ThanksSection,initializeThanksSection} from './thanks-section.js?v=484';
-import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=504';
+import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=516';
 import {ElevatedSearch} from './elevated-search.js?v=440';
 import {ElevatedFeed} from './elevated-feed.js?v=505';
 import {StatusSection,initializeStatusComparison} from './status-section.js?v=461';
@@ -20,7 +21,7 @@ const copy = {
 };
 const facts = [['Role','Senior product designer'],['Collaboration','Product managers & engineers'],['Scope','Product UX · user flows · visual direction'],['Timeline','Not supplied'],['Outcomes','Not supplied; onboarding decision deferred']];
 function SectionHeading({eyebrow,title,level=2}) { return `<div class="section-heading"><p class="eyebrow type-eyebrow">${eyebrow}</p>${title ? `<h${level} class="type-h2">${title}</h${level}>` : ''}</div>`; }
-function CaseStudySection({id,theme='',content,bleed=false}) {return `<section id="${id}" class="section ${theme} ${bleed?'bleed':''}" aria-labelledby="${id}-title">${content}</section>`;}
+
 function EditorialSplit({left,right,variant=''}) {return `<div class="editorial-split ${variant}"><div>${left}</div><div class="copy">${right}</div></div>`;}
 function PhoneGroup({labels,arrangement=''}) {return `<div class="phone-group ${arrangement}">${labels.map(label=>`<div class="phone"><span class="phone-mark" aria-hidden="true">＋</span><span>${label}</span><small>Screen placeholder</small></div>`).join('')}</div>`;}
 const flowColors = ['#FFE3B3','#FFD39A','#FFC27F','#FBB06E','#F69C62','#EE8858','#E3744F','#D46247','#C25241','#AF453E','#9E3B3D','#8C333C','#7C2C3A'];
@@ -44,11 +45,8 @@ function Find() {
  return CaseStudySection({id:'find',content:`<div class="find-dark-band"><div class="flow-container"><h3 id="find-title" class="type-h2">Room to browse. A clearer path to search.</h3><p class="find-intro">The Dish App’s find page offers open-ended inspiration. As the discovery surface, it provides personalized browsing for users via content carousels and recommended sections, while the search bar navigates them to a targeted natural language search.</p>${ElevatedSearch()}</div></div><div class="find-white-band"><div class="flow-container"><div class="find-decision"><div class="paragraph-heading-group"><h5 class="type-h3">Give search a distinct purpose.</h5><p>A point of tension arose here around the search page’s empty state. Stakeholders wanted to add more discovery content to the search window, in hopes of guiding users with visual cuisine suggestions and trending posts.</p><p>However, I pushed for a more restrained interface to keep search focused on looking for something specific rather than repeating the discovery experience that was already available. To support this decision, I ran a comparative audit of related products, reinforcing the simpler direction of separating browsing from search.</p><p>We shipped the simplified approach, with text-only suggestions and a dedicated location input, to provide guidance without turning the page into another discovery feed.</p></div></div></div></div>`});
 }
 function MediaStage({label,caption,phones=null,variant=''}) {return `<figure class="media-stage ${variant}"><div class="media-surface" role="img" aria-label="${label}. Placeholder: product assets not supplied."><span class="media-label">${label}</span>${phones ? PhoneGroup({labels:phones}) : '<div class="empty-media"><span aria-hidden="true">＋</span><p class="type-h3">Project imagery</p><small>Asset to be supplied</small></div>'}</div><figcaption class="type-caption">${caption}</figcaption></figure>`;}
-function CaseStudyHero() {return `<header class="hero" id="top"><div class="container"><div class="site-header"><a href="https://sam-serif.com/" class="wordmark"><img class="nav-portrait" src="assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button><nav aria-label="Portfolio"><a href="#at-a-glance">Work</a><a href="#about">About</a><div class="review-settings"><button class="settings-trigger grid-toggle type-caption" type="button" aria-expanded="false" aria-controls="review-settings-panel">Settings ▾</button><div id="review-settings-panel" class="settings-panel" hidden><button class="grid-toggle setting-toggle type-caption" type="button" aria-pressed="false" aria-label="Show layout grid">Grid</button><button class="type-label-toggle setting-toggle type-caption" type="button" aria-pressed="false">Type Labels</button><button class="thanks-toggle setting-toggle type-caption" type="button" aria-pressed="true" aria-controls="thanks-reading">Thank-you animation</button><a class="setting-toggle sandbox-link type-caption" href="tanooki-sandbox/"><span>Open Sandbox</span><span aria-hidden="true">↗</span></a><a class="setting-toggle type-caption" href="brightlines.html"><span>Open Brightlines</span><span aria-hidden="true">↗</span></a></div></div></nav></div><p class="project-label">Tanooki Labs</p><h1 class="type-display">${copy.hero}</h1><p class="hero-support type-body">${copy.supporting}</p><div class="hero-engagement"><div><p class="type-eyebrow">Client</p><p class="type-body">Tanooki Labs</p><p class="type-caption">Design and development studio helping companies build and launch digital products.</p></div><div><p class="type-eyebrow">Untitled</p><p class="type-body">iOS, Mobile, Enterprise, Early-stage</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 — Oct 2026</p></div></div></div><div class="container hero-scroll"><a class="hero-scroll-button" href="#at-a-glance" aria-label="Scroll to At a glance"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>`;}
-function AtAGlance() {
- const metadata=[["Role & Team", "Senior Product Designer, collaborating with product managers, engineers, and client stakeholders."], ["Scope", "I shaped product direction, challenged assumptions, and worked with my team to balance competing priorities. My work spanned navigation, content hierarchy, user flows, and interaction patterns."], ["Challenge", "Turn early, feature-heavy product concepts into cohesive, build-ready experiences within tight 8–10 week timelines."], ["Outcomes", "Three early-stage products progressed from initial concepts to development and App Store review. I also helped launch new customer-facing features and expand an existing enterprise platform's mobile experience."]];
- return CaseStudySection({id:'at-a-glance',theme:'glance-white',content:`<div class="flow-container"><p class="type-eyebrow v3-label">At a glance</p><div class="v3-overview"><h2 id="at-a-glance-title" class="type-section-heading">Across multiple products, I helped bring ideas to launch through thoughtful design decisions and polished interfaces.</h2><dl class="v3-meta">${metadata.map(([label,text])=>`<div><dt class="type-eyebrow v3-label">${label}</dt><dd class="type-body">${text}</dd></div>`).join('')}</dl></div><nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Dish App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav></div>`});
-}
+function CaseStudyHero(){return SharedHero({project:"Tanooki Labs",title:copy.hero,supporting:copy.supporting,engagements:`<div><p class="type-eyebrow">Client</p><p class="type-body">Tanooki Labs</p><p class="type-caption">Design and development studio helping companies build and launch digital products.</p></div><div><p class="type-eyebrow">Untitled</p><p class="type-body">iOS, Mobile, Enterprise, Early-stage</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 — Oct 2026</p></div>`});}
+function AtAGlance(){return SharedGlance({headline:"Across multiple products, I helped bring ideas to launch through thoughtful design decisions and polished interfaces.",metadata:[["Role & Team", "Senior Product Designer, collaborating with product managers, engineers, and client stakeholders."], ["Scope", "I shaped product direction, challenged assumptions, and worked with my team to balance competing priorities. My work spanned navigation, content hierarchy, user flows, and interaction patterns."], ["Challenge", "Turn early, feature-heavy product concepts into cohesive, build-ready experiences within tight 8–10 week timelines."], ["Outcomes", "Three early-stage products progressed from initial concepts to development and App Store review. I also helped launch new customer-facing features and expand an existing enterprise platform's mobile experience."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Dish App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
 function DishIntro() {
  return CaseStudySection({id:'dish',content:`<div class="flow-container"><p class="type-eyebrow v3-label">The Dish App</p><div class="v3-editorial dish-opening"><h2 id="dish-title" class="type-section-heading">Discovering food,<br>one dish at a time.</h2><p>${copy.dish}</p></div><div class="v3-editorial contribution-row"><div class="paragraph-heading-group"><h5 class="type-h3">My contribution</h5><p>${copy.contribution}</p></div></div></div>`});
 }
@@ -68,11 +66,9 @@ function Brightlines() {
 
 function Reflections() {
  const items=[["Small requests can conceal bigger problems.", "This was a challenge for me at times because I sometimes received seemingly straightforward design requests that had broader implications. Going forward, I'd push myself to have lightweight discovery work and alignment checkpoints with the team before investing in a high-fidelity design. This could reduce the risk of spending multiple iterations working on the wrong idea."], ["Rethinking Figma as the source of truth.", "The ever-evolving question: what is the source of truth in a design environment? Moving forward, I think it's going to be in code. Iterating at speed across shared Figma files makes it more difficult to track decisions, maintain components, and identify the most up-to-date direction, especially when multiple contributors have edit access, or ownership is murky. I want to explore having a living coded prototype, while keeping Figma as a space for exploration."], ["Using AI as a thought-partner beyond production", "This was my first engagement in which AI was used more naturally and comprehensively. I used Claude to quickly brainstorm ideas, turn those into interactive prototypes, and use it as a thought partner to write design briefs and identify edge cases. At the same time, being able to generate interfaces quickly is no replacement for deep product thinking, and it reinforces the importance of participating in broader product discussions to make better-informed decisions about which solutions to build."]];
- return `<section id="reflections" class="reflections-section" aria-labelledby="reflections-title"><div class="flow-container"><div class="v3-editorial dish-opening"><h2 id="reflections-title" class="type-section-heading">Reflections</h2><div class="reflection-list">${items.map(([title,body],i)=>`<details class="reflection-item"><summary><span class="type-eyebrow reflection-number">0${i+1}</span><span class="type-h3">${title}</span><span class="reflection-toggle" aria-hidden="true"></span></summary><p>${body}</p></details>`).join('')}</div></div></div></section>`;
+ return CaseStudyReflections(items);
 }
-function ContactFooter() {
- return `<footer id="contact" class="contact-footer" aria-labelledby="contact-title"><div class="flow-container"><h2 id="contact-title">What could the future look like?</h2><p class="footer-invitation">Let’s design what’s next.</p><p class="footer-availability">I’m open to new projects and collaborations.</p><div class="footer-columns"><div><p class="type-eyebrow">Contact</p><div class="footer-email-row"><span>Say <a href="mailto:hello@sam-serif.com">hello@sam-serif.com</a></span><button class="copy-email" type="button" aria-live="polite">Copy</button></div><a class="footer-social-link" href="https://www.linkedin.com/in/samserif23/" target="_blank" rel="noopener noreferrer" aria-label="Samuel Bendriem on LinkedIn (opens in a new tab)"><span aria-hidden="true">in</span></a></div><div id="about"><p class="type-eyebrow">About</p><p>I’m a hands-on senior product designer who combines human-centered thinking with visual and interaction design. I enjoy helping teams understand what they should build, then designing how it actually works, especially when that means making complex products easier for people to understand and use.</p></div></div><div class="footer-bottom"><span>Samuel Bendriem · Product Designer</span><a href="#top">Back to top <span class="footer-up" aria-hidden="true">↑</span></a><span>St. Louis, Missouri · © 2026</span></div></div></footer>`;
-}
+
 document.querySelector('#app').innerHTML = CaseStudyHero()+AtAGlance()+`<article class="dish-project" aria-label="The Dish App case study">${DishIntro()+Onboarding()+Feed()+Find()}</article>`+Brightlines()+Reflections()+ThanksSection()+ContactFooter();
 
 initializeStatusComparison();
@@ -97,40 +93,7 @@ window.addEventListener('scroll', updateHeaderTheme, { passive: true });
 window.addEventListener('resize', updateHeaderTheme);
 updateHeaderTheme();
 
-// Decorative cursor spotlight; no pointer interception or trailing animation.
-const revealEnabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-document.querySelectorAll('.hero,.contact-footer').forEach(surface=>{
-let revealFrame = 0;
-let cursorPoint = null;
-function hidePattern() {
-  cancelAnimationFrame(revealFrame);
-  revealFrame = 0;
-  cursorPoint = null;
-  surface.classList.remove('pattern-revealed');
-}
-function paintPattern() {
-  revealFrame = 0;
-  if (!cursorPoint || !revealEnabled.matches) return;
-  const rect = surface.getBoundingClientRect();
-  const x = cursorPoint.x - rect.left;
-  const y = cursorPoint.y - rect.top;
-  if (x < 0 || y < 0 || x > rect.width || y > rect.height) { hidePattern(); return; }
-  surface.style.setProperty('--cursor-x', `${x}px`);
-  surface.style.setProperty('--cursor-y', `${y}px`);
-  surface.classList.add('pattern-revealed');
-}
-surface.addEventListener('pointermove', event => {
-  if (!revealEnabled.matches || event.pointerType === 'touch') return;
-  cursorPoint = { x: event.clientX, y: event.clientY };
-  if (!revealFrame) revealFrame = requestAnimationFrame(paintPattern);
-}, { passive: true });
-surface.addEventListener('pointerleave', hidePattern);
-surface.addEventListener('pointercancel', hidePattern);
-window.addEventListener('blur', hidePattern);
-window.addEventListener('scroll', hidePattern, { passive: true });
-revealEnabled.addEventListener('change', hidePattern);
-
-});
+initializePatternReveal();
 
 // Reference choreography, triggered only when this section comes into view.
 const flowStage = document.querySelector('.flow-stage');
@@ -185,34 +148,6 @@ document.querySelectorAll('.feed-explore').forEach(button=>button.addEventListen
 document.querySelector('.feed-close').addEventListener('click',()=>feedDialog.close());
 feedDialog.addEventListener('close',()=>{document.body.classList.remove('feed-modal-open');feedExplore?.focus();});
 
-// Non-interactive layout reference aligned to the shared 1312px container.
-const layoutGuide = document.createElement('div');
-layoutGuide.className = 'layout-guide';
-layoutGuide.setAttribute('aria-hidden','true');
-layoutGuide.hidden = true;
-const guideColumns = `<div class="layout-guide-columns">${'<span></span>'.repeat(12)}</div>`;
-layoutGuide.innerHTML = `<div class="layout-guide-body">${guideColumns}</div><div class="layout-guide-hero">${guideColumns}</div>`;
-function syncHeroGuide(){
- const height=Math.max(0,Math.min(window.innerHeight,hero.getBoundingClientRect().bottom));
- layoutGuide.style.setProperty('--hero-guide-height',height+'px');
-}
-window.addEventListener('scroll',syncHeroGuide,{passive:true});
-window.addEventListener('resize',syncHeroGuide);
-syncHeroGuide();
-document.body.append(layoutGuide);
-const gridToggle = document.querySelector('.setting-toggle.grid-toggle');
-function setLayoutGuide(visible) {
- layoutGuide.hidden = !visible;
- if(visible) syncHeroGuide();
- gridToggle.setAttribute('aria-pressed',String(visible));
- gridToggle.setAttribute('aria-label',visible?'Hide layout grid':'Show layout grid');
- try {localStorage.setItem('tanooki-layout-grid',String(visible));} catch {}
-}
-let savedLayoutGuide = false;
-try {savedLayoutGuide = localStorage.getItem('tanooki-layout-grid') === 'true';} catch {}
-setLayoutGuide(savedLayoutGuide);
-gridToggle.addEventListener('click',()=>setLayoutGuide(layoutGuide.hidden));
-
 // Accessible embedded prototype tabs and scrollable screen sequences.
 const prototypeTabs=[...document.querySelectorAll('.prototype-tab')];
 function selectPrototype(tab,focus=false) {
@@ -254,46 +189,7 @@ function syncPrototypeOrientation(){document.querySelectorAll('.prototype-tabs')
 horizontalPrototypeTabs.addEventListener('change',syncPrototypeOrientation);
 syncPrototypeOrientation();
 
-// Review-only annotations: document role, HTML level and computed typography.
-const headingRoles = {H1:'page-title',H2:'section-heading',H3:'subsection-heading',H4:'detail-heading',H5:'paragraph-heading',H6:'detail-heading'};
-const headingLabels = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,.prototype-tab > .type-h3')].map(heading=>{
- const label=document.createElement('span');
- label.className='heading-type-label';
- label.setAttribute('aria-hidden','true');
- heading.classList.add('heading-type-target');
- heading.append(label);
- return {heading,label};
-});
-const typeLabelToggle=document.querySelector('.type-label-toggle');
-function refreshHeadingLabels(){
- const root=getComputedStyle(document.documentElement);
- headingLabels.forEach(({heading,label})=>{
-  const style=getComputedStyle(heading);
-  const token=[...heading.classList].find(name=>/^type-(display|section-heading|h[1-3]|eyebrow|caption|body)$/.test(name));
-  const key=token?.slice(5);
-  const exceptions=key?['size','leading','weight'].filter((part,i)=>Math.abs(parseFloat(root.getPropertyValue(`--type-${key}-${part}`))-parseFloat([style.fontSize,style.lineHeight,style.fontWeight][i]))>.1):[];
-  label.textContent=`${headingRoles[heading.tagName]||'tab-label'} · ${heading.tagName.toLowerCase()} · ${style.fontSize}${exceptions.length?' · override':''}`;
-  label.dataset.override=String(exceptions.length>0);
-  label.title=`${token||'No shared type class'} | ${style.fontFamily} | weight ${style.fontWeight} | ${style.fontSize} / ${style.lineHeight}${exceptions.length?' | Overrides: '+exceptions.join(', '):''}`;
- });
-}
-typeLabelToggle.addEventListener('click',()=>{
- const enabled=typeLabelToggle.getAttribute('aria-pressed')!=='true';
- typeLabelToggle.setAttribute('aria-pressed',String(enabled));
- document.body.classList.toggle('show-type-labels',enabled);
- if(enabled)refreshHeadingLabels();
-});
-window.addEventListener('resize',()=>{if(document.body.classList.contains('show-type-labels'))refreshHeadingLabels();});
-document.fonts.ready.then(refreshHeadingLabels);
-
-const settings=document.querySelector('.review-settings');
-const settingsTrigger=settings.querySelector('.settings-trigger');
-const settingsPanel=settings.querySelector('.settings-panel');
-function setSettingsOpen(open){const visible=Boolean(settings.closest('.mobile-menu'))||open;settingsPanel.hidden=!visible;settingsTrigger.setAttribute('aria-expanded',String(visible));}
-settingsTrigger.addEventListener('click',()=>setSettingsOpen(settingsPanel.hidden));
-document.addEventListener('click',event=>{if(!settings.contains(event.target))setSettingsOpen(false);});
-settings.addEventListener('keydown',event=>{if(event.key==='Escape'&&!settings.closest('.mobile-menu')){setSettingsOpen(false);settingsTrigger.focus();}});
-settings.addEventListener('focusout',event=>{if(!settings.contains(event.relatedTarget))setSettingsOpen(false);});
+const {settings,settingsPanel,setSettingsOpen}=initializeReviewSettings();
 document.querySelector('#feed').setAttribute('aria-labelledby','feed-duplicate-title');
 
 // Keep navigation available on upward scroll, focus, and while settings are open.

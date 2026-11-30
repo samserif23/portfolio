@@ -80,3 +80,39 @@
 - Reflections is tan with three user-provided expandable items; no eyebrow. Footer uses shared hero pattern and cursor reveal, “Let’s design what’s next.”, email copy and LinkedIn https://www.linkedin.com/in/samserif23/. Email only is explicitly underlined.
 - Status remains the last major section awaiting visual evidence. Responsive and final content QA remain; no public deployment.
 - Checkpoint validation: JavaScript syntax checks for app.js, shared-viewers.js, sandbox.js and git diff --check pass.
+
+
+## November 19 — GitLab launch (supersedes earlier deployment notes)
+- User authorized launch; explicitly confirmed noindex on Tanooki only, main sam-serif.com stays searchable.
+- LIVE verified: https://tanooki-site-db7404.gitlab.io/tanooki/ (HTML noindex confirmed and browser rendered; no console errors observed).
+- Private GitLab repository: https://gitlab.com/sam-serif-group/tanooki-site , project ID 89174608. Public Pages access; repo remains private.
+- Local branch v3-layout-explorations tracks gitlab/main. GitHub origin preserved but no longer publishing destination. Push explicitly with `git push gitlab HEAD:main`.
+- Launch commit 33f5971. Successful first pipeline 3090374385; deploy job 18192268099.
+- .gitlab-ci.yml runs publish.py on default branch main; publishes public/tanooki plus noindex root redirect. It copies assets/fonts/JS/CSS, main HTML, Brightlines and linked sandbox; excludes notes/captures/review/type-scale. public/ ignored. Script expects a clean checkout (no existing public/).
+- Desktop and mobile name/avatar now return to https://sam-serif.com/ . No changes to live Semplice or DNS records.
+- GitLab CLI /tmp/tanooki-glab/bin/glab v1.131.0 authenticated as hello1735. Credentials in OS keyring; config in ~/Library/Application Support/glab-cli/config.yml. CLI currently temporary; reinstall if cleaned up. Git credential helper configured by glab. Never print tokens.
+- Custom domain work.sam-serif.com registered in GitLab with automatic SSL enabled BUT NOT VERIFIED/CONNECTED. DNS remains pending. GitLab verification code: 28307d8e3e63b5583eddf6455eb7d12c.
+- Squarespace manages DNS. Signed-in Chrome reached https://account.squarespace.com/domains/managed/sam-serif.com ; DNS navigation was slow/timed out. NO DNS records saved.
+- Next session: add CNAME work -> sam-serif-group.gitlab.io (confirm current GitLab instructions), TXT _gitlab-pages-verification-code.work -> gitlab-pages-verification-code=28307d8e3e63b5583eddf6455eb7d12c; verify domain via GitLab and wait for valid HTTPS; then verify https://work.sam-serif.com/tanooki/ . Keep apex/www/email records unchanged. User asked to stop to conserve credits.
+- This handoff addition is local, not committed; avoid accidentally treating it as unrelated user edits next session.
+
+
+## USDR structural draft — 2026-11-24
+- Local draft in `usdr/`; offline review file `usdr/preview.html`, regenerated with `node usdr/make-preview.mjs`. No publishing or remote push.
+- Shared Hero, At a glance, section wrapper, ContactFooter and cursor reveal extracted to `shared/case-study-blocks.js`; Tanooki wrappers preserve its wording. Both pages use the same styles.css and typography.css. publish.py includes shared/ so existing Tanooki publication keeps resolving imports.
+- USDR theme uses verified existing #0d2840. Existing hero title, opening text and timeline retained; At a glance is lorem ipsum; remaining sections are named placeholders, including Reflections. No substantive copy revisions.
+- Structure and asset priorities recorded in usdr/README.md. Detailed content transfer, mobile polish and design iterations deferred.
+- Syntax checks, shared Tanooki rendering check, USDR section-order and placeholder checks passed. Browser QA unavailable: local HTTP server binding blocked by environment.
+
+
+## November 30 — USDR checkpoint (supersedes draft notes above)
+- Main draft: `/usdr/`. User-approved copy is now populated; do not revert to lorem ipsum. Remaining image notes, viewer intro lorem ipsum, and blank Credits remain intentional pending review.
+- Shared components remain in shared/case-study-blocks.js, with styles.css and typography.css shared by Tanooki and USDR. USDR overrides in usdr/usdr.css.
+- Real assets copied to assets/usdr/; reorganizing Desktop source folders does not affect these copies. Before/After discovery viewer defaults After. Grant iterations V1/V2/V3/Final map to source V2/V3/V4/Final. Mobile screens, four bottom-aligned avatar/share-modal iterations, and fishbone image are populated.
+- People/Teams viewer retains browser banner. Hotspots connect People ↔ Teams, Gretchen row ↔ user profile, first Administrative Services row (State of Nevada parent team) ↔ team profile. Row/back indicators are on left; tab indicators on right. Reduced-motion disables pulse animation.
+- Tabbed and hotspot images preload. On November 30 preview server stopped, causing uncached screens to fail; restarted on 4184. Check server before blaming source assets.
+- `/usdr/strategy-sandbox/`: separate editable duplicate of Product strategy, preceded by the three fishbone insights in three columns. Linked from USDR Settings. Next work likely strategy layout experiments; await user's direction. Main section unchanged by sandbox edits.
+- `/fishbone/`: standalone original interactive research-to-North-Star React app, original styling preserved. Editable source in fishbone/source; build instructions in fishbone/README.md. Integrating portfolio styling is deferred.
+- Local preview: python3 -m http.server 4184 --bind 127.0.0.1 from this worktree. Use fresh query if cached. Latest USDR script v29; CSS v22; strategy script v2.
+- Rebuild offline USDR preview: node usdr/make-preview.mjs (checks section order and shared Tanooki rendering). Generated preview embeds all assets.
+- No USDR publication authorized. GitHub checkpoint requested; do not push GitLab or run deployment without explicit authorization. Existing earlier Brightlines edits are preserved in the checkpoint.
