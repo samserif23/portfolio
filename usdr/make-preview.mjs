@@ -14,7 +14,7 @@ const stripImports=code=>code.replace(/^import .*?;\n/gm,'');
 function render(source,stop){
   const app={innerHTML:''};
   const context={document:{querySelector:selector=>{assert.equal(selector,'#app');return app;}}};
-  vm.runInNewContext(shared+'\n'+thanks+'\n'+source.split(stop)[0],context);
+  vm.runInNewContext(shared+'\n'+thanks+'\n'+source.split('\ninitializeStrategy();')[0],context);
   return app.innerHTML;
 }
 const usdr=stripImports(read('usdr/usdr.js'));
@@ -37,9 +37,10 @@ function css(filename){const base=path.dirname(path.join(root,filename));return 
 const styles=['styles.css','typography.css','thanks-section.css','onboarding-viewer.css','usdr/usdr.css'].map(css).join('\n');
 const html=markup.replace(/src="(\.\.\/assets\/[^"]+)"/g,(_,src)=>`src="${embed(path.resolve(folder,src))}"`);
 const renderLine=usdr.indexOf("document.querySelector('#app').innerHTML=");
-const after=usdr.slice(usdr.indexOf('\ninitializePatternReveal();',renderLine)).replace('initializeThanksSection();','initializeThanksGrids();');
+const after=usdr.slice(usdr.indexOf('\ninitializeStrategy();',renderLine)).replace('initializeThanksSection();','initializeThanksGrids();');
 const reveal=shared.slice(shared.indexOf('function initializePatternReveal'));
 const animation=read('thanks-grid.js').replace(/^(\s*)export /gm,'$1');
-const scripts=read('vendor/p5.min.js')+'\n'+animation+'\n'+reveal+'\n'+after;
+const strategy=usdr.slice(usdr.indexOf('const strategyItems='),usdr.indexOf('function SectionBlock(chapter)'));
+const scripts=read('vendor/p5.min.js')+'\n'+animation+'\n'+reveal+'\n'+strategy+'\n'+after;
 fs.writeFileSync(path.join(folder,'preview.html'),`<!doctype html><html lang="en" data-palette="cool" data-case-study="usdr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>USDR — Case study draft</title><style>${styles}</style></head><body><a class="skip" href="#at-a-glance">Skip to case study</a>${html}<script>${scripts.replaceAll('</script','<\\/script')}</script></body></html>`);
 console.log('Verified section order, placeholders and shared Tanooki rendering. Built usdr/preview.html.');
