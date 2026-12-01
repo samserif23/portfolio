@@ -39,16 +39,9 @@
 
 .usdr-network-viewer{margin:48px 0 0}.usdr-network-viewer .prototype-content,.usdr-network-viewer .desktop-browser-canvas{background:#fff}#profile-pages .usdr-section-copy>h3{margin:0 0 24px}
 
-.usdr-barriers{background:#fff!important}.usdr-fishbone-placeholder{width:100%;aspect-ratio:1.92;display:grid;place-items:center;background:#eef3f6;border:1px dashed #b4c3ce;color:var(--muted);margin:0 0 32px}.usdr-barrier-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--project-rule)}.usdr-barrier-insights article{padding:24px}.usdr-barrier-insights article:first-child{padding-left:0}.usdr-barrier-insights article+article{border-left:1px solid var(--project-rule)}.usdr-insight-number{display:block;color:var(--project-accent);margin-bottom:16px}.usdr-barrier-insights h3{margin:0 0 16px}.usdr-barrier-insights p{margin:0;color:var(--muted)}
+.usdr-barriers{background:#fff!important}.usdr-fishbone-placeholder{width:100%;aspect-ratio:1.92;display:grid;place-items:center;background:#eef3f6;border:1px dashed #b4c3ce;color:var(--muted);margin:0 0 32px}.usdr-barrier-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--project-rule)}.usdr-barrier-insights article{padding:24px}.usdr-barrier-insights article:first-child{padding-left:0}.usdr-barrier-insights article+article{border-left:1px solid var(--project-rule)}.usdr-insight-number{display:block;color:var(--project-accent);margin-bottom:16px}.usdr-barrier-insights :is(h3,h4){margin:0 0 16px}.usdr-barrier-insights p{margin:0;color:var(--muted)}
 @media(max-width:800px){.usdr-barrier-insights{grid-template-columns:1fr}.usdr-barrier-insights article{padding:24px 0}.usdr-barrier-insights article+article{border-left:0;border-top:1px solid var(--project-rule)}.usdr-fishbone-placeholder{min-height:200px}}
 
-/* Align the Designs heading with its first subsection on desktop. */
-@media(min-width:1101px){
- #designs>.flow-container{position:relative}
- #designs>.flow-container>.dish-opening{position:absolute;top:0;left:0;width:100%;margin:0;pointer-events:none}
- #grant-collaboration{padding-top:0}
- #grant-collaboration>.usdr-grant-intro{margin-top:0}
-}
 
 .usdr-discovery-placeholder{width:100%;aspect-ratio:16/9;min-height:200px;display:grid;place-items:center;background:#eef3f6;border:1px dashed #b4c3ce;color:var(--muted);text-align:center;padding:24px;margin-block:48px}
 
@@ -81,3 +74,18 @@
 .to-team-profile .usdr-hotspot-pulse{left:-18px;right:auto}
 .usdr-directory-hotspot.team-profile-back{left:5.4%;top:10.5%;width:10.2%;height:2.6%}
 .team-profile-back .usdr-hotspot-pulse{left:-18px;right:auto}
+
+/* Discovery uses the shared USDR light-gray section surface. */
+#rethinking-grant-discovery,#credits{background:var(--dish-paper)}
+
+/* Full-width white band; retain the existing inner content geometry. */
+#profiles.usdr-human-connection,#profiles.usdr-human-connection::before{background:#fff}
+
+#profiles-title{margin:0 0 24px}
+
+/* Four-column section titles; copy retains the column-six alignment. */
+@media(min-width:1101px){
+ :is(#barriers,#northstar,#designs,#outcomes,#reflections,#credits) .dish-opening>h2{grid-column:1 / 5;align-self:start}
+ #grant-collaboration{padding-top:0}
+ #grant-collaboration>.usdr-grant-intro{margin-top:0}
+}

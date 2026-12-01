@@ -1,29 +1,27 @@
-"""Assemble the public site without publishing project notes or Git history."""
+"""Assemble sibling case-study sites locally; this does not deploy them."""
 from pathlib import Path
+import argparse
 import shutil
 
 source = Path(__file__).resolve().parent
-public = source / "public"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, default=source / 'public')
+args = parser.parse_args()
+public = args.output.resolve()
 if public.exists():
-    raise SystemExit("public/ already exists; use a clean checkout for publishing")
-site = public / "tanooki"
-site.mkdir(parents=True)
-for pattern in ("*.css", "*.js"):
+    raise SystemExit(f'{public} already exists; use a fresh output directory')
+public.mkdir(parents=True)
+for pattern in ('*.css', '*.js'):
     for path in source.glob(pattern):
-        shutil.copy2(path, site / path.name)
-for name in ("index.html", "brightlines.html"):
-    shutil.copy2(source / name, site / name)
-for name in ("assets", "fonts", "tanooki-sandbox", "shared"):
-    shutil.copytree(source / name, site / name)
-# The thank-you animation imports this locally; fail publishing if it is absent.
-(site / "vendor").mkdir()
-shutil.copy2(source / "vendor" / "p5.min.js", site / "vendor" / "p5.min.js")
-for path in site.rglob("*.html"):
+        shutil.copy2(path, public / path.name)
+for name in ('index.html', 'brightlines.html'):
+    shutil.copy2(source / name, public / name)
+for name in ('assets', 'fonts', 'shared', 'tanooki', 'usdr', 'tanooki-sandbox'):
+    shutil.copytree(source / name, public / name,
+                    ignore=shutil.ignore_patterns('README.md', '*.mjs', 'preview.html', 'review.html'))
+(public / 'vendor').mkdir()
+shutil.copy2(source / 'vendor' / 'p5.min.js', public / 'vendor' / 'p5.min.js')
+for path in public.rglob('*.html'):
     if '<meta name="robots" content="noindex">' not in path.read_text():
-        raise SystemExit(f"Missing noindex: {path}")
-(public / "index.html").write_text('''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=tanooki/"><title>Tanooki case study</title></head>
-<body><a href="tanooki/">View the Tanooki case study</a></body></html>
-''')
-print("Published files assembled in public/tanooki/")
+        raise SystemExit(f'Missing noindex: {path}')
+print(f'Assembled {public}/tanooki/ and {public}/usdr/ (not deployed).')

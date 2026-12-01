@@ -5,7 +5,6 @@ Authoritative type tokens and utilities: `typography.css`. Loaded after layout C
 | Utility | Family | Desktop size / leading | Mobile size / leading | Weight |
 |---|---|---|---|---|
 | type-display | Newsreader | 80 / 88 | 48 / 53 | 400 |
-| type-h1 | Newsreader | 56 / 62 | 38 / 44 | 400 |
 | type-h2 | Newsreader | 40 / 46 | 30 / 36 | 400 |
 | type-h3 | Inter | 28 / 36 | 24 / 31 | 500 |
 | type-body | Inter | 17 / 27 | 16 / 26 | 400 |
@@ -14,9 +13,9 @@ Authoritative type tokens and utilities: `typography.css`. Loaded after layout C
 
 Values are px. Mobile breakpoint remains max-width:600px. Each role exposes `--type-ROLE-font`, `-size`, `-leading`, and `-weight`. Editorial tracking is -.02em; body tracking normal; uppercase eyebrow tracking .08em. Newsreader is variable with verified wght and opsz axes and `font-optical-sizing:auto`.
 
-Visual roles do not determine HTML hierarchy: hero is h1/type-display, Dish is h2/type-h1, overview statements and onboarding are h2/type-h2, subsection headings are h3/type-h3. Body and supporting text use Body; UI/facts/figure captions use Caption. Eyebrows/project labels use Mono. Logo remains white Source Sans 3 bold as an explicit brand exception.
+Visual roles do not determine HTML hierarchy: hero is h1/type-display, Dish is h2/type-display-h2, overview statements and onboarding are h2/type-h2, subsection headings are h3/type-h3. Body and supporting text use Body; UI/facts/figure captions use Caption. Eyebrows/project labels use Mono. Logo remains white Source Sans 3 bold as an explicit brand exception.
 
-The temporary `/type-scale/` route shows each style, both specifications and live computed sizes, using case-study text. No Brightlines section added; type-h1 is available when it enters scope.
+The temporary `/type-scale/` route shows each style, both specifications and live computed sizes, using case-study text. The legacy 56px editorial token has been retired. Use the current design-system spec for the active scale.
 
 ## Earlier layout notes (typography values below superseded)
 

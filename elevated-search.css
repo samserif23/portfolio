@@ -6,7 +6,7 @@
 @media(max-width:900px){#elevated-search .sandbox-search-comparison{grid-template-columns:1fr;gap:40px}}
 @media(max-width:600px){#elevated-search .sandbox-search-surface{padding:16px;border-radius:16px}#elevated-search .sandbox-search-screens{gap:12px}}
 
-#elevated-search .sandbox-search-surface>h4{margin:0 0 24px}
+#elevated-search .sandbox-search-surface>h3{margin:0 0 24px}
 
 /* Keep paired Find screens larger on mobile, with a lighter panel inset. */
 @media(max-width:600px){

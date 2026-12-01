@@ -12,3 +12,6 @@ Read the November 30 checkpoint in ../HANDOFF.md for current status; earlier pla
 - Local preview: python3 -m http.server 4184 --bind 127.0.0.1 from this worktree. Use fresh query if cached. Latest USDR script v29; CSS v22; strategy script v2.
 - Rebuild offline USDR preview: node usdr/make-preview.mjs (checks section order and shared Tanooki rendering). Generated preview embeds all assets.
 - No USDR publication authorized. GitHub checkpoint requested; do not push GitLab or run deployment without explicit authorization. Existing earlier Brightlines edits are preserved in the checkpoint.
+
+## Latest sibling-site checkpoint
+See the final November 30 checkpoint in `../HANDOFF.md`. USDR and Tanooki share one private GitHub repository, with separate `/usdr/` and `/tanooki/` routes and reciprocal footer links. The local design-system spec is at `/design-system/`. Main-page typography, section copy, and backgrounds have been updated; the strategy sandbox remains an independent experiment. Publication is still not authorized.

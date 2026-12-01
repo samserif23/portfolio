@@ -15,7 +15,7 @@
  #feed-elevated .feed-comparison-floating{max-width:680px;margin-inline:auto}
 }
 
-#feed-elevated .feed-story>h4{margin:0 0 24px}
+#feed-elevated .feed-story>h3{margin:0 0 24px}
 
 #feed-elevated .feed-comparison-floating>.annotated-phone:not(.feed-reel-companion){justify-self:end}
 #feed-elevated .feed-comparison-floating>.feed-reel-companion{justify-self:start}

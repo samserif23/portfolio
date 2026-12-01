@@ -116,3 +116,15 @@
 - Local preview: python3 -m http.server 4184 --bind 127.0.0.1 from this worktree. Use fresh query if cached. Latest USDR script v29; CSS v22; strategy script v2.
 - Rebuild offline USDR preview: node usdr/make-preview.mjs (checks section order and shared Tanooki rendering). Generated preview embeds all assets.
 - No USDR publication authorized. GitHub checkpoint requested; do not push GitLab or run deployment without explicit authorization. Existing earlier Brightlines edits are preserved in the checkpoint.
+
+## November 30 — sibling sites and typography checkpoint
+- Both projects remain in the private GitHub `samserif23/tanooki-site` repository. There is no separate USDR repository. New checkpoint branch: `portfolio/usdr-tanooki-2026-11-30`.
+- Canonical local routes are `/tanooki/` and `/usdr/`, with reciprocal footer links. Tanooki scripts now live under `tanooki/`; its sandbox is `/tanooki/sandbox/`. Root, old Brightlines, and old sandbox entry points redirect for compatibility.
+- Shared `styles.css`, `typography.css`, and `shared/case-study-blocks.js` remain connected. `publish.py` now assembles both sibling sites but does not deploy; no GitLab push or publication authorized in this checkpoint.
+- `/design-system/` provides a generated typography/style spec with heading usage and component tables. Rebuild via `python3 design-system/build-spec.py`; it renders component markup and resolves typography from source, not browser-computed styles. Browser visual QA remains incomplete.
+- Display H1 uses `.type-display`; Display H2 `.type-display-h2` (48/54 desktop, 38/44 mobile); Display H3 `.type-display-h3` (40/46 desktop, 30/36 mobile). Legacy `.type-h1` is retired.
+- Paragraph foundations: `.type-h3` 28/36 (24/31 mobile), `.type-h4` 22/30, `.type-h5` 18/26. Actual paragraph heading tags standardized. Non-heading classes: `.reflection-title`, `.approach-term`, `.footer-project-link`, `.viewer-tab-label`. Review labels distinguish visual style from HTML tag.
+- Footer uses shared Display H2 and H3; thank-you animation/fallback unchanged. Mobile menu links use Display H2; feed dialog title is H3 with shared Display H3. Eyebrow typography is documented with components.
+- USDR has approved four iteration labels/captions from Mark as Interested through Leave a Note; original image order preserved. Section titles updated per user copy. Discovery and Credits use light gray; Human Connection uses a full-width white band. Human Connection heading is above copy in column 6. Six main left-side titles span four desktop columns; grant intro uses a shared grid instead of absolute title positioning. Insight headings use H4.
+- Main USDR strategy title changed; standalone strategy sandbox keeps its separate wording/layout for experimentation.
+- Validation: JavaScript syntax for 27 source files, offline USDR/shared Tanooki render checks, spec regeneration, local publication assembly, and git diff whitespace checks passed. No public deployment performed.
