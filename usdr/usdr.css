@@ -6,7 +6,7 @@
 .hero .site-header.over-contact,.hero .site-header.over-content.over-contact{background:var(--red);color:var(--cream)}
 .hero .site-header.over-contact .wordmark{color:var(--cream)}
 .usdr-block{border-top:1px solid var(--project-rule)}
-.usdr-block:nth-child(even){background:var(--dish-paper)}
+.usdr-block:nth-child(odd){background:var(--dish-paper)}
 .draft-label{display:block;color:var(--muted);margin-bottom:16px}
 .draft-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 .draft-slot{min-height:180px;display:grid;place-items:center;border:1px dashed #adbcc8;background:rgba(13,40,64,.025);color:#536575;padding:24px;text-align:center}
@@ -89,3 +89,20 @@
  #grant-collaboration{padding-top:0}
  #grant-collaboration>.usdr-grant-intro{margin-top:0}
 }
+
+/* Opening desktop-to-mobile feature glimpse. */
+.usdr-collaboration-preview{background:#efefef;padding-block:96px;scroll-margin-top:100px}
+.usdr-preview-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-bottom:64px}
+.usdr-preview-intro h2,.usdr-preview-intro p{grid-column:6 / -1;margin:0}
+.usdr-preview-intro p{margin-top:28px}
+.usdr-preview-devices{display:block;width:100%;height:auto}
+@media(max-width:800px){.usdr-collaboration-preview{padding-block:64px}.usdr-preview-intro{margin-bottom:40px}.usdr-preview-intro h2,.usdr-preview-intro p{grid-column:1 / -1}}
+
+.usdr-discovery-image{display:block;width:100%;height:auto;margin-block:40px 64px}
+
+/* Full-width interactive network prototype. */
+#profile-pages .usdr-network-viewer{width:100%;margin:0}
+#profile-pages .usdr-network-viewer .prototype-content{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#profile-pages .usdr-prototype-caption{margin:24px 0;color:var(--muted);font-size:.875rem}
+@media(min-width:801px){#profile-pages .usdr-prototype-caption{margin-left:calc((100% - 11 * 24px) * 5 / 12 + 5 * 24px)}}
+@media(max-width:800px){#profile-pages .usdr-network-viewer{width:100%;margin-inline:0}#profile-pages .usdr-network-viewer .prototype-content{padding:0}}
