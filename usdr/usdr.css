@@ -106,3 +106,7 @@
 #profile-pages .usdr-prototype-caption{margin:24px 0;color:var(--muted);font-size:.875rem}
 @media(min-width:801px){#profile-pages .usdr-prototype-caption{margin-left:calc((100% - 11 * 24px) * 5 / 12 + 5 * 24px)}}
 @media(max-width:800px){#profile-pages .usdr-network-viewer{width:100%;margin-inline:0}#profile-pages .usdr-network-viewer .prototype-content{padding:0}}
+
+.usdr-preview-composition{position:relative}.usdr-preview-phone{position:absolute;left:71.8%;top:20.25%;width:22.5%;height:auto;filter:drop-shadow(0 18px 18px #0002)}
+
+.usdr-preview-composition{padding-bottom:12%}.usdr-preview-devices{width:76.7%;border-radius:10px;box-shadow:0 18px 36px #0002}.usdr-preview-phone{left:70%;top:22%;width:22.5%}
