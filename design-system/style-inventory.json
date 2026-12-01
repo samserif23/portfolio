@@ -9003,7 +9003,7 @@
     "selector": "#feed-elevated .feed-layout",
     "condition": "All widths",
     "declarations": "grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:32px;margin-top:0;align-items:start",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9012,7 +9012,7 @@
     "selector": "#feed-elevated .feed-layout>div:first-child",
     "condition": "All widths",
     "declarations": "grid-column:2;grid-row:1;min-width:0",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9021,7 +9021,7 @@
     "selector": "#feed-elevated .feed-layout>.feed-story",
     "condition": "All widths",
     "declarations": "grid-column:1;grid-row:1;min-width:0",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9030,7 +9030,7 @@
     "selector": "#feed-elevated .feed-comparison-floating",
     "condition": "All widths",
     "declarations": "grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-inline:16px",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9039,7 +9039,7 @@
     "selector": "#feed-elevated .feed-comparison-floating>.annotated-phone",
     "condition": "All widths",
     "declarations": "width:85%;max-width:none;margin-top:0;align-self:start;justify-self:center",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9048,7 +9048,7 @@
     "selector": "#feed-elevated .feed-notes",
     "condition": "All widths",
     "declarations": "grid-template-columns:1fr",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9057,7 +9057,7 @@
     "selector": "#feed-elevated .feed-notes li",
     "condition": "All widths",
     "declarations": "padding:20px 0",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9066,7 +9066,7 @@
     "selector": "#feed-elevated .feed-notes li+li",
     "condition": "All widths",
     "declarations": "border-left:0;border-top:1px solid var(--project-rule)",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9075,7 +9075,7 @@
     "selector": "#feed-elevated .feed-notes li::before",
     "condition": "All widths",
     "declarations": "margin-bottom:8px",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9084,7 +9084,7 @@
     "selector": "#feed-elevated .feed-layout",
     "condition": "@media(max-width:1100px)",
     "declarations": "grid-template-columns:minmax(0,1fr);gap:32px",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9093,7 +9093,7 @@
     "selector": "#feed-elevated .feed-layout>.feed-story",
     "condition": "@media(max-width:1100px)",
     "declarations": "grid-column:1;grid-row:2",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9102,7 +9102,7 @@
     "selector": "#feed-elevated .feed-layout>div:first-child",
     "condition": "@media(max-width:1100px)",
     "declarations": "grid-column:1;grid-row:1",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9111,7 +9111,7 @@
     "selector": "#feed-elevated .feed-comparison-floating",
     "condition": "@media(max-width:1100px)",
     "declarations": "max-width:680px;margin-inline:auto",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9120,7 +9120,7 @@
     "selector": "#feed-elevated .feed-story>h3",
     "condition": "All widths",
     "declarations": "margin:0 0 24px",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9129,7 +9129,7 @@
     "selector": "#feed-elevated .feed-comparison-floating>.annotated-phone:not(.feed-reel-companion)",
     "condition": "All widths",
     "declarations": "justify-self:end",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9138,7 +9138,7 @@
     "selector": "#feed-elevated .feed-comparison-floating>.feed-reel-companion",
     "condition": "All widths",
     "declarations": "justify-self:start",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9147,7 +9147,7 @@
     "selector": "#feed-elevated .feed-comparison-floating",
     "condition": "All widths",
     "declarations": "grid-template-columns:repeat(2,minmax(0,1fr));width:85%;margin-left:auto;margin-right:0",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9156,7 +9156,7 @@
     "selector": "#feed-elevated .feed-comparison-floating>.annotated-phone",
     "condition": "All widths",
     "declarations": "width:100%",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9165,7 +9165,7 @@
     "selector": "#feed-elevated .feed-comparison-floating",
     "condition": "@media(max-width:1100px)",
     "declarations": "width:100%;max-width:none;margin-inline:auto",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9174,7 +9174,7 @@
     "selector": "#feed-elevated",
     "condition": "All widths",
     "declarations": "margin-top:64px",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9183,7 +9183,7 @@
     "selector": "#feed-elevated .prototype-content",
     "condition": "@media(max-width:600px)",
     "declarations": "padding:20px 12px",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9192,7 +9192,7 @@
     "selector": "#feed-elevated .feed-comparison-floating",
     "condition": "@media(max-width:600px)",
     "declarations": "padding-inline:0;gap:8px;width:100%",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9201,7 +9201,7 @@
     "selector": "#feed-elevated .feed-comparison-floating>.annotated-phone",
     "condition": "@media(max-width:600px)",
     "declarations": "width:100%;max-width:none",
-    "source": "elevated-feed.css",
+    "source": "tanooki/elevated-feed.css",
     "projects": [
       "Tanooki"
     ]
@@ -9210,7 +9210,7 @@
     "selector": "#elevated-search .sandbox-search-comparison",
     "condition": "All widths",
     "declarations": "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9219,7 +9219,7 @@
     "selector": "#elevated-search .sandbox-search-surface",
     "condition": "All widths",
     "declarations": "margin:0;padding:24px;background:var(--prototype-paper);border:1px solid rgba(0,0,0,.06);border-radius:20px;box-shadow:0 4px 12px rgba(35,30,25,.04),0 18px 48px rgba(35,30,25,.07)",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9228,7 +9228,7 @@
     "selector": "#elevated-search .sandbox-search-screens",
     "condition": "All widths",
     "declarations": "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9237,7 +9237,7 @@
     "selector": "#elevated-search .sandbox-search-screens img",
     "condition": "All widths",
     "declarations": "display:block;width:100%;height:auto",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9246,7 +9246,7 @@
     "selector": "#elevated-search figcaption",
     "condition": "All widths",
     "declarations": "padding-top:20px;color:var(--muted)",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9255,7 +9255,7 @@
     "selector": "#elevated-search .sandbox-search-comparison",
     "condition": "@media(max-width:900px)",
     "declarations": "grid-template-columns:1fr;gap:40px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9264,7 +9264,7 @@
     "selector": "#elevated-search .sandbox-search-surface",
     "condition": "@media(max-width:600px)",
     "declarations": "padding:16px;border-radius:16px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9273,7 +9273,7 @@
     "selector": "#elevated-search .sandbox-search-screens",
     "condition": "@media(max-width:600px)",
     "declarations": "gap:12px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9282,7 +9282,7 @@
     "selector": "#elevated-search .sandbox-search-surface>h3",
     "condition": "All widths",
     "declarations": "margin:0 0 24px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9291,7 +9291,7 @@
     "selector": "#elevated-search",
     "condition": "@media(max-width:600px)",
     "declarations": "margin-inline:-12px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9300,7 +9300,7 @@
     "selector": "#elevated-search .sandbox-search-surface",
     "condition": "@media(max-width:600px)",
     "declarations": "padding:16px 12px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9309,7 +9309,7 @@
     "selector": "#elevated-search .sandbox-search-screens",
     "condition": "@media(max-width:600px)",
     "declarations": "grid-template-columns:repeat(2,minmax(0,1fr));gap:8px",
-    "source": "elevated-search.css",
+    "source": "tanooki/elevated-search.css",
     "projects": [
       "Tanooki"
     ]
@@ -9318,7 +9318,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-controls",
     "condition": "All widths",
     "declarations": "display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9327,7 +9327,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle",
     "condition": "All widths",
     "declarations": "border:1px solid var(--project-rule);border-radius:20px;background:transparent;padding:8px 16px;cursor:pointer;color:var(--ink)",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9336,7 +9336,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-scroll",
     "condition": "All widths",
     "declarations": "height:auto;aspect-ratio:3424 / 2048;overflow-y:hidden;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9345,7 +9345,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-scroll img",
     "condition": "All widths",
     "declarations": "display:block;width:100%;height:auto",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9354,7 +9354,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle",
     "condition": "All widths",
     "declarations": "left:67.52%;top:58.18%;width:32px;height:32px;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);background:transparent",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9363,7 +9363,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle[aria-expanded=true]",
     "condition": "All widths",
     "declarations": "top:26.95%",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9372,7 +9372,7 @@
     "selector": ".original-contract-toggle::before,.original-contract-toggle::after",
     "condition": "All widths",
     "declarations": "content:\"\";position:absolute;left:50%;top:50%;width:16.2px;height:16.2px;border-radius:50%;background:var(--project-accent);transform:translate(-50%,-50%);pointer-events:none",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9381,7 +9381,7 @@
     "selector": ".original-contract-toggle::after",
     "condition": "All widths",
     "declarations": "background:transparent;border:1px solid var(--project-accent);animation:contract-cue-pulse 2.8s ease-out infinite",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9390,7 +9390,7 @@
     "selector": ".original-contract-toggle::after",
     "condition": "@media(prefers-reduced-motion:reduce)",
     "declarations": "animation:none;opacity:0",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9399,7 +9399,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-scroll .contract-clickthrough",
     "condition": "All widths",
     "declarations": "container-type:inline-size",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9408,7 +9408,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle:hover,\n#brightlines-contracts-elevated .original-contract-toggle:focus-visible",
     "condition": "All widths",
     "declarations": "background:transparent;outline:0",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9417,7 +9417,7 @@
     "selector": "#brightlines-contracts-elevated .original-chevron-highlight",
     "condition": "All widths",
     "declarations": "position:absolute;left:calc(50% - 3.62cqw);top:50%;width:calc(.6cqw + 24px);height:28px;transform:translate(-50%,-50%);border-radius:4px;background:transparent;pointer-events:auto",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9426,7 +9426,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle:hover .original-chevron-highlight,\n#brightlines-contracts-elevated .original-contract-toggle:focus-visible .original-chevron-highlight",
     "condition": "All widths",
     "declarations": "background:rgba(255,105,65,.08);outline:2px solid rgba(195,59,40,.4)",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9435,7 +9435,7 @@
     "selector": "#brightlines-contracts-elevated .prototype-content",
     "condition": "All widths",
     "declarations": "background:#fff",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9444,7 +9444,7 @@
     "selector": "body:has(#brightlines-contracts-elevated) .brightlines-project",
     "condition": "All widths",
     "declarations": "background:#fafafa",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9453,7 +9453,7 @@
     "selector": ".hero .site-header.over-content.over-brightlines",
     "condition": "All widths",
     "declarations": "background:#fafafa",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9462,7 +9462,7 @@
     "selector": ".contract-prototype-action",
     "condition": "All widths",
     "declarations": "position:relative;border-radius:8px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9471,7 +9471,7 @@
     "selector": ".contract-prototype-action .prototype-link-tab",
     "condition": "All widths",
     "declarations": "display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px 16px;border:0;background:transparent;color:var(--muted);opacity:.55;text-align:left;font:400 16px/1.5 var(--font-sans);cursor:not-allowed",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9480,7 +9480,7 @@
     "selector": ".prototype-link-tab svg",
     "condition": "All widths",
     "declarations": "flex-shrink:0",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9489,7 +9489,7 @@
     "selector": ".contract-prototype-tooltip",
     "condition": "All widths",
     "declarations": "position:absolute;z-index:2;top:100%;left:16px;padding:6px 10px;border-radius:6px;background:var(--ink);color:#fff;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9498,7 +9498,7 @@
     "selector": ".contract-prototype-action:hover .contract-prototype-tooltip,.contract-prototype-action:focus-visible .contract-prototype-tooltip",
     "condition": "All widths",
     "declarations": "visibility:visible;opacity:1",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9507,7 +9507,7 @@
     "selector": ".contract-prototype-action:focus-visible",
     "condition": "All widths",
     "declarations": "outline:2px solid var(--ink);outline-offset:2px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9516,7 +9516,7 @@
     "selector": ".contract-prototype-action .prototype-link-tab",
     "condition": "@media(max-width:800px)",
     "declarations": "padding:10px 12px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9525,7 +9525,7 @@
     "selector": ".contract-prototype-action .prototype-link-tab",
     "condition": "@media(max-width:480px)",
     "declarations": "font-size:14px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9534,7 +9534,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-scroll.is-expanded",
     "condition": "All widths",
     "declarations": "overflow-y:auto",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9543,7 +9543,7 @@
     "selector": "#brightlines-contracts-elevated .updated-contract-scroll",
     "condition": "All widths",
     "declarations": "aspect-ratio:3424 / 2048;overflow-y:auto;scrollbar-gutter:stable;border:1px solid var(--project-rule);border-radius:12px",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9552,7 +9552,7 @@
     "selector": "#brightlines-contracts-elevated .updated-contract-scroll img",
     "condition": "All widths",
     "declarations": "display:block;width:100%;height:auto",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9561,7 +9561,7 @@
     "selector": "#brightlines-contracts-elevated .updated-contract-scroll .contract-open",
     "condition": "All widths",
     "declarations": "left:12.2%;top:32.58%;width:53.2%;height:9.07%",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9570,7 +9570,7 @@
     "selector": "#brightlines-contracts-elevated .updated-contract-scroll .contract-back",
     "condition": "All widths",
     "declarations": "left:22.2%;top:8.5%;width:5.5%;height:1.5%",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9579,7 +9579,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle",
     "condition": "All widths",
     "declarations": "top:42.87%",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9588,7 +9588,7 @@
     "selector": "#brightlines-contracts-elevated .original-contract-toggle[aria-expanded=true]",
     "condition": "All widths",
     "declarations": "top:27.1%",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9597,7 +9597,7 @@
     "selector": "#brightlines-contracts-elevated .original-chevron-highlight",
     "condition": "All widths",
     "declarations": "left:calc(50% - 3.78cqw)",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9606,7 +9606,7 @@
     "selector": "#brightlines-contracts-elevated .exploration-contract-scroll .contract-back",
     "condition": "All widths",
     "declarations": "top:9.6%;height:1.7%",
-    "source": "elevated-contracts.css",
+    "source": "tanooki/elevated-contracts.css",
     "projects": [
       "Tanooki"
     ]
@@ -9615,7 +9615,7 @@
     "selector": ".status-section .status-elevated",
     "condition": "All widths",
     "declarations": "margin-top:64px",
-    "source": "elevated-status.css",
+    "source": "tanooki/elevated-status.css",
     "projects": [
       "Tanooki"
     ]
@@ -9624,7 +9624,7 @@
     "selector": ".status-section .status-elevated .prototype-content",
     "condition": "All widths",
     "declarations": "background:#fff",
-    "source": "elevated-status.css",
+    "source": "tanooki/elevated-status.css",
     "projects": [
       "Tanooki"
     ]
@@ -9633,7 +9633,7 @@
     "selector": ".status-section .status-screen-image",
     "condition": "All widths",
     "declarations": "display:block;width:100%;height:auto;border-radius:12px",
-    "source": "elevated-status.css",
+    "source": "tanooki/elevated-status.css",
     "projects": [
       "Tanooki"
     ]
@@ -9642,7 +9642,7 @@
     "selector": ".status-section .status-elevated",
     "condition": "@media(max-width:800px)",
     "declarations": "margin-top:40px",
-    "source": "elevated-status.css",
+    "source": "tanooki/elevated-status.css",
     "projects": [
       "Tanooki"
     ]
@@ -9651,7 +9651,7 @@
     "selector": "#brightlines-status .status-audit",
     "condition": "All widths",
     "declarations": "border-top:0;margin-top:32px;padding-top:0",
-    "source": "elevated-status.css",
+    "source": "tanooki/elevated-status.css",
     "projects": [
       "Tanooki"
     ]
@@ -9820,7 +9820,7 @@
     ]
   },
   {
-    "selector": ".usdr-block:nth-child(even)",
+    "selector": ".usdr-block:nth-child(odd)",
     "condition": "All widths",
     "declarations": "background:var(--dish-paper)",
     "source": "usdr/usdr.css",
@@ -10696,6 +10696,186 @@
     "selector": "#grant-collaboration>.usdr-grant-intro",
     "condition": "@media(min-width:1101px)",
     "declarations": "margin-top:0",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-collaboration-preview",
+    "condition": "All widths",
+    "declarations": "background:#efefef;padding-block:96px;scroll-margin-top:100px",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-intro",
+    "condition": "All widths",
+    "declarations": "display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-bottom:64px",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-intro h2,.usdr-preview-intro p",
+    "condition": "All widths",
+    "declarations": "grid-column:6 / -1;margin:0",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-intro p",
+    "condition": "All widths",
+    "declarations": "margin-top:28px",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-devices",
+    "condition": "All widths",
+    "declarations": "display:block;width:100%;height:auto",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-collaboration-preview",
+    "condition": "@media(max-width:800px)",
+    "declarations": "padding-block:64px",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-intro",
+    "condition": "@media(max-width:800px)",
+    "declarations": "margin-bottom:40px",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-intro h2,.usdr-preview-intro p",
+    "condition": "@media(max-width:800px)",
+    "declarations": "grid-column:1 / -1",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-discovery-image",
+    "condition": "All widths",
+    "declarations": "display:block;width:100%;height:auto;margin-block:40px 64px",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": "#profile-pages .usdr-network-viewer",
+    "condition": "All widths",
+    "declarations": "width:100%;margin:0",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": "#profile-pages .usdr-network-viewer .prototype-content",
+    "condition": "All widths",
+    "declarations": "padding:0;background:transparent;border:0;border-radius:0;box-shadow:none",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": "#profile-pages .usdr-prototype-caption",
+    "condition": "All widths",
+    "declarations": "margin:24px 0;color:var(--muted);font-size:.875rem",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": "#profile-pages .usdr-prototype-caption",
+    "condition": "@media(min-width:801px)",
+    "declarations": "margin-left:calc((100% - 11 * 24px) * 5 / 12 + 5 * 24px)",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": "#profile-pages .usdr-network-viewer",
+    "condition": "@media(max-width:800px)",
+    "declarations": "width:100%;margin-inline:0",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": "#profile-pages .usdr-network-viewer .prototype-content",
+    "condition": "@media(max-width:800px)",
+    "declarations": "padding:0",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-composition",
+    "condition": "All widths",
+    "declarations": "position:relative",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-phone",
+    "condition": "All widths",
+    "declarations": "position:absolute;left:71.8%;top:20.25%;width:22.5%;height:auto;filter:drop-shadow(0 18px 18px #0002)",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-composition",
+    "condition": "All widths",
+    "declarations": "padding-bottom:12%",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-devices",
+    "condition": "All widths",
+    "declarations": "width:76.7%;border-radius:10px;box-shadow:0 18px 36px #0002",
+    "source": "usdr/usdr.css",
+    "projects": [
+      "USDR"
+    ]
+  },
+  {
+    "selector": ".usdr-preview-phone",
+    "condition": "All widths",
+    "declarations": "left:70%;top:22%;width:22.5%",
     "source": "usdr/usdr.css",
     "projects": [
       "USDR"
