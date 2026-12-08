@@ -126,7 +126,7 @@ return {settings,settingsPanel,setSettingsOpen};
 }
 
 export function CaseStudyReflections(items){
- return `<section id="reflections" class="reflections-section" aria-labelledby="reflections-title"><div class="flow-container"><div class="v3-editorial dish-opening"><h2 id="reflections-title" class="type-display-h2">Reflections</h2><div class="reflection-list">${items.map(([title,body],i)=>`<details class="reflection-item"><summary><span class="type-eyebrow reflection-number">0${i+1}</span><span class="reflection-title">${title}</span><span class="reflection-toggle" aria-hidden="true"></span></summary><p>${body}</p></details>`).join('')}</div></div></div></section>`;
+ return `<section id="reflections" class="reflections-section" aria-labelledby="reflections-title"><div class="flow-container"><div class="case-study-closing-layout"><h2 id="reflections-title" class="type-display-h2">Reflections</h2><div class="reflection-list">${items.map(([title,body],i)=>`<details class="reflection-item"><summary><span class="type-eyebrow reflection-number">0${i+1}</span><span class="reflection-title">${title}</span><span class="reflection-toggle" aria-hidden="true"></span></summary><p>${body}</p></details>`).join('')}</div></div></div></section>`;
 }
 
 export function GrantIterationViewer(images=[],options={}){

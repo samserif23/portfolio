@@ -506,8 +506,12 @@
 .contract-back::before,.contract-back::after{left:calc(-201.14545% - 16px);top:50%}
 
 .reflections-section{background:var(--dish-paper);padding:96px 0 128px;scroll-margin-top:96px}
-.reflections-section .v3-editorial{margin-bottom:0}
-@media(min-width:1101px){.reflections-section .dish-opening>div{grid-column:6 / -1}}
+.case-study-closing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;margin-top:48px;align-items:start}
+.case-study-closing-layout>h2{margin:0 0 24px}
+.case-study-closing-layout>*{min-width:0}
+.case-study-closing-layout p{max-width:780px}
+@media(min-width:1101px){.case-study-closing-layout{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}.case-study-closing-layout>h2{grid-column:1 / 6}.case-study-closing-layout>div{grid-column:6 / -1}}
+@media(max-width:800px){.case-study-closing-layout{grid-template-columns:minmax(0,1fr);gap:16px}}
 .contact-footer{position:relative;display:block;border:0;overflow:hidden;background:var(--red);color:var(--cream);padding:88px 0 40px}
 .contact-footer>.flow-container{position:relative}
 .contact-footer h2{max-width:none;margin:0 0 32px}
