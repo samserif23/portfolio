@@ -169,3 +169,14 @@
  .tanooki-responsive .find-dark-band>.flow-container>.v3-editorial>div{grid-column:7 / 13}
  .tanooki-responsive .find-decision>.paragraph-heading-group{width:calc((100% - 24px)/2);margin-left:auto}
 }
+
+/* Align editorial copy to the same six-column right rail as feed/search. */
+@media(min-width:1024px){
+ .tanooki-responsive :is(#dish .dish-opening,#dish .contribution-row,#onboarding .flow-intro,#alternatives>.v3-editorial,.feed-outcome){grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+ .tanooki-responsive :is(#dish .dish-opening,#onboarding .flow-intro,#alternatives>.v3-editorial)>:is(h2,h3,p.v3-label){grid-column:1 / 6}
+ .tanooki-responsive :is(#dish .dish-opening,#dish .contribution-row,#onboarding .flow-intro,#alternatives>.v3-editorial,.feed-outcome)>div,
+ .tanooki-responsive #dish .dish-opening>p{grid-column:7 / 13}
+ .tanooki-responsive .feed-formats>.v3-editorial{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px}
+ .tanooki-responsive .feed-formats>.v3-editorial>*{grid-column:7 / 13;margin:0}
+ .tanooki-responsive .feed-formats>.v3-editorial p{margin:0}
+}
