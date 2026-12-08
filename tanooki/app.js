@@ -1,4 +1,5 @@
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=retire-h1';
+import {initializeTanookiResponsive} from './responsive.js?v=1';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=closing-layout3';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=viewer-label1';
 import {ElevatedSearch} from './elevated-search.js?v=viewer-label1';
@@ -45,7 +46,7 @@ function Find() {
  return CaseStudySection({id:'find',content:`<div class="find-dark-band"><div class="flow-container"><h3 id="find-title" class="type-display-h3">Room to browse. A clearer path to search.</h3><p class="find-intro">The Dish App’s find page offers open-ended inspiration. As the discovery surface, it provides personalized browsing for users via content carousels and recommended sections, while the search bar navigates them to a targeted natural language search.</p>${ElevatedSearch()}</div></div><div class="find-white-band"><div class="flow-container"><div class="find-decision"><div class="paragraph-heading-group"><h3 class="type-h3">Give search a distinct purpose.</h3><p>A point of tension arose here around the search page’s empty state. Stakeholders wanted to add more discovery content to the search window, in hopes of guiding users with visual cuisine suggestions and trending posts.</p><p>However, I pushed for a more restrained interface to keep search focused on looking for something specific rather than repeating the discovery experience that was already available. To support this decision, I ran a comparative audit of related products, reinforcing the simpler direction of separating browsing from search.</p><p>We shipped the simplified approach, with text-only suggestions and a dedicated location input, to provide guidance without turning the page into another discovery feed.</p></div></div></div></div>`});
 }
 function MediaStage({label,caption,phones=null,variant=''}) {return `<figure class="media-stage ${variant}"><div class="media-surface" role="img" aria-label="${label}. Placeholder: product assets not supplied."><span class="media-label">${label}</span>${phones ? PhoneGroup({labels:phones}) : '<div class="empty-media"><span aria-hidden="true">＋</span><p class="type-h3">Project imagery</p><small>Asset to be supplied</small></div>'}</div><figcaption class="type-caption">${caption}</figcaption></figure>`;}
-function CaseStudyHero(){return SharedHero({project:"Tanooki Labs",title:copy.hero,supporting:copy.supporting,engagements:`<div><p class="type-eyebrow">Client</p><p class="type-body">Tanooki Labs</p><p class="type-caption">Design and development studio helping companies build and launch digital products.</p></div><div><p class="type-eyebrow">Untitled</p><p class="type-body">iOS, Mobile, Enterprise, Early-stage</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 — Oct 2026</p></div>`});}
+function CaseStudyHero(){return SharedHero({project:"Tanooki Labs",title:copy.hero,supporting:copy.supporting,engagements:`<div><p class="type-eyebrow">Role</p><p class="type-body">Senior Product Designer</p></div><div><p class="type-eyebrow">Products</p><p class="type-body">The Dish App · Brightlines · Northstar</p><p class="type-caption">iOS, Mobile, Enterprise, Early-stage</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 — Oct 2026</p></div>`});}
 function AtAGlance(){return SharedGlance({headline:"Across multiple products, I helped bring ideas to launch through thoughtful design decisions and polished interfaces.",metadata:[["Role & Team", "Senior Product Designer, collaborating with product managers, engineers, and client stakeholders."], ["Scope", "I shaped product direction, challenged assumptions, and worked with my team to balance competing priorities. My work spanned navigation, content hierarchy, user flows, and interaction patterns."], ["Challenge", "Turn early, feature-heavy product concepts into cohesive, build-ready experiences within tight 8–10 week timelines."], ["Outcomes", "Three early-stage products progressed from initial concepts to development and App Store review. I also helped launch new customer-facing features and expand an existing enterprise platform's mobile experience."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Dish App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
 function DishIntro() {
  return CaseStudySection({id:'dish',content:`<div class="flow-container"><p class="type-eyebrow v3-label">The Dish App</p><div class="v3-editorial dish-opening"><h2 id="dish-title" class="type-display-h2">Discovering food,<br>one dish at a time.</h2><p>${copy.dish}</p></div><div class="v3-editorial contribution-row"><div class="paragraph-heading-group"><h3 class="type-h3">My contribution</h3><p>${copy.contribution}</p></div></div></div>`});
@@ -72,7 +73,8 @@ function Reflections() {
 document.querySelector('#app').innerHTML = CaseStudyHero()+AtAGlance()+`<article class="dish-project" aria-label="The Dish App case study">${DishIntro()+Onboarding()+Feed()+Find()}</article>`+Brightlines()+Reflections()+ThanksSection()+ContactFooter({project:"tanooki"});
 
 initializeStatusComparison();
-initializeElevatedContracts();
+initializeTanookiResponsive();
+document.querySelector('#at-a-glance .v3-overview').insertAdjacentHTML('beforeend','<p class="tanooki-client-note type-caption">Tanooki Labs — Design and development studio helping companies build and launch digital products.</p>');
 
 const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
@@ -95,37 +97,6 @@ updateHeaderTheme();
 
 initializePatternReveal();
 
-// Reference choreography, triggered only when this section comes into view.
-const flowStage = document.querySelector('.flow-stage');
-const flowButton = document.querySelector('.flow-toggle');
-const flowMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const flowNarrow = matchMedia('(max-width: 1100px)');
-let flowPlayed = false;
-let flowTimer;
-function setFlowOpen(open) {
- flowStage.classList.toggle('is-open',open);
- flowButton.setAttribute('aria-expanded',String(open));
- flowButton.textContent = open ? 'Collapse ↑' : flowPlayed ? 'Replay ↓' : 'See all 12 steps ↓';
- document.querySelector('.flow-count').textContent = open ? '12 of 12 steps' : '3 of 12 steps shown';
-
- document.querySelectorAll('.original-screens .flow-phone').forEach((phone,i)=>phone.setAttribute('aria-hidden',String(!open && ![1,5,10].includes(i))));
-}
-flowButton.addEventListener('click',()=>{clearTimeout(flowTimer);flowPlayed=true;setFlowOpen(flowButton.getAttribute('aria-expanded')!=='true');});
-function syncFlowMode() {
- clearTimeout(flowTimer);
- if(flowMotion.matches || flowNarrow.matches) {flowPlayed=true;setFlowOpen(true);}
-}
-setFlowOpen(false);
-syncFlowMode();
-flowMotion.addEventListener('change',syncFlowMode);
-flowNarrow.addEventListener('change',syncFlowMode);
-const flowObserver = new IntersectionObserver(entries=>{
- if(entries.some(entry=>entry.isIntersecting) && !flowPlayed) {
-  flowTimer=setTimeout(()=>{flowPlayed=true;setFlowOpen(true);},1400);
- } else {clearTimeout(flowTimer);}
-},{threshold:.6});
-flowObserver.observe(document.querySelector('.flow-intro'));
-
 const feedDescriptions={wireframe:'Wireframe: feed layout and information hierarchy.',conversion:'Conversion-first: reservation and delivery stay visible for direct access.',visual:'Visual-first: imagery leads; reservation and delivery move into the menu.'};
 function updateFeedComparison(comparison,state) {
  comparison.dataset.feedState=state;
@@ -147,47 +118,6 @@ document.querySelectorAll('.feed-explore').forEach(button=>button.addEventListen
 }));
 document.querySelector('.feed-close').addEventListener('click',()=>feedDialog.close());
 feedDialog.addEventListener('close',()=>{document.body.classList.remove('feed-modal-open');feedExplore?.focus();});
-
-// Accessible embedded prototype tabs and scrollable screen sequences.
-const prototypeTabs=[...document.querySelectorAll('.prototype-tab')];
-function selectPrototype(tab,focus=false) {
-
- tab.closest('.prototype-tabs').querySelectorAll('.prototype-tab').forEach(item=>{
-  const active=item===tab;
-  item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;
-  document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
- });
- if(focus)tab.focus();
- document.querySelectorAll('.prototype-track').forEach(track=>track.dispatchEvent(new Event('scroll')));
-}
-prototypeTabs.forEach(tab=>{
- const siblings=[...tab.closest('.prototype-tabs').querySelectorAll('.prototype-tab')];
- const i=siblings.indexOf(tab);
- tab.addEventListener('click',()=>selectPrototype(tab));
- tab.addEventListener('keydown',event=>{
-  let next;
-  if(['ArrowDown','ArrowRight'].includes(event.key))next=(i+1)%siblings.length;
-  if(['ArrowUp','ArrowLeft'].includes(event.key))next=(i+siblings.length-1)%siblings.length;
-  if(event.key==='Home')next=0;if(event.key==='End')next=siblings.length-1;
-  if(next!==undefined){event.preventDefault();selectPrototype(siblings[next],true);}
- });
-});
-document.querySelectorAll('.prototype-track').forEach(track=>{
- const panel=track.closest('[role=tabpanel]');const prev=panel.querySelector('[data-step="-1"]');const next=panel.querySelector('[data-step="1"]');
- function update(){
-  const max=track.scrollWidth-track.clientWidth;
-  prev.disabled=track.scrollLeft<2;next.disabled=track.scrollLeft>=max-2;
-  const card=track.querySelector('.prototype-card');const step=card.getBoundingClientRect().width+24;
-  const index=max>0 && track.scrollLeft>=max-2?track.children.length:Math.min(track.children.length,Math.round(track.scrollLeft/step)+1);
-  panel.querySelector('.prototype-position').textContent=`${index} of ${track.children.length}`;
- }
- [prev,next].forEach(button=>button.addEventListener('click',()=>track.scrollBy({left:Number(button.dataset.step)*(track.querySelector('.prototype-card').getBoundingClientRect().width+24),behavior:flowMotion.matches?'instant':'smooth'})));
- track.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(track);update();
-});
-const horizontalPrototypeTabs=matchMedia('(max-width: 800px)');
-function syncPrototypeOrientation(){document.querySelectorAll('.prototype-tabs').forEach(tabs=>tabs.setAttribute('aria-orientation',tabs.closest('.sandbox-contract-viewer')||horizontalPrototypeTabs.matches?'horizontal':'vertical'));}
-horizontalPrototypeTabs.addEventListener('change',syncPrototypeOrientation);
-syncPrototypeOrientation();
 
 const {settings,settingsPanel,setSettingsOpen}=initializeReviewSettings();
 document.querySelector('#feed').setAttribute('aria-labelledby','feed-duplicate-title');
@@ -234,7 +164,7 @@ mobileMenu.innerHTML=`<div class="mobile-menu-header"><a class="mobile-menu-name
 document.body.append(mobileMenu);
 const mobileMenuTrigger=document.querySelector('.mobile-menu-trigger');
 const desktopNav=settings.parentElement;
-const mobileNavMedia=matchMedia('(max-width:600px)');
+const mobileNavMedia=matchMedia('(max-width:639.98px)');
 let menuTransition=null;
 let menuClosing=false;
 const menuMotion=matchMedia('(prefers-reduced-motion: reduce)');
