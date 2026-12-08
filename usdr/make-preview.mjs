@@ -14,7 +14,7 @@ const stripImports=code=>code.replace(/^import .*?;\n/gm,'');
 function render(source,stop){
   const app={innerHTML:''};
   const context={document:{querySelector:selector=>{assert.equal(selector,'#app');return app;}}};
-  vm.runInNewContext(shared+'\n'+thanks+'\n'+source.split('\ninitializeStrategy();')[0],context);
+  vm.runInNewContext(shared+'\n'+thanks+'\n'+source.split('\ninitializeUSDRResponsive(strategyItems);')[0],context);
   return app.innerHTML;
 }
 const usdr=stripImports(read('usdr/usdr.js'));
@@ -34,13 +34,14 @@ vm.runInNewContext(shared.replace('function CaseStudyHero(', 'function SharedHer
 const mime=filename=>filename.endsWith('.svg')?'image/svg+xml':filename.endsWith('.ttf')?'font/ttf':filename.endsWith('.png')?'image/png':'application/octet-stream';
 function embed(filename){return `data:${mime(filename)};base64,${fs.readFileSync(filename).toString('base64')}`;}
 function css(filename){const base=path.dirname(path.join(root,filename));return read(filename).replace(/url\(['"]?([^)'"\s]+)['"]?\)/g,(all,url)=>{const clean=url.split('?')[0];if(clean.startsWith('data:')||clean.startsWith('http'))return all;const file=clean.startsWith('/')?path.join(root,clean):path.resolve(base,clean);return `url('${embed(file)}')`;});}
-const styles=['styles.css','typography.css','thanks-section.css','onboarding-viewer.css','usdr/usdr.css'].map(css).join('\n');
+const styles=['styles.css','typography.css','thanks-section.css','onboarding-viewer.css','usdr/usdr.css','usdr/responsive.css'].map(css).join('\n');
 const html=markup.replace(/src="(\.\.\/assets\/[^"]+)"/g,(_,src)=>`src="${embed(path.resolve(folder,src))}"`);
 const renderLine=usdr.indexOf("document.querySelector('#app').innerHTML=");
-const after=usdr.slice(usdr.indexOf('\ninitializeStrategy();',renderLine)).replace('initializeThanksSection();','initializeThanksGrids();');
+const after=usdr.slice(usdr.indexOf('\ninitializeUSDRResponsive(strategyItems);',renderLine)).replace('initializeThanksSection();','initializeThanksGrids();');
 const reveal=shared.slice(shared.indexOf('function initializePatternReveal'));
 const animation=read('thanks-grid.js').replace(/^(\s*)export /gm,'$1');
 const strategy=usdr.slice(usdr.indexOf('const strategyItems='),usdr.indexOf('function SectionBlock(chapter)'));
-const scripts=read('vendor/p5.min.js')+'\n'+animation+'\n'+reveal+'\n'+strategy+'\n'+after;
+const responsive=stripImports(read('shared/responsive-viewers.js')+'\n'+read('usdr/responsive.js')).replace(/^export /gm,'');
+const scripts=responsive+'\n'+read('vendor/p5.min.js')+'\n'+animation+'\n'+reveal+'\n'+strategy+'\n'+after;
 fs.writeFileSync(path.join(folder,'preview.html'),`<!doctype html><html lang="en" data-palette="cool" data-case-study="usdr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>USDR — Case study draft</title><style>${styles}</style></head><body><a class="skip" href="#at-a-glance">Skip to case study</a>${html}<script>${scripts.replaceAll('</script','<\\/script')}</script></body></html>`);
 console.log('Verified section order, placeholders and shared Tanooki rendering. Built usdr/preview.html.');

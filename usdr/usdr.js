@@ -1,7 +1,8 @@
+import {initializeUSDRResponsive} from './responsive.js';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=grant-captions1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 
-// Hero and At a glance summary updated with user-approved copy; metadata uses approved screenshot copy; main sections remain placeholders.
+// December 1 approved content; responsive first-pass enhancements are opt-in.
 const hero = CaseStudyHero({
   project:'US Digital Response',
   title:'From finding grants to finding partners.',
@@ -125,7 +126,7 @@ function SectionBlock(chapter){if(chapter.id==='outcomes')return OutcomesSection
 const navigation=[['barriers','Why finding a grant wasn’t enough'],['northstar','Turning research into a focused direction'],['designs','Making interest visible and useful'],['outcomes','Early signs of engagement']];
 const index=`<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title])=>`<a href="#${id}">${title}</a>`).join('')}</nav>`;
 document.querySelector('#app').innerHTML=hero+AtAGlance({headline:'I translated research into collaborative tools that helped grant seekers find partners and pursue funding together.',metadata,index})+'<main aria-label="USDR case study draft">'+CollaborationPreview()+chapters.map(SectionBlock).join('')+'</main>'+ThanksSection()+ContactFooter({project:"usdr"});
-initializeStrategy();
+initializeUSDRResponsive(strategyItems);
 initializePatternReveal();
 initializeReviewSettings();
 initializeGrantIterationViewer();
@@ -145,19 +146,4 @@ document.querySelectorAll('[data-directory-target]').forEach(button=>{
   const target=button.dataset.directoryTarget==='teams'&&button.closest('[data-directory-page]').dataset.directoryPage==='team-profile'?demo.querySelector('.to-team-profile'):button.dataset.directoryTarget==='users'&&button.closest('[data-directory-page]').dataset.directoryPage==='profile'?demo.querySelector('.to-profile'):demo.querySelector('[data-directory-page]:not([hidden]) button');
   target.focus({preventScroll:true});
  });
-});
-
-const metricDialog=document.querySelector('#strategy-metric-dialog');
-document.querySelector('[aria-controls="strategy-metric-dialog"]').addEventListener('click',event=>{metricDialog.hidden=!metricDialog.hidden;event.currentTarget.setAttribute('aria-expanded',String(!metricDialog.hidden));});
-
-
-document.querySelector('.strategy-metric-trigger-third').addEventListener('click',event=>{const card=document.querySelector('#strategy-metric-third');card.hidden=!card.hidden;event.currentTarget.setAttribute('aria-expanded',String(!card.hidden));});
-
-
-
-document.querySelector('.strategy-metric-trigger-first').addEventListener('click',event=>{const card=document.querySelector('#strategy-metric-first');card.hidden=!card.hidden;event.currentTarget.setAttribute('aria-expanded',String(!card.hidden));});
-document.addEventListener('click',event=>{
- if(event.target.closest('.strategy-metric-trigger, .strategy-metric-card')) return;
- document.querySelectorAll('.strategy-metric-card').forEach(card=>{card.hidden=true;});
- document.querySelectorAll('.strategy-metric-trigger').forEach(button=>button.setAttribute('aria-expanded','false'));
 });
