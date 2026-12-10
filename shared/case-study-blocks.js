@@ -116,6 +116,7 @@ document.fonts.ready.then(refreshHeadingLabels);
 const settings=document.querySelector('.review-settings');
 const settingsTrigger=settings.querySelector('.settings-trigger');
 const settingsPanel=settings.querySelector('.settings-panel');
+initializeBreakpointPreview(settingsPanel);
 function setSettingsOpen(open){const visible=Boolean(settings.closest('.mobile-menu'))||open;settingsPanel.hidden=!visible;settingsTrigger.setAttribute('aria-expanded',String(visible));}
 settingsTrigger.addEventListener('click',()=>setSettingsOpen(settingsPanel.hidden));
 document.addEventListener('click',event=>{if(!settings.contains(event.target))setSettingsOpen(false);});
@@ -141,3 +142,4 @@ export function initializeGrantIterationViewer(){
  const media=matchMedia('(max-width:800px)');const sync=()=>viewer.querySelector('[role=tablist]').setAttribute('aria-orientation',media.matches?'horizontal':'vertical');media.addEventListener('change',sync);sync();
  });
 }
+import {initializeBreakpointPreview} from './breakpoint-preview.js';

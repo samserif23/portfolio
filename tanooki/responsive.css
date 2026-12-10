@@ -4,6 +4,9 @@
 .tanooki-responsive :is(.v3-editorial,.v3-overview,.status-editorial)>*{grid-column:auto;min-width:0}
 .tanooki-responsive :is(.contribution-row,.feed-outcome,.decision-after-viewer)>div:only-child{grid-column:2}
 .tanooki-responsive .tanooki-client-note{grid-column:1/-1;margin:0}
+.tanooki-responsive #at-a-glance .v3-overview{grid-template-columns:minmax(0,1fr)}
+.tanooki-responsive #at-a-glance .v3-overview>*{grid-column:1/-1}
+.tanooki-responsive #at-a-glance .v3-overview>h2{max-width:none}
 .tanooki-responsive .project-index{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tanooki-responsive .v3-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .tanooki-responsive .hero-engagement{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -18,10 +21,7 @@
 .gallery-detail{display:none}
 .browser-chrome{display:flex;align-items:center;gap:16px;padding:12px 16px;border:1px solid var(--project-rule);border-radius:8px 8px 0 0;background:var(--prototype-paper);color:var(--muted);font:var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-leading) var(--font-sans)}
 .browser-chrome span{flex:1;min-height:20px;padding-inline:16px;background:var(--paper);border-radius:4px}
-/* Real onboarding exports need a larger scale than six columns allow. Use the spec's strip fallback. */
-.tanooki-responsive .dish-project .flow-stage,.tanooki-responsive .dish-project .flow-stage.is-open{height:auto;max-width:none;margin-top:24px}
-.tanooki-responsive .dish-project .original-screens{--phone-width:220px;display:flex;position:relative;gap:24px;padding:24px max(0px,calc((100% - var(--phone-width))/2));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0}
-.tanooki-responsive .dish-project .original-screens .flow-phone{position:relative;left:auto;top:auto;flex:0 0 var(--phone-width);width:var(--phone-width);height:auto;aspect-ratio:1218/2580;transform:none;opacity:1;visibility:visible;transition:none;scroll-snap-align:center;border:0;border-radius:20px;overflow:hidden}
+/* Original three-phone fan expands to two rows of six on desktop. */
 .tanooki-responsive .original-screens .flow-phone img{display:block;width:100%;height:auto;max-width:none}
 .tanooki-responsive .flow-count{position:static;text-align:center;margin:16px 0 0}
 .tanooki-responsive .onboarding-images{overflow:visible}
@@ -179,4 +179,35 @@
  .tanooki-responsive .feed-formats>.v3-editorial{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px}
  .tanooki-responsive .feed-formats>.v3-editorial>*{grid-column:7 / 13;margin:0}
  .tanooki-responsive .feed-formats>.v3-editorial p{margin:0}
+}
+
+/* Center the desktop/phone pair on ten columns across the hero boundary. */
+.tanooki-responsive{--hero-mockup-overlap:clamp(100px,18vw,250px)}
+.tanooki-responsive .hero{padding-bottom:calc(var(--hero-mockup-overlap) + 48px);z-index:auto;isolation:auto}
+.tanooki-responsive .hero::before{z-index:0}
+.tanooki-responsive .hero>.container{position:relative;z-index:1}
+.tanooki-responsive .tanooki-hero-preview{position:relative;margin-top:calc(-1 * var(--hero-mockup-overlap))}
+.hero-mockups{position:relative;width:calc((100% - 24px) * 5 / 6);margin-inline:auto;padding-bottom:32px}
+.hero-mockups .gallery-desktop{width:90%;height:auto;aspect-ratio:3/2;margin:0}
+.hero-mockups .gallery-phone{position:absolute;width:21%;height:auto;aspect-ratio:1/2;right:0;bottom:0}
+.tanooki-victory .victory-placeholders{padding-bottom:0}
+@media(max-width:639.98px){
+ .hero-mockups{padding-bottom:16px}
+ .hero-mockups .gallery-desktop{border-radius:8px}
+ .hero-mockups .gallery-phone{border-radius:12px}
+ .tanooki-victory .victory-placeholders{grid-template-rows:170px}
+}
+
+@media(min-width:1024px){
+ .tanooki-responsive .brightlines-intro .dish-opening{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+ .tanooki-responsive .brightlines-intro .dish-opening>h2{grid-column:1 / 6}
+ .tanooki-responsive .brightlines-intro .dish-opening>div{grid-column:7 / 13}
+}
+
+.tanooki-responsive .status-intro>h3{margin:0}
+@media(min-width:1024px){
+ .tanooki-responsive .status-intro{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px}
+ .tanooki-responsive .status-intro>.v3-label{grid-column:1/-1;margin:0}
+ .tanooki-responsive .status-intro>h3{grid-column:1/6}
+ .tanooki-responsive .status-intro>div{grid-column:7/13}
 }

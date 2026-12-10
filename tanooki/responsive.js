@@ -9,31 +9,49 @@ export function initializeTanookiResponsive(){
 }
 
 function setupGallery(){
- const section=document.createElement('section');section.id='tanooki-victory';section.className='section tanooki-victory';section.setAttribute('aria-label','Victory Gallery — imagery pending');
- section.innerHTML='<div class="flow-container"><div class="v3-editorial"><div></div><div><p class="type-eyebrow">Victory Gallery · Assets to be supplied</p><h2 class="type-display-h2">[Section title]</h2><p>[Introduction to the finished work]</p></div></div><div class="victory-placeholders"><div class="gallery-desktop" aria-label="Desktop image pending"><div class="browser-chrome" aria-hidden="true">● ● ● <span></span></div></div><div class="gallery-phone" aria-label="Phone image pending"></div><div class="gallery-detail" aria-label="Detail image pending"></div><div class="gallery-detail" aria-label="Detail image pending"></div></div></div>';
- document.querySelector('#at-a-glance').after(section);
+ const preview=document.createElement('div');preview.className='tanooki-hero-preview flow-container';
+ const mockups=document.createElement('div');mockups.className='hero-mockups';
+ mockups.innerHTML='<div class="gallery-desktop" aria-label="Desktop image pending"><div class="browser-chrome" aria-hidden="true">● ● ● <span></span></div></div><div class="gallery-phone" aria-label="Phone image pending"></div>';
+ preview.append(mockups);
+ document.querySelector('#at-a-glance').before(preview);
+ document.querySelector('.hero-scroll')?.remove();
 }
 
 function setupOnboarding(){
- const stage=document.querySelector('.flow-stage');const track=stage.querySelector('.original-screens');
- stage.classList.add('is-open');track.classList.add('rv-carousel');track.setAttribute('aria-label','All twelve onboarding screens, scroll sideways');
- const counter=document.querySelector('.flow-count');stage.after(counter);
- const button=document.querySelector('.flow-toggle');button.textContent='See all 12 steps ↓';button.removeAttribute('aria-expanded');
- const carousel=initializeCarousel(track,{counter,center:true});
- button.onclick=()=>{track.focus({preventScroll:true});track.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'center'});carousel.reset();};
- const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- // Animate from a three-phone stack into the usable static strip. The grid stays static
- // when it is legible; this page uses the strip fallback to keep screen details readable.
- let played=false;
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   if(played||!entries.some(entry=>entry.isIntersecting))return;played=true;observer.disconnect();
-   if(reduced.matches)return;
-   const cards=[...track.children],origin=track.getBoundingClientRect();
-   const animations=cards.map((card,i)=>{const rect=card.getBoundingClientRect();return card.animate([{transform:`translateX(${origin.x+origin.width/2-rect.x-rect.width/2}px) rotate(${i===1?-9:i===2?9:0}deg)`,opacity:i<3?1:0},{transform:'none',opacity:1}],{duration:900,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)'});});
-   reduced.addEventListener('change',()=>{if(reduced.matches)animations.forEach(animation=>animation.cancel());},{once:true});
-  },{threshold:.4});observer.observe(stage);
- }
+// Reference choreography, triggered only when this section comes into view.
+const flowStage = document.querySelector('.flow-stage');
+const sizeFlow = () => flowStage.style.setProperty('--phone-height', `${(flowStage.clientWidth - 120) / 6 * 19.5 / 9}px`);
+sizeFlow();
+new ResizeObserver(sizeFlow).observe(flowStage);
+const flowButton = document.querySelector('.flow-toggle');
+const flowMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const flowNarrow = matchMedia('(max-width: 1100px)');
+let flowPlayed = false;
+let flowTimer;
+function setFlowOpen(open) {
+ flowStage.classList.toggle('is-open',open);
+ flowButton.setAttribute('aria-expanded',String(open));
+ flowButton.textContent = open ? 'Collapse ↑' : flowPlayed ? 'Replay ↓' : 'See all 12 steps ↓';
+ document.querySelector('.flow-count').textContent = open ? '12 of 12 steps' : '3 of 12 steps shown';
+
+ document.querySelectorAll('.original-screens .flow-phone').forEach((phone,i)=>phone.setAttribute('aria-hidden',String(!open && ![1,5,10].includes(i))));
+}
+flowButton.addEventListener('click',()=>{clearTimeout(flowTimer);flowPlayed=true;setFlowOpen(flowButton.getAttribute('aria-expanded')!=='true');});
+function syncFlowMode() {
+ clearTimeout(flowTimer);
+ if(flowMotion.matches || flowNarrow.matches) {flowPlayed=true;setFlowOpen(true);}
+}
+setFlowOpen(false);
+syncFlowMode();
+flowMotion.addEventListener('change',syncFlowMode);
+flowNarrow.addEventListener('change',syncFlowMode);
+const flowObserver = new IntersectionObserver(entries=>{
+ if(entries.some(entry=>entry.isIntersecting) && !flowPlayed) {
+  flowTimer=setTimeout(()=>{flowPlayed=true;setFlowOpen(true);},1400);
+ } else {clearTimeout(flowTimer);}
+},{threshold:.6});
+flowObserver.observe(document.querySelector('.flow-intro'));
+
 }
 
 function setupPaths(){
@@ -73,6 +91,10 @@ function setupContracts(){
 }
 
 function setupBadges(){
+ const intro=document.querySelector('#brightlines-status>.status-editorial');
+ intro.classList.add('status-intro');
+ const heading=intro.querySelector('#brightlines-status-title');
+ intro.insertBefore(heading,heading.parentElement);
  const old=document.querySelector('.status-elevated');
  const sources=[...old.querySelectorAll('.prototype-content>[role=tabpanel]')].map(panel=>({title:panel.querySelector('h3').textContent,description:panel.querySelector('.onboarding-viewer-intro p').textContent,src:panel.querySelector('img').getAttribute('src'),alt:panel.querySelector('img').alt}));
  const cards=['Table','Page'].map((title,i)=>({title,html:`<img data-expand-image src="${sources[i].src}" alt="${sources[i].alt}">`,caption:i?'Mitigation Tasks':'Clients table'}));

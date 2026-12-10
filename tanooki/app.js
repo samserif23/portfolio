@@ -1,4 +1,4 @@
-import {initializeTanookiResponsive} from './responsive.js?v=1';
+import {initializeTanookiResponsive} from './responsive.js?v=status-intro1';
 import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=closing-layout3';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=viewer-label1';

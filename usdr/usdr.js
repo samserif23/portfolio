@@ -1,4 +1,4 @@
-import {initializeUSDRResponsive} from './responsive.js';
+import {initializeUSDRResponsive} from './responsive.js?v=remove-placeholder-sections1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=closing-layout3';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 

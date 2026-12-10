@@ -19,7 +19,12 @@ export function initializeUSDRResponsive(strategyItems){
  network.insertAdjacentHTML('afterend',`<div class="network-mobile">${viewer('network','People and Teams prototype',screens,{cardsOnly:true})}<p class="type-caption">Interactive prototype on a larger screen</p></div>`);
  document.querySelector('.usdr-discovery-image').dataset.expandImage='narrow';
  const composition=document.querySelector('.usdr-preview-composition');
- composition.insertAdjacentHTML('afterend',`<div class="victory-bento" aria-label="Final Leave a Note design details"><img class="bento-wide" src="../assets/usdr/grant-iteration-final.png" alt="Final Leave a Note desktop design"><img class="bento-phone" src="../assets/usdr/grant-main.png" alt="Matching mobile grant details"><img class="bento-detail bento-detail-one" src="../assets/usdr/grant-iteration-final.png" alt="Leave a Note interface detail"><img class="bento-detail bento-detail-two" src="../assets/usdr/grant-iteration-final.png" alt="Grant collaboration interface detail"></div>`);
+ const preview=document.createElement('div');preview.className='usdr-hero-preview flow-container';
+ preview.append(composition);
+ document.querySelector('#at-a-glance').before(preview);
+ composition.querySelectorAll('img').forEach(image=>{image.loading='eager';});
+ document.querySelector('#collaboration-preview').remove();
+ document.querySelector('.hero-scroll')?.remove();
  const metricButtons=[...document.querySelectorAll('.strategy-metric-trigger')];
  const metricCards=metricButtons.map(b=>document.getElementById(b.getAttribute('aria-controls')));
  const mobileMetrics=document.createElement('div');mobileMetrics.className='mobile-outcomes';
