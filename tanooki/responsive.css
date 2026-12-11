@@ -268,7 +268,7 @@
 .tanooki-responsive .path-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
 .tanooki-responsive .path-intro>p{flex:0 1 calc((100% + 24px)*7/12 - 24px);min-width:0;max-width:none;margin:0;color:#2B2A28;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font)}
 .tanooki-responsive .path-intro>.prototype-rationale{min-height:4.65em}
-.tanooki-responsive #alternatives .path-intro>.rv-tabs{display:flex;flex-shrink:0;width:max-content;max-width:100%;gap:4px;padding:4px;margin:0;border-radius:14px;background:#E4DFD8}
+.tanooki-responsive #alternatives .path-intro>.rv-tabs{display:flex;flex-shrink:0;width:max-content;max-width:100%;gap:4px;padding:4px;margin:0;border-radius:14px;background:#E8E4DE}
 .tanooki-responsive .path-intro .rv-tabs button{align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;white-space:nowrap;color:#5C5852;background:transparent;box-shadow:none}
 .tanooki-responsive .path-intro .rv-tabs .viewer-tab-label{font:500 var(--type-body-size)/1.55 var(--type-body-font)}
 .tanooki-responsive .path-intro .rv-tabs button[aria-selected=true]{background:#FFF;color:#1C1C1A;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -323,3 +323,8 @@
 @media(min-width:1024px){
  .tanooki-responsive .feed-duplicate-intro>.v3-editorial>#feed-duplicate-title{grid-column:1 / 5}
 }
+
+/* Lighter Dish band; other project bands retain their palette. */
+.tanooki-responsive .dish-project{--dish-paper:#F6F4F1}
+
+.tanooki-responsive #brightlines{background:#FFFFFF}

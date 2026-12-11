@@ -1,9 +1,44 @@
+const problems=[
+ ['Every badge looked the same','Plan, user, seat, and report all used the same small, saturated rectangle, so nothing stood out.','Outline metadata, rounded user badges, and lighter terminal states create a clearer hierarchy.'],
+ ['Orange meant two things','“Sent” used the same orange as buttons and links, so a finished report looked actionable.','[One line: orange stays for actions; “Sent” moves to a light, finished state.]'],
+ ['Red wasn’t urgent','In Mitigation Tasks, red identified concern types such as Data Breach—not the task’s priority.','[One line: concern types go neutral; red is saved for high priority.]']
+];
+const rows=[
+ [['Michael Turner','Annual','Active','Assigned','Unstarted'],['Jennifer Parker','Annual Renewal','Invited','Assigned','Unstarted'],['Robert Hayes','One-Time Report','Active','Needs Extension','Report 1 Sent'],['Sarah Bennett','Annual + Family Add-On','Active','Active','Report 1 Awaiting Review']],
+ [['Robert Hayes','Cedar Crest Advisory','Report 1 Sent'],['Sarah Bennett','Ridgeline Capital','Report 1 Awaiting Review'],['James Sullivan','Ridgeline Capital','Report 1 In Progress']],
+ // TODO: Replace these placeholder Mitigation Tasks rows with real data.
+ [['Rotate exposed credentials','Data Breach','High','Open'],['Review vendor access','Vendor Risk','Medium','Open'],['Update retention policy','Data Breach','Low','Open'],['Train staff on phishing reports','Phishing','Medium','In progress']]
+];
+const columns=[['Client','Seat type','User status','Seat','Report'],['Client','Organization','Current report'],['Task','Concern type','Priority','Status']];
+function badge(label,after,kind){
+ let bg='#51616B',fg='#FFF',shape='';
+ if(/Active|Assigned/.test(label))bg='#1C57A5';
+ if(/Invited|Annual/.test(label))bg='#3B0764';
+ if(/Sent|Awaiting|Extension|Medium/.test(label))bg='#F26B3A';
+ if(kind==='concern'||label==='High')bg='#B02A30';
+ if(after){
+  if(/Invited|In [Pp]rogress/.test(label))bg='#1C57A5';
+  if(kind==='metadata'||kind==='concern'){bg='transparent';fg='#303B41';shape='outline';}
+  else if(/Sent|^Active$/.test(label)){bg='#DFF2D8';fg='#0E4F19';}
+  else if(/Awaiting|Extension|Medium/.test(label)){bg='#FFBF3C';fg='#333';}
+  else if(label==='Low'){bg='#F1F2F4';fg='#303B41';}
+  if(kind==='user')shape='round';
+ }
+ return `<span class="comparison-badge ${shape}" style="--badge-bg:${bg};--badge-fg:${fg}">${label}</span>`;
+}
+function client(name){
+ // TODO: Supply real client emails; no email addresses were provided.
+ return `<span class="badge-client"><span class="badge-avatar" aria-hidden="true">${name.split(' ').map(n=>n[0]).join('')}</span><span><strong>${name}</strong><small>[Email]</small></span></span>`;
+}
+function table(index,after){
+ const cell=(value,col)=>{
+  if(col===0)return index===2?value:client(value);
+  if(index===1&&col===1)return `<span class="badge-organization">${value}</span>`;
+  const kind=index===0?(col===1?'metadata':col===2?'user':'status'):index===2&&col===1?'concern':'status';
+  return value.split(' + ').map(part=>badge(part,after,kind)).join(' ');
+ };
+ return `<figure class="badge-comparison-figure"><figcaption class="${after?'is-after':''}">${after?'After':'Before'}</figcaption><div class="badge-table-card">${index===1?'<div class="badge-table-toolbar"><strong>Clients</strong><span><span class="badge-filter">Filter By</span><span class="badge-create">Create Client</span></span></div>':''}<div role="table" aria-label="${after?'After':'Before'}: ${problems[index][0]}" class="badge-table badge-table-${index}"><div role="row" class="badge-table-header">${columns[index].map(c=>`<span role="columnheader">${c}</span>`).join('')}</div>${rows[index].map(row=>`<div role="row" class="badge-table-row">${row.map((value,col)=>`<div role="cell">${cell(value,col)}</div>`).join('')}</div>`).join('')}</div></div></figure>`;
+}
 export function ElevatedStatusViewer(){
- const screens=[
-  ['issue-1','Competing Hierarchy','Competing Hierarchy','Subscription, user, seat, and report badges compete for attention in the client table.','status-01-clients.png','Brightlines client table with competing subscription, user, seat, and report status badges.'],
-  ['issue-2','Color Semantics','Color Semantics','Red concern categories suggest urgency, even alongside Medium Priority labels.','status-02-mitigation-tasks.png','Brightlines Mitigation Tasks with red concern category badges beside Medium Priority labels.'],
-  ['update-1','Update 1','A clearer hierarchy','Outline metadata, rounded user badges, and lighter terminal states create a clearer hierarchy.','status-03-clients.png','Updated Brightlines clients table with outline seat types, rounded user statuses, and lighter terminal states.'],
-  ['update-2','Update 2','Clearer color semantics','Concern types use neutral outlines, while separate priority badges communicate urgency.','status-04-mitigation-tasks.png','Updated Brightlines Mitigation Tasks with neutral outline concern categories and distinct High, Medium, and Low priority badges.']
- ];
- return `<div class="onboarding-elevated status-elevated"><div class="prototype-viewer"><div class="prototype-tabs" role="tablist" aria-label="Status issues and updates" aria-orientation="vertical">${screens.map(([id,label],i)=>`<button type="button" class="prototype-tab" role="tab" id="status-experiment-tab-${id}" aria-controls="status-experiment-panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><span class="viewer-tab-label">${label}</span></button>`).join('')}</div><div class="prototype-content">${screens.map(([id,label,title,description,file,alt],i)=>`<div role="tabpanel" id="status-experiment-panel-${id}" aria-labelledby="status-experiment-tab-${id}" tabindex="0" ${i?'hidden':''}><div class="onboarding-viewer-intro"><h3 class="type-h3">${title}</h3><p>${description}</p></div>${file?`<img class="status-screen-image" src="../assets/brightlines/status/${file}?v=3" alt="${alt}" width="3424" loading="lazy">`:`<div class="status-export-placeholder"><span class="type-eyebrow">Screen placeholder</span><strong>${label}</strong><div class="status-skeleton" aria-hidden="true">${'<span></span>'.repeat(5)}</div></div>`}</div>`).join('')}</div></div></div>`;
+ return `<div id="badge-problem-exhibit" class="review-exhibit"><div class="review-tabs" role="tablist" aria-label="Badge problems">${problems.map(([title],i)=>`<button type="button" role="tab" id="badge-problem-tab-${i}" aria-controls="badge-problem-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${title}</button>`).join('')}</div>${problems.map(([title,problem,fix],i)=>`<div class="review-container badge-problem-panel" role="tabpanel" id="badge-problem-panel-${i}" aria-labelledby="badge-problem-tab-${i}" ${i?'hidden':''}><div class="review-caption badge-problem-caption"><p class="badge-problem-counter">0${i+1} / 03</p><p>${problem}</p><div class="badge-change"><h4>The change</h4><p>${fix}</p></div><p class="review-prototype"><span>Open live prototype</span> · Coming soon</p></div><div class="badge-comparison-pair">${table(i,false)}${table(i,true)}</div></div>`).join('')}</div>`;
 }

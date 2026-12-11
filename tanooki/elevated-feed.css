@@ -1,9 +1,9 @@
 /* Dish feed comparison; isolated from onboarding and other viewers. */
 .tanooki-responsive #feed-elevated.feed-review{margin:48px 0;padding:0;border:0}
-.feed-review-tabs{display:flex;width:max-content;gap:4px;padding:4px;margin-bottom:16px;background:#E4DFD8;border-radius:14px}
+.feed-review-tabs{display:flex;width:max-content;gap:4px;padding:4px;margin-bottom:16px;background:#E8E4DE;border-radius:14px}
 .feed-review-tabs button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:transparent;color:#5C5852;font:500 var(--type-body-size)/1.55 var(--type-body-font);cursor:pointer}
 .feed-review-tabs button[aria-selected=true]{background:#FFF;box-shadow:0 1px 3px #0000001f;color:#1C1C1A;font-weight:600}
-.feed-review-panel{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:48px;background:#E9E5DF;border:1px solid #CFC9C0;border-radius:24px}
+.feed-review-panel{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:48px;background:#EEEBE6;border:1px solid #DCD7CF;border-radius:24px}
 .feed-review-panel[hidden]{display:none}
 .feed-review-pair{display:flex;flex:0 0 auto;gap:24px;padding-inline:22px}
 .feed-review-phone{position:relative;width:270px;height:572px}
@@ -13,8 +13,8 @@
 .feed-marker[aria-pressed=true]{background:#C4402B;color:#FFF;z-index:1}
 .feed-marker[aria-pressed=true]::before{content:'';position:absolute;inset:-2px;z-index:-1;border-radius:50%;background:#C4402B;animation:feed-marker-pulse 1.8s ease-out infinite;pointer-events:none}
 @keyframes feed-marker-pulse{from{transform:scale(1);opacity:.45}to{transform:scale(2.1);opacity:0}}
-.feed-review-list{flex:1;min-width:0;max-width:520px;border-top:1px solid #CFC9C0}
-.feed-review-list button{display:grid;grid-template-columns:48px 1fr;align-items:baseline;width:100%;padding:24px 0;border:0;border-bottom:1px solid #CFC9C0;background:transparent;text-align:left;cursor:pointer}
+.feed-review-list{flex:1;min-width:0;max-width:520px;border-top:1px solid #D6D0C7}
+.feed-review-list button{display:grid;grid-template-columns:48px 1fr;align-items:baseline;width:100%;padding:24px 0;border:0;border-bottom:1px solid #D6D0C7;background:transparent;text-align:left;cursor:pointer}
 .feed-review-number{font:600 15px/1.3 var(--font-mono);color:#8A857D}
 .feed-review-list strong{font:600 20px/1.3 var(--type-body-font);color:#1C1C1A}
 .feed-review-body{display:block;margin-top:8px;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#6B665F}

@@ -1,3 +1,4 @@
+import {initializeElevatedContracts} from './elevated-contracts.js?v=contract-exhibit2';
 import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tanooki1';
 
 const controls=()=>'<div class="rv-status"><p class="type-caption carousel-caption"></p><span class="type-caption carousel-count" aria-live="polite"></span><button type="button" data-prev aria-label="Previous screen">←</button><button type="button" data-next aria-label="Next screen">→</button></div>';
@@ -109,38 +110,24 @@ function setupFeed(){
  controls.forEach(button=>['click','pointerenter','focus'].forEach(event=>button.addEventListener(event,()=>activate(button.dataset.change))));
 }
 
-function setupContracts(){
- const old=document.querySelector('#brightlines-contracts-elevated');
- const variants=[...old.querySelectorAll('.prototype-content>[role=tabpanel]')].map(panel=>({title:panel.querySelector('h3').textContent,caption:panel.querySelector('.onboarding-viewer-intro p').textContent}));
- const files=[['contracts-v3-01.png','contracts-v3-02.png'],['contracts-v3-05.png','contracts-v3-06.png'],['contracts-updated-v2-list.png','contracts-updated-v2-detail.png']];
- const cards=variants.map((variant,i)=>({...variant,html:`<div class="browser-chrome" aria-hidden="true">● ● ● <span>Brightlines · ${variant.title}</span></div><button class="contract-next-screen" type="button" aria-label="Next screen in ${variant.title}"><img src="../assets/brightlines/contracts/${files[i][0]}" alt="${variant.title} — ${i?'contracts listing':'collapsed contract listing'}"><span>Next screen →</span></button><div class="contract-mobile-screens">${files[i].map((file,j)=>`<figure><img data-expand-image src="../assets/brightlines/contracts/${file}" alt="${variant.title} — ${j?(i?'contract detail workspace':'expanded contract details'):(i?'contracts listing':'collapsed contract listing')}"><figcaption class="type-caption">Screen ${j+1} / ${files[i].length}</figcaption></figure>`).join('')}</div>${controls()}`}));
- old.innerHTML=ResponsiveViewer({id:'contracts',label:'Contract prototype versions',cards})+'<p class="prototype-mobile-note type-caption">Interactive prototypes on a larger screen</p><p class="type-caption">Open Live Prototype · Coming soon</p>';
- old.querySelectorAll('.rv-track>article').forEach((panel,i)=>{
-  let step=0;const image=panel.querySelector('.contract-next-screen img'),trigger=panel.querySelector('.contract-next-screen'),prev=panel.querySelector('[data-prev]'),next=panel.querySelector('[data-next]');
-  const select=index=>{step=index;image.src=`../assets/brightlines/contracts/${files[i][step]}`;image.alt=`${variants[i].title} — ${step?(i?'contract detail workspace':'expanded contract details'):(i?'contracts listing':'collapsed contract listing')}`;trigger.querySelector('span').textContent=step===files[i].length-1?'← Back to start':'Next screen →';trigger.setAttribute('aria-label',`${step===files[i].length-1?'Back to start':'Next screen'} in ${variants[i].title}`);panel.querySelector('.carousel-count').textContent=`${step+1} / ${files[i].length}`;panel.querySelector('.carousel-caption').textContent=image.alt;prev.disabled=step===0;next.disabled=step===files[i].length-1;};
-  trigger.onclick=()=>select((step+1)%files[i].length);prev.onclick=()=>select(Math.max(0,step-1));next.onclick=()=>select(Math.min(files[i].length-1,step+1));select(0);
- });
-}
+function setupContracts(){initializeElevatedContracts();}
 
 function setupBadges(){
  const intro=document.querySelector('#brightlines-status>.status-editorial');
- intro.classList.add('status-intro');
- const heading=intro.querySelector('#brightlines-status-title');
- intro.insertBefore(heading,heading.parentElement);
- const old=document.querySelector('.status-elevated');
- const sources=[...old.querySelectorAll('.prototype-content>[role=tabpanel]')].map(panel=>({title:panel.querySelector('h3').textContent,description:panel.querySelector('.onboarding-viewer-intro p').textContent,src:panel.querySelector('img').getAttribute('src'),alt:panel.querySelector('img').alt}));
- const cards=['Table','Page'].map((title,i)=>({title,html:`<img data-expand-image src="${sources[i].src}" alt="${sources[i].alt}">`,caption:i?'Mitigation Tasks':'Clients table'}));
- const wrapper=document.createElement('div');wrapper.className='badge-viewer';
- wrapper.innerHTML='<div class="rv-toggle badge-state" role="group" aria-label="Before or after"><button type="button" data-state="before" aria-pressed="true">Before</button><button type="button" data-state="after" aria-pressed="false">After</button></div>'+ResponsiveViewer({id:'badges',label:'Badge screens',cards,swipeBelow:1023.98})+'<p class="type-eyebrow badge-notes-label" aria-live="polite"></p><div class="badge-notes"></div>';
- old.replaceWith(wrapper);let state=0,screen=0;
- function paint(){
-  wrapper.querySelectorAll('.rv-track>article').forEach((panel,i)=>{const source=sources[i+state*2],img=panel.querySelector('img');img.src=source.src;img.alt=source.alt;img.closest('button')?.setAttribute('aria-label',`Expand ${i?'Page':'Table'} screen, ${state?'after':'before'}`);});
-  const source=sources[screen+state*2];wrapper.querySelector('.badge-notes-label').textContent=`Notes · ${screen?'Page':'Table'} · ${state?'After':'Before'}`;
-  // Only supplied descriptions become notes. Additional annotation copy is pending.
-  wrapper.querySelector('.badge-notes').innerHTML=`<div><span class="type-eyebrow">01</span><h4 class="type-h4">${source.title}</h4><p>${source.description}</p></div><div class="badge-note-pending" aria-label="Annotation 2 pending"></div><div class="badge-note-pending" aria-label="Annotation 3 pending"></div>`;
- }
- wrapper.querySelectorAll('[data-state]').forEach(button=>button.onclick=()=>{state=button.dataset.state==='after'?1:0;wrapper.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));paint();});
- wrapper.querySelector('[data-responsive-viewer]').addEventListener('viewerchange',event=>{screen=event.detail.index;paint();});paint();
+ intro.classList.add('badge-problem-intro');
+ const heading=intro.querySelector('#brightlines-status-title');intro.prepend(heading);
+ initializeSegmentedTabs(document.querySelector('#badge-problem-exhibit [role=tablist]'));
+ // Reserve the tallest panel’s measured height, including after fonts or viewport changes.
+ const panels=[...document.querySelectorAll('.badge-problem-panel')];
+ const size=()=>{
+  const height=Math.max(...panels.map(panel=>{
+   const hidden=panel.hidden;panel.hidden=false;panel.style.minHeight='0';
+   const measured=panel.getBoundingClientRect().height;panel.hidden=hidden;return measured;
+  }),matchMedia('(min-width:1024px)').matches?710:0);
+  panels.forEach(panel=>panel.style.minHeight=`${Math.ceil(height)}px`);
+ };
+ size();document.fonts.ready.then(size);
+ let width=0;new ResizeObserver(entries=>{const next=entries[0].contentRect.width;if(next!==width){width=next;size();}}).observe(document.querySelector('#badge-problem-exhibit'));
 }
 
 function setupPhoneRows(){
