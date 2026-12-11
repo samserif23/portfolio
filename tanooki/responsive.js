@@ -56,25 +56,57 @@ flowObserver.observe(document.querySelector('.flow-intro'));
 
 function setupPaths(){
  const viewer=document.querySelector('#alternatives .prototype-viewer');
- const testing=viewer.querySelector('#panel-approach');const testingHeading=testing.querySelector('h3');
- const text=document.createElement('div');text.className='v3-editorial testing-copy';
- text.append(testingHeading);const body=document.createElement('div');body.append(testing.querySelector('.onboarding-viewer-intro p'),testing.querySelector('.approach-list'));text.append(body);viewer.closest('.onboarding-elevated').after(text);
+ const testing=viewer.querySelector('#panel-approach');
+ const text=document.createElement('section');text.className='testing-copy';
+ const testingIntro=testing.querySelector('.onboarding-viewer-intro');testingIntro.className='path-intro';
+ const accordion=document.createElement('div');accordion.className='reflection-list testing-accordion';
+ accordion.innerHTML=[...testing.querySelectorAll('.approach-list>div')].map((item,i)=>`<details class="reflection-item" name="dish-testing" ${i?'':'open'}><summary aria-expanded="${i===0}"><span class="reflection-title">${item.querySelector('dt').textContent}</span><span class="testing-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></span></summary><p>${item.querySelector('dd').textContent}</p></details>`).join('');
+ accordion.querySelectorAll('details').forEach(row=>row.addEventListener('toggle',()=>{
+  row.querySelector('summary').setAttribute('aria-expanded',String(row.open));
+ }));
+ text.append(testingIntro,accordion);viewer.closest('.onboarding-elevated').after(text);
+ text.append(document.querySelector('#alternatives .decision-after-viewer'));
  testing.remove();viewer.querySelector('#tab-approach').remove();
  viewer.className='path-viewer';const tablist=viewer.querySelector('.prototype-tabs');tablist.className='rv-tabs';
- const carousels=[];
+ const intro=document.createElement('div');intro.className='path-intro';viewer.prepend(intro);intro.append(tablist);
+ const paragraphs=[],carousels=[];
+ const desktop=matchMedia('(min-width:1024px)');
  viewer.querySelectorAll('.prototype-content>[role=tabpanel]').forEach(panel=>{
+  const paragraph=panel.querySelector('.prototype-rationale');paragraph.id=`${panel.id}-description`;panel.setAttribute('aria-describedby',paragraph.id);paragraphs.push(paragraph);intro.append(paragraph);
+  panel.querySelector('.onboarding-viewer-intro').remove();
   const track=panel.querySelector('.prototype-track');track.className='rv-carousel path-track';
+  const viewport=document.createElement('div');viewport.className='path-viewport';track.before(viewport);viewport.append(track);
   panel.querySelector('.prototype-controls').remove();panel.insertAdjacentHTML('beforeend',controls());
-  carousels.push(initializeCarousel(track,{counter:panel.querySelector('.carousel-count'),caption:panel.querySelector('.carousel-caption'),previous:panel.querySelector('[data-prev]'),next:panel.querySelector('[data-next]')}));
+  panel.querySelector('.carousel-caption').remove();
+  const counter=panel.querySelector('.carousel-count'),previous=panel.querySelector('[data-prev]'),next=panel.querySelector('[data-next]');
+  [previous,next].forEach((button,i)=>button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${i?'M5 12h14m-6-6 6 6-6 6':'M19 12H5m6-6-6 6 6 6'}"/></svg>`);
+  let active=0;
+  function paint(index){
+   active=index;counter.textContent=`${active+1} / ${track.children.length}`;
+   [previous,next].forEach((button,i)=>{button.disabled=i?active===track.children.length-1:active===0;button.setAttribute('aria-disabled',String(button.disabled));});
+   track.style.transform=desktop.matches?`translateX(${-active*266}px)`:'';
+  }
+  // Keep the shared native swipe carousel on smaller screens.
+  const carousel=initializeCarousel(track,{onChange:index=>{if(!desktop.matches)paint(index);}});
+  const go=index=>{index=Math.max(0,Math.min(track.children.length-1,index));desktop.matches?paint(index):carousel.go(index);};
+  previous.addEventListener('click',()=>go(active-1));next.addEventListener('click',()=>go(active+1));
+  track.addEventListener('keydown',event=>{
+   if(!desktop.matches||event.target!==track)return;
+   const moves={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:track.children.length-1};
+   if(event.key in moves){event.preventDefault();event.stopImmediatePropagation();go(moves[event.key]);}
+  },true);
+  const reset=()=>{carousel.reset();paint(0);};
+  desktop.addEventListener('change',reset);carousels.push({reset});
  });
- initializeSegmentedTabs(tablist,index=>carousels[index].reset());
+ initializeSegmentedTabs(tablist,index=>{paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
 }
 
 function setupFeed(){
- const viewer=document.querySelector('#feed-elevated .prototype-viewer');viewer.className='feed-state-viewer';
- const tabs=viewer.querySelector('.prototype-tabs');tabs.className='rv-tabs';initializeSegmentedTabs(tabs);
- const before=viewer.querySelector('[data-feed-state="conversion"] .feed-state-note');
- before.textContent='Conversion-first: reservation and delivery stay visible for direct access.';
+ const viewer=document.querySelector('#feed-elevated');
+ initializeSegmentedTabs(viewer.querySelector('[role=tablist]'));
+ const controls=[...viewer.querySelectorAll('[data-change]')];
+ const activate=choice=>controls.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.change===choice)));
+ controls.forEach(button=>['click','pointerenter','focus'].forEach(event=>button.addEventListener(event,()=>activate(button.dataset.change))));
 }
 
 function setupContracts(){
@@ -129,6 +161,4 @@ function setupEditorial(){
   heading.before(layout);layout.append(heading);const body=document.createElement('div');body.append(...paragraphs);layout.append(body);
  };
  document.querySelectorAll('.feed-duplicate-intro,.feed-formats,.project-copy,.project-subsection').forEach(split);
- const find=document.querySelector('#find .find-dark-band>.flow-container');split(find);
- const decision=document.querySelector('.find-decision .paragraph-heading-group');split(decision);
 }

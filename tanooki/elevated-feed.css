@@ -1,38 +1,37 @@
-/* Feed experiment only: equal phones with a left-hand annotation column. */
-#feed-elevated .feed-layout{grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:32px;margin-top:0;align-items:start}
-#feed-elevated .feed-layout>div:first-child{grid-column:2;grid-row:1;min-width:0}
-#feed-elevated .feed-layout>.feed-story{grid-column:1;grid-row:1;min-width:0}
-#feed-elevated .feed-comparison-floating{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-inline:16px}
-#feed-elevated .feed-comparison-floating>.annotated-phone{width:85%;max-width:none;margin-top:0;align-self:start;justify-self:center}
-#feed-elevated .feed-notes{grid-template-columns:1fr}
-#feed-elevated .feed-notes li{padding:20px 0}
-#feed-elevated .feed-notes li+li{border-left:0;border-top:1px solid var(--project-rule)}
-#feed-elevated .feed-notes li::before{margin-bottom:8px}
-@media(max-width:1100px){
- #feed-elevated .feed-layout{grid-template-columns:minmax(0,1fr);gap:32px}
- #feed-elevated .feed-layout>.feed-story{grid-column:1;grid-row:2}
- #feed-elevated .feed-layout>div:first-child{grid-column:1;grid-row:1}
- #feed-elevated .feed-comparison-floating{max-width:680px;margin-inline:auto}
+/* Dish feed comparison; isolated from onboarding and other viewers. */
+.tanooki-responsive #feed-elevated.feed-review{margin:48px 0;padding:0;border:0}
+.feed-review-tabs{display:flex;width:max-content;gap:4px;padding:4px;margin-bottom:16px;background:#E4DFD8;border-radius:14px}
+.feed-review-tabs button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:transparent;color:#5C5852;font:500 var(--type-body-size)/1.55 var(--type-body-font);cursor:pointer}
+.feed-review-tabs button[aria-selected=true]{background:#FFF;box-shadow:0 1px 3px #0000001f;color:#1C1C1A;font-weight:600}
+.feed-review-panel{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:48px;background:#E9E5DF;border:1px solid #CFC9C0;border-radius:24px}
+.feed-review-panel[hidden]{display:none}
+.feed-review-pair{display:flex;flex:0 0 auto;gap:24px;padding-inline:22px}
+.feed-review-phone{position:relative;width:270px;height:572px}
+.feed-review-crop{position:relative;width:100%;height:100%;overflow:hidden;border-radius:13.55% / 6.4%}
+.feed-review-crop img{position:absolute;display:block;width:115.76355%;height:107.44186%;max-width:none;left:-7.88177%;top:-3.72093%}
+.feed-marker{position:absolute;left:var(--marker-x);top:var(--marker-y);transform:translate(-50%,-50%);isolation:isolate;display:grid;place-items:center;width:36px;height:36px;padding:0;border:2px solid #C4402B;border-radius:50%;background:#FFF;color:#C4402B;box-shadow:0 2px 6px #0000002e;font:700 15px/1 var(--font-sans);cursor:pointer}
+.feed-marker[aria-pressed=true]{background:#C4402B;color:#FFF;z-index:1}
+.feed-marker[aria-pressed=true]::before{content:'';position:absolute;inset:-2px;z-index:-1;border-radius:50%;background:#C4402B;animation:feed-marker-pulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes feed-marker-pulse{from{transform:scale(1);opacity:.45}to{transform:scale(2.1);opacity:0}}
+.feed-review-list{flex:1;min-width:0;max-width:520px;border-top:1px solid #CFC9C0}
+.feed-review-list button{display:grid;grid-template-columns:48px 1fr;align-items:baseline;width:100%;padding:24px 0;border:0;border-bottom:1px solid #CFC9C0;background:transparent;text-align:left;cursor:pointer}
+.feed-review-number{font:600 15px/1.3 var(--font-mono);color:#8A857D}
+.feed-review-list strong{font:600 20px/1.3 var(--type-body-font);color:#1C1C1A}
+.feed-review-body{display:block;margin-top:8px;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#6B665F}
+.feed-review-list [aria-pressed=true] .feed-review-number{color:#C4402B}
+.feed-review-list [aria-pressed=true] .feed-review-body{color:#3D3B37}
+.tanooki-responsive .feed-duplicate-intro>.v3-editorial p,.tanooki-responsive #feed .feed-outcome p{font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#2B2A28;margin:0}
+.tanooki-responsive .feed-duplicate-intro>.v3-editorial p+p{margin-top:16px}
+.tanooki-responsive #feed .feed-outcome{margin-block:0}
+@media(max-width:1199.98px){
+ .feed-review-panel{flex-direction:column}
+ .feed-review-list{width:100%;max-width:none}
 }
-
-#feed-elevated .feed-story>h3{margin:0 0 24px}
-
-#feed-elevated .feed-comparison-floating>.annotated-phone:not(.feed-reel-companion){justify-self:end}
-#feed-elevated .feed-comparison-floating>.feed-reel-companion{justify-self:start}
-
-/* Shift the compact phone pair toward the panel’s right edge. */
-#feed-elevated .feed-comparison-floating{grid-template-columns:repeat(2,minmax(0,1fr));width:85%;margin-left:auto;margin-right:0}
-#feed-elevated .feed-comparison-floating>.annotated-phone{width:100%}
-
-@media(max-width:1100px){
- #feed-elevated .feed-comparison-floating{width:100%;max-width:none;margin-inline:auto}
+@media(max-width:699.98px){
+ .feed-review-panel{padding:32px 16px;gap:32px}
+ .feed-review-pair{box-sizing:border-box;width:100%;gap:24px;padding-inline:22px}
+ .feed-review-phone{width:calc((100% - 24px)/2);height:auto;aspect-ratio:270/572}
 }
-
-#feed-elevated{margin-top:64px}
-
-/* Give the paired feed mockups more room on phones. */
-@media(max-width:600px){
- #feed-elevated .prototype-content{padding:20px 12px}
- #feed-elevated .feed-comparison-floating{padding-inline:0;gap:8px;width:100%}
- #feed-elevated .feed-comparison-floating>.annotated-phone{width:100%;max-width:none}
+@media(prefers-reduced-motion:reduce){
+ .feed-marker[aria-pressed=true]::before{animation:none;transform:scale(1.5);opacity:.18}
 }

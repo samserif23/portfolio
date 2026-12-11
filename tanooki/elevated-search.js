@@ -1,8 +1,7 @@
-// Search comparison experiment using the elevated viewer's shared visual style.
 export function ElevatedSearch(){
  const directions=[
-  ['requested','Requested','Discovery content appeared on Find and again inside search, with visual cuisine suggestions and trending posts.','find-browse','Requested search with visual cuisine and location browsing'],
-  ['shipped','Shipped','Discovery stayed on Find. Search used text-only suggestions and a dedicated location input.','find-search-keyboard','Shipped search with text suggestions, location input, and keyboard']
+  ['requested','Requested','Discovery repeated inside search','find-browse','Requested search page: filter chips, then Browse by Cuisine and Browse by Location image carousels and a Dishes grid.'],
+  ['shipped','Shipped','Text-only suggestions, less clutter','find-search-keyboard','Shipped search page: search field and a separate location field, recent searches, and a text-only list of cuisines above the keyboard.']
  ];
- return `<div id="elevated-search"><div class="sandbox-search-comparison">${directions.map(([id,title,caption,file,alt])=>`<figure class="sandbox-search-surface"><h3 class="type-h3">${title}</h3><div class="sandbox-search-screens"><img class="find-screen-asset" src="../assets/find/find-home@2x.png?v=2" alt="Find discovery page with popular dishes and nearby recommendations" width="940" height="1750"><img class="find-screen-asset" src="../assets/find/${file}@2x.png?v=2" alt="${alt}" width="940" height="1750"></div><figcaption class="type-caption">${caption}</figcaption></figure>`).join('')}</div></div>`;
+ return `<div class="find-search-comparison">${directions.map(([id,tag,label,file,alt])=>`<figure class="find-search-option ${id}"><div class="find-search-label" aria-hidden="true"><span>${tag}</span><strong>${label}</strong></div><img src="../assets/find/${file}@2x.png?v=2" alt="${alt}" width="940" height="1750" loading="lazy"></figure>`).join('')}</div>`;
 }
