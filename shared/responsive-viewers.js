@@ -36,11 +36,11 @@ export function initializeResponsiveViewers(root=document) {
 }
 
 // Native scrolling remains available without these keyboard, drag and counter enhancements.
-export function initializeCarousel(track,{counter,dots,previous,next,caption,center=false,onChange=()=>{}}={}) {
+export function initializeCarousel(track,{counter,dots,previous,next,caption,center=false,endAtLast=false,onChange=()=>{}}={}) {
  const cards=[...track.children];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let active=0,frame,drag;
- const position=index=>Math.max(0,cards[index].offsetLeft-(center?(track.clientWidth-cards[index].offsetWidth)/2:0));
+ const position=index=>{const left=Math.max(0,cards[index].offsetLeft-(center?(track.clientWidth-cards[index].offsetWidth)/2:0));return endAtLast?Math.min(left,Math.max(0,track.scrollWidth-track.clientWidth)):left;};
  const buttons=[];
  function paint(){
   if(counter)counter.textContent=center?`Step ${active+1} of ${cards.length}`:`${active+1} / ${cards.length}`;
@@ -54,7 +54,7 @@ export function initializeCarousel(track,{counter,dots,previous,next,caption,cen
  if(dots)cards.forEach((_,i)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`Show item ${i+1}`);button.onclick=()=>go(i);dots.append(button);buttons.push(button);});
  previous?.addEventListener('click',()=>go(active-1));next?.addEventListener('click',()=>go(active+1));
  track.tabIndex=0;track.setAttribute('role','region');
- track.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{active=cards.reduce((best,_,i)=>Math.abs(position(i)-track.scrollLeft)<Math.abs(position(best)-track.scrollLeft)?i:best,0);paint();});},{passive:true});
+ track.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const end=track.scrollWidth-track.clientWidth;active=endAtLast&&end>0&&track.scrollLeft>=end-1?cards.length-1:cards.reduce((best,_,i)=>Math.abs(position(i)-track.scrollLeft)<Math.abs(position(best)-track.scrollLeft)?i:best,0);paint();});},{passive:true});
  track.addEventListener('keydown',event=>{if(event.target!==track)return;const moves={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:cards.length-1};if(event.key in moves){event.preventDefault();go(moves[event.key]);}});
  track.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse')drag={x:event.clientX,left:track.scrollLeft,moved:false};});
  track.addEventListener('pointermove',event=>{if(!drag)return;const delta=event.clientX-drag.x;if(Math.abs(delta)>6){drag.moved=true;track.scrollLeft=drag.left-delta;event.preventDefault();}});

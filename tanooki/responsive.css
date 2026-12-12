@@ -308,7 +308,7 @@
 }
 
 /* Lighter Dish band; other project bands retain their palette. */
-.tanooki-responsive .dish-project{--dish-paper:#F6F4F1}
+.tanooki-responsive .dish-project,.tanooki-responsive .hero .site-header{--dish-paper:#F6F4F1}
 
 .tanooki-responsive #brightlines{background:#FFFFFF}
 
@@ -322,7 +322,7 @@
 
 /* Reuse the feed panel surface; only onboarding layout and spacing differ. */
 .tanooki-responsive .path-viewer .onboarding-container{display:block;padding:40px 48px 32px;overflow:hidden}
-.tanooki-responsive #alternatives .onboarding-recommendation{margin-top:16px;padding-left:20px;border-left:2px solid #C4402B;font:600 19px/1.5 var(--type-body-font);color:#1C1C1A}
+.tanooki-responsive #alternatives .onboarding-recommendation,.tanooki-responsive #find .find-search-tension .search-recommendation,.tanooki-responsive #brightlines-status .status-audit .status-outcome-callout,.tanooki-responsive #brightlines .project-copy .contract-recommendation{margin-top:16px;padding-left:20px;border-left:2px solid #C4402B;font:600 19px/1.5 var(--type-body-font);color:#1C1C1A}
 .tanooki-responsive .onboarding-outcome{width:calc((100% + 24px)*7/12 - 24px);margin:40px 0 0 auto}
 .tanooki-responsive .onboarding-outcome p{margin:0;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#2B2A28}
 .tanooki-responsive .onboarding-outcome p+p{margin-top:16px}
@@ -335,8 +335,10 @@
 @media(max-width:639.98px){
  .tanooki-responsive .path-viewer .onboarding-container{padding:20px;border-radius:20px}
  .path-viewer .path-viewport{width:calc(100% + 20px)}
- .tanooki-responsive .path-track .prototype-card{flex-basis:calc((100% + 20px)*.85);width:calc((100% + 20px)*.85)}
- .tanooki-responsive #alternatives .onboarding-recommendation{font-size:17px}
+ .tanooki-responsive .path-track .prototype-card{flex-basis:200px;width:200px}
+ .path-viewer .path-track::after{content:none}
+ .tanooki-responsive .path-viewer .path-track{padding-right:20px}
+ .tanooki-responsive #alternatives .onboarding-recommendation,.tanooki-responsive #find .find-search-tension .search-recommendation,.tanooki-responsive #brightlines-status .status-audit .status-outcome-callout,.tanooki-responsive #brightlines .project-copy .contract-recommendation{font-size:17px}
 }
 
 @media(min-width:640px) and (max-width:1023.98px){
@@ -347,4 +349,11 @@
 @media(min-width:640px) and (max-width:1023.98px){
  .tanooki-responsive #feed .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding-right:0;overflow:visible;scroll-snap-type:none}
  .tanooki-responsive #feed .feed-format-grid+.phone-row-status,.tanooki-responsive .brightlines-mobile-gallery+.phone-row-status{display:none}
+}
+
+/* Keep the original phone stack beneath the fixed navigation. */
+.tanooki-responsive .flow-stage{isolation:isolate}
+
+@media(max-width:639.98px){
+ .tanooki-responsive #feed .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{padding-right:0}
 }

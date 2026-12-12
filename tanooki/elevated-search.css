@@ -5,7 +5,7 @@
 .tanooki-responsive #find .find-search-intro>#find-title{flex:1;max-width:460px;margin:0;padding:0;border:0}
 .find-search-copy{flex:0 0 var(--find-copy-width);padding-top:8px}
 .tanooki-responsive #find .find-search-section p{margin:0;color:#2B2A28;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font)}
-.find-search-tension{margin-top:40px}
+.find-search-tension{margin-top:16px}
 .find-search-tension h4{margin:0 0 20px;font:600 26px/1.25 var(--type-h3-font);letter-spacing:-.01em;color:#1C1C1A}
 .tanooki-responsive #find .find-search-tension p+p{margin-top:16px}
 .find-search-comparison{display:grid;grid-template-columns:minmax(0,1fr) var(--find-copy-width);gap:48px;padding-top:8px}

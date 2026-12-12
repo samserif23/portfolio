@@ -1,5 +1,5 @@
 import {initializeElevatedContracts} from './elevated-contracts.js?v=contract-exhibit2';
-import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tanooki1';
+import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=feed-scroll-end1';
 
 const controls=()=>'<div class="rv-status"><p class="type-caption carousel-caption"></p><span class="type-caption carousel-count" aria-live="polite"></span><button type="button" data-prev aria-label="Previous screen">←</button><button type="button" data-next aria-label="Next screen">→</button></div>';
 
@@ -78,7 +78,7 @@ function setupPaths(){
    track.style.transform=desktop.matches?`translateX(${-active*266}px)`:'';
   }
   // Keep the shared native swipe carousel on smaller screens.
-  const carousel=initializeCarousel(track,{onChange:index=>{if(!desktop.matches)paint(index);}});
+  const carousel=initializeCarousel(track,{endAtLast:true,onChange:index=>{if(!desktop.matches)paint(index);}});
   const go=index=>{index=Math.max(0,Math.min(track.children.length-1,index));desktop.matches?paint(index):carousel.go(index);};
   previous.addEventListener('click',()=>go(active-1));next.addEventListener('click',()=>go(active+1));
   track.addEventListener('keydown',event=>{
@@ -138,8 +138,8 @@ function setupPhoneRows(){
  document.querySelectorAll('.feed-format-grid').forEach((track,i)=>{
   track.classList.add('phone-row');track.setAttribute('aria-label',i?'Mobile contract screens':'Feed formats');
   const status=document.createElement('div');status.className='rv-status phone-row-status';status.innerHTML='<div class="rv-dots"></div><span class="type-caption" aria-live="polite"></span>';track.after(status);
-  if(i)track.querySelectorAll('figure').forEach(figure=>{const caption=document.createElement('figcaption');caption.className='type-caption';caption.textContent=figure.querySelector('img').alt;figure.append(caption);});
-  initializeCarousel(track,{counter:status.querySelector('span'),dots:status.querySelector('.rv-dots')});
+  if(i)track.querySelectorAll('figure').forEach(figure=>{const caption=document.createElement('figcaption');caption.className='type-caption';caption.textContent=figure.querySelector('img').alt.replace(/^Brightlines mobile — /,'').replace(/^./,letter=>letter.toUpperCase());figure.append(caption);});
+  initializeCarousel(track,{counter:status.querySelector('span'),dots:status.querySelector('.rv-dots'),endAtLast:true});
  });
 }
 

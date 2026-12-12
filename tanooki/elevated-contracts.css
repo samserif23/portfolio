@@ -43,3 +43,5 @@
  .review-tabs button{padding-inline:12px}
  .tanooki-responsive #brightlines-contracts>.project-copy:first-child>.v3-editorial>#brightlines-contracts-title{font-size:var(--type-display-h3-size)}
 }
+
+.tanooki-responsive #brightlines #brightlines-contracts>.contracts-review-module+.project-copy>p.contract-mobile-copy{margin-top:24px}
