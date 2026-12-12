@@ -338,3 +338,13 @@
  .tanooki-responsive .path-track .prototype-card{flex-basis:calc((100% + 20px)*.85);width:calc((100% + 20px)*.85)}
  .tanooki-responsive #alternatives .onboarding-recommendation{font-size:17px}
 }
+
+@media(min-width:640px) and (max-width:1023.98px){
+ .tanooki-responsive .path-track .prototype-card{flex-basis:242px;width:242px}
+ .path-viewer .path-track::after{flex-basis:calc(100% - 266px)}
+}
+
+@media(min-width:640px) and (max-width:1023.98px){
+ .tanooki-responsive #feed .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding-right:0;overflow:visible;scroll-snap-type:none}
+ .tanooki-responsive #feed .feed-format-grid+.phone-row-status,.tanooki-responsive .brightlines-mobile-gallery+.phone-row-status{display:none}
+}
