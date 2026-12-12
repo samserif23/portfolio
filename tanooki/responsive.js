@@ -57,22 +57,12 @@ flowObserver.observe(document.querySelector('.flow-intro'));
 
 function setupPaths(){
  const viewer=document.querySelector('#alternatives .prototype-viewer');
- const testing=viewer.querySelector('#panel-approach');
- const text=document.createElement('section');text.className='testing-copy';
- const testingIntro=testing.querySelector('.onboarding-viewer-intro');testingIntro.className='path-intro';
- const accordion=document.createElement('div');accordion.className='reflection-list testing-accordion';
- accordion.innerHTML=[...testing.querySelectorAll('.approach-list>div')].map((item,i)=>`<details class="reflection-item" name="dish-testing" ${i?'':'open'}><summary aria-expanded="${i===0}"><span class="reflection-title">${item.querySelector('dt').textContent}</span><span class="testing-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></span></summary><p>${item.querySelector('dd').textContent}</p></details>`).join('');
- accordion.querySelectorAll('details').forEach(row=>row.addEventListener('toggle',()=>{
-  row.querySelector('summary').setAttribute('aria-expanded',String(row.open));
- }));
- text.append(testingIntro,accordion);viewer.closest('.onboarding-elevated').after(text);
- text.append(document.querySelector('#alternatives .decision-after-viewer'));
- testing.remove();viewer.querySelector('#tab-approach').remove();
  viewer.className='path-viewer';const tablist=viewer.querySelector('.prototype-tabs');tablist.className='rv-tabs';
  const intro=document.createElement('div');intro.className='path-intro';viewer.prepend(intro);intro.append(tablist);
+ viewer.querySelector('.prototype-content').className='feed-review-panel onboarding-container';
  const paragraphs=[],carousels=[];
  const desktop=matchMedia('(min-width:1024px)');
- viewer.querySelectorAll('.prototype-content>[role=tabpanel]').forEach(panel=>{
+ viewer.querySelectorAll('.onboarding-container>[role=tabpanel]').forEach(panel=>{
   const paragraph=panel.querySelector('.prototype-rationale');paragraph.id=`${panel.id}-description`;panel.setAttribute('aria-describedby',paragraph.id);paragraphs.push(paragraph);intro.append(paragraph);
   panel.querySelector('.onboarding-viewer-intro').remove();
   const track=panel.querySelector('.prototype-track');track.className='rv-carousel path-track';
@@ -100,6 +90,20 @@ function setupPaths(){
   desktop.addEventListener('change',reset);carousels.push({reset});
  });
  initializeSegmentedTabs(tablist,index=>{paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
+ // Reserve the taller description at each width without changing the 3-line minimum.
+ const sizeDescriptions=()=>{
+  const hidden=paragraphs.map(p=>p.hidden);
+  paragraphs.forEach(p=>p.style.minHeight='');
+  const heights=paragraphs.map((p,index)=>{
+   paragraphs.forEach((other,i)=>other.hidden=i!==index);
+   return p.getBoundingClientRect().height;
+  });
+  paragraphs.forEach((p,i)=>{p.hidden=hidden[i];p.style.minHeight=`max(4.65em, ${Math.max(...heights)}px)`;});
+ };
+ let lastWidth=0;
+ new ResizeObserver(()=>{if(viewer.clientWidth!==lastWidth){lastWidth=viewer.clientWidth;sizeDescriptions();}}).observe(viewer);
+ document.fonts.ready.then(sizeDescriptions);
+
 }
 
 function setupFeed(){
