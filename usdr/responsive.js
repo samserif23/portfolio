@@ -1,3 +1,4 @@
+import {replaceGrantViewer} from './grant-viewer.js';
 import {initializeResponsiveViewers} from '../shared/responsive-viewers.js';
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 function viewer(id,label,items,{phones=false,cardsOnly=false}={}){
@@ -9,8 +10,7 @@ export function initializeUSDRResponsive(strategyItems){
  research.push({title:'Fishbone',image:'../assets/usdr/fishbone.png',alt:'Research synthesis: current network, networking barriers and ideal network'});
  document.querySelector('.strategy-viewer').outerHTML=viewer('research','Research synthesis',research);
  const grant=document.querySelector('.usdr-grant-viewer');
- const items=[...grant.querySelectorAll('[role=tabpanel]')].map(panel=>({title:panel.querySelector('h3').textContent,image:panel.querySelector('img').getAttribute('src'),alt:panel.querySelector('img').alt,body:`<p>${panel.querySelector('.onboarding-viewer-intro p').textContent}</p>`}));
- grant.outerHTML=viewer('feature','Grant collaboration versions',items);
+ replaceGrantViewer(grant);
  const phones=document.querySelector('.usdr-phone-grid');
  const phoneItems=[...phones.querySelectorAll('img')].map(img=>({title:img.alt,image:img.getAttribute('src'),alt:img.alt}));
  phones.outerHTML=viewer('phones','Mobile grant screens',phoneItems,{phones:true});

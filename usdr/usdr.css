@@ -151,3 +151,43 @@
 #northstar .strategy-northstar-grid{padding-block:96px}@media(max-width:800px){#northstar .strategy-northstar-grid{padding-block:64px}}
 @media(min-width:801px){#northstar .strategy-northstar-grid>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px}#northstar .strategy-northstar-grid h2{grid-column:1 / -1}#northstar .strategy-northstar-grid p{grid-column:4 / -1}}
 #northstar .strategy-northstar-grid h2{max-width:none;width:100%}
+
+/* North Star band: retain the existing grid and typography. */
+#northstar.strategy-northstar{background:var(--red);padding-block:112px}
+#northstar.strategy-northstar .strategy-northstar-grid{border-top:0;border-bottom:0;padding-block:0}
+#northstar.strategy-northstar .strategy-northstar-grid>span{color:#9DBBE0}
+#northstar.strategy-northstar h2{color:#FFFFFF}
+#northstar.strategy-northstar h2 span{text-decoration-color:#9DBBE0}
+#northstar.strategy-northstar p{color:#C7D2DD}
+@media(max-width:800px){#northstar.strategy-northstar{padding-block:72px}}
+@media(max-width:480px){#northstar.strategy-northstar{padding-block:56px}}
+
+/* Grant collaboration exhibit; the surrounding designs section stays blue. */
+.usdr-responsive #designs{padding-top:0}
+#grant-collaboration{background:#FFFFFF;box-shadow:0 0 0 100vmax #FFFFFF;clip-path:inset(0 -100vmax);padding-block:96px}
+#grant-collaboration .grant-exhibit{margin-top:40px}
+#grant-collaboration .grant-tabs{display:flex;width:max-content;max-width:100%;overflow-x:auto;gap:4px;padding:4px;margin-bottom:16px;border-radius:14px;background:#EBEBE9;box-sizing:border-box}
+#grant-collaboration .grant-tabs button{flex:none;min-height:48px;padding:0 22px;border:0;border-radius:10px;white-space:nowrap;background:transparent;color:#51524E;font:500 16px/1.4 var(--font-sans);cursor:pointer}
+#grant-collaboration .grant-tabs button[aria-selected=true]{background:#FFFFFF;color:#0D2840;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#grant-collaboration .grant-tabs button:focus-visible{outline:2px solid #275EA4;outline-offset:-3px}
+#grant-collaboration .grant-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:stretch;padding:40px;border:1px solid #E2E2DF;border-radius:24px;background:#F5F5F4}
+#grant-collaboration .grant-panel[hidden]{display:none}
+#grant-collaboration .grant-caption{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
+#grant-collaboration .grant-caption p{margin:0;font:400 18px/1.55 var(--font-sans);color:#0D2840}
+#grant-collaboration .grant-caption strong{font-weight:600}
+#grant-collaboration .grant-prototype{border-top:1px solid #E2E2DF;padding-top:20px;font:400 15px/1.55 var(--font-sans);color:#5C5D59}
+#grant-collaboration .grant-prototype span{font-weight:600;color:#0D2840;text-decoration:underline;text-underline-offset:3px}
+#grant-collaboration .grant-frame{align-self:start;min-width:0;border:1px solid #E2E2DF;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 32px rgba(13,40,64,.08)}
+#grant-collaboration .grant-frame img{display:block;width:100%;height:auto}
+@media(max-width:1023.98px){
+ #grant-collaboration .grant-panel{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px}
+ #grant-collaboration .grant-caption{justify-content:flex-start;gap:24px}
+}
+@media(max-width:800px){#grant-collaboration{padding-block:64px}}
+@media(max-width:639.98px){
+ #grant-collaboration .grant-panel{padding:20px;border-radius:20px}
+ #grant-collaboration .grant-tabs{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+ #grant-collaboration .grant-tabs::-webkit-scrollbar{display:none}
+ #grant-collaboration .grant-tabs button{scroll-snap-align:start}
+}
+@media(max-width:480px){#grant-collaboration{padding-block:48px}}
