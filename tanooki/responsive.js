@@ -69,10 +69,12 @@ function setupPaths(){
   const counter=panel.querySelector('.carousel-count'),previous=panel.querySelector('[data-prev]'),next=panel.querySelector('[data-next]');
   [previous,next].forEach((button,i)=>button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${i?'M5 12h14m-6-6 6 6-6 6':'M19 12H5m6-6-6 6 6 6'}"/></svg>`);
   let active=0;
+  const maxOffset=()=>Math.max(0,track.lastElementChild.offsetLeft+track.lastElementChild.offsetWidth-viewport.clientWidth);
+  const lastIndex=()=>desktop.matches?Math.ceil(maxOffset()/266):track.children.length-1;
   function paint(index){
-   active=index;counter.textContent=`${active+1} / ${track.children.length}`;
-   [previous,next].forEach((button,i)=>{button.disabled=i?active===track.children.length-1:active===0;button.setAttribute('aria-disabled',String(button.disabled));});
-   track.style.transform=desktop.matches?`translateX(${-active*266}px)`:'';
+   active=Math.min(index,lastIndex());counter.textContent=`${active+1} / ${track.children.length}`;
+   [previous,next].forEach((button,i)=>{button.disabled=i?active===lastIndex():active===0;button.setAttribute('aria-disabled',String(button.disabled));});
+   track.style.transform=desktop.matches?`translateX(${-Math.min(active*266,maxOffset())}px)`:'';
   }
   // Keep the shared native swipe carousel on smaller screens.
   const carousel=initializeCarousel(track,{endAtLast:true,onChange:index=>{if(!desktop.matches)paint(index);}});
@@ -84,7 +86,7 @@ function setupPaths(){
    if(event.key in moves){event.preventDefault();event.stopImmediatePropagation();go(moves[event.key]);}
   },true);
   const reset=()=>{carousel.reset();paint(0);};
-  desktop.addEventListener('change',reset);carousels.push({reset});
+  desktop.addEventListener('change',reset);new ResizeObserver(()=>{if(!panel.hidden)paint(active);}).observe(viewport);carousels.push({reset});
  });
  initializeSegmentedTabs(tablist,index=>{paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
  // Reserve the taller description at each width without changing the 3-line minimum.

@@ -366,3 +366,8 @@
 
 @media(max-width:1023.98px){.tanooki-responsive #find .find-search-intro>#find-title{max-width:none}}
 @media(max-width:768px){.tanooki-responsive .status-hierarchy{grid-template-columns:minmax(0,1fr)}}
+
+/* End onboarding sequences at the final phone, without trailing empty slides. */
+.tanooki-responsive .path-viewer .path-viewport{width:100%}
+.tanooki-responsive .path-viewer .path-track{padding-right:0}
+.tanooki-responsive .path-viewer .path-track::after{content:none}
