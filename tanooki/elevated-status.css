@@ -1,6 +1,6 @@
 /* Badge comparisons reuse review-tabs, review-container, and review-caption. */
 .tanooki-responsive #brightlines-status>.badge-problem-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
-.tanooki-responsive #brightlines-status>.badge-problem-intro>h3{flex:0 1 410px;max-width:410px;margin:0;font:400 44px/1.12 var(--font-editorial);letter-spacing:-.015em}
+.tanooki-responsive #brightlines-status>.badge-problem-intro>h3{flex:0 1 410px;max-width:410px;margin:0}
 .tanooki-responsive #brightlines-status>.badge-problem-intro>div{flex:0 1 717px}
 .badge-problem-intro p{margin:0}
 #badge-problem-exhibit{margin-block:56px}
@@ -43,7 +43,6 @@
  .badge-problem-panel{min-height:0}
 }
 @media(max-width:639.98px){
- .tanooki-responsive #brightlines-status>.badge-problem-intro>h3{font-size:var(--type-display-h3-size)}
  #badge-problem-exhibit .review-tabs{flex-direction:column;width:100%}
  #badge-problem-exhibit .review-tabs button{white-space:normal;text-align:left}
 }

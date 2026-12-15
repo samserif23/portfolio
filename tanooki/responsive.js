@@ -146,7 +146,10 @@ function setupEditorial(){
   const paragraphs=[...element.children].filter(child=>child.tagName==='P');
   if(!heading||!paragraphs.length)return;
   const layout=document.createElement('div');layout.className='v3-editorial';
-  heading.before(layout);layout.append(heading);const body=document.createElement('div');body.append(...paragraphs);layout.append(body);
+  heading.before(layout);const body=document.createElement('div');
+  if(heading.id==='brightlines-contracts-title')body.append(heading);
+  else layout.append(heading);
+  body.append(...paragraphs);layout.append(body);
  };
  document.querySelectorAll('.feed-duplicate-intro,.feed-formats,.project-copy,.project-subsection').forEach(split);
 }

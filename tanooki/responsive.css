@@ -183,7 +183,7 @@
 .tanooki-responsive{--hero-mockup-overlap:clamp(100px,18vw,250px)}
 .tanooki-responsive .hero{padding-bottom:calc(var(--hero-mockup-overlap) + 48px);z-index:auto;isolation:auto}
 .tanooki-responsive .hero::before{z-index:0}
-.tanooki-responsive .hero>.container{position:relative;z-index:1}
+.tanooki-responsive .hero>.container{position:relative;z-index:2}
 .tanooki-responsive .tanooki-hero-preview{position:relative;margin-top:calc(-1 * var(--hero-mockup-overlap))}
 .hero-mockups{position:relative;width:calc((100% - 24px) * 5 / 6);margin-inline:auto;padding-bottom:32px}
 .hero-mockups .gallery-desktop{width:90%;height:auto;aspect-ratio:3/2;margin:0}
@@ -260,7 +260,13 @@
  .tanooki-responsive #elevated-search .sandbox-search-surface{border:0;padding-left:0;padding-right:54px}
 }
 
-@media(min-width:1024px){.tanooki-responsive #brightlines .project-copy>.v3-editorial>#brightlines-contracts-title{grid-column:1 / 5}}
+#brightlines #brightlines-contracts-title{margin:0 0 16px}
+#onboarding .flow-intro header h3{margin:16px 0 0}
+@media(min-width:1024px){#onboarding .flow-intro>header{grid-column:1 / 5}}
+@media(min-width:640px){
+ .tanooki-responsive .hero-gallery-phone{border:0;background:transparent;aspect-ratio:auto;border-radius:17% / 8%}
+ .tanooki-responsive .hero-gallery-phone>img{height:auto}
+}
 /* Dish onboarding explorations. */
 .tanooki-responsive .path-viewer{border-top:2px dotted var(--project-rule);padding-top:24px}
 .tanooki-responsive .path-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
