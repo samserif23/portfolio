@@ -225,15 +225,15 @@
  .tanooki-responsive #brightlines .project-copy>.v3-editorial,
  .tanooki-responsive #brightlines-status :is(.status-audit,.status-outcome){grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
  .tanooki-responsive #brightlines .project-copy>.v3-editorial>h3,
- .tanooki-responsive #brightlines-status :is(.status-audit,.status-outcome)>:first-child{grid-column:1/6}
+ .tanooki-responsive #brightlines-status :is(.status-audit,.status-outcome)>.type-eyebrow{grid-column:1/6}
  .tanooki-responsive #brightlines .project-copy>.v3-editorial>div,
  .tanooki-responsive #brightlines-status :is(.status-audit,.status-outcome)>div{grid-column:6/13}
  .tanooki-responsive #brightlines .project-copy>p{margin-left:calc((100% + 24px) * 5 / 12)}
 }
 
-.tanooki-responsive #alternatives .path-viewer>.rv-tabs{background:#E8E0DC}
-.tanooki-responsive #alternatives .path-viewer>.rv-tabs button,
-.tanooki-responsive #alternatives .path-viewer>.rv-tabs .viewer-tab-label{text-align:center;justify-content:center}
+.tanooki-responsive #alternatives .path-viewer .rv-tabs{background:#E8E0DC}
+.tanooki-responsive #alternatives .path-viewer .rv-tabs button,
+.tanooki-responsive #alternatives .path-viewer .rv-tabs .viewer-tab-label{text-align:center;justify-content:center}
 
 @media(min-width:1024px){
  .tanooki-responsive .find-dark-band>.flow-container>.v3-editorial>#find-title{grid-column:1 / 5}
@@ -313,7 +313,7 @@
 .tanooki-responsive #brightlines{background:#FFFFFF}
 
 /* Supporting evidence at the end of the feed narrative. */
-.tanooki-responsive #feed .feed-formats{margin-top:32px;padding-top:0}
+.tanooki-responsive #feed .feed-formats{margin-top:48px;padding-top:48px;border-top:1px solid #CFCAC2}
 .tanooki-responsive #feed .feed-formats>p{margin-top:0;margin-bottom:0}
 .tanooki-responsive #feed .feed-formats .feed-format-grid{margin-top:32px}
 @media(max-width:1023.98px){
@@ -357,3 +357,6 @@
 @media(max-width:639.98px){
  .tanooki-responsive #feed .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{padding-right:0}
 }
+
+@media(max-width:1023.98px){.tanooki-responsive #find .find-search-intro>#find-title{max-width:none}}
+@media(max-width:768px){.tanooki-responsive .status-hierarchy{grid-template-columns:minmax(0,1fr)}}

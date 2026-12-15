@@ -1,5 +1,6 @@
 // Opt-in enhancements: existing case studies keep their current presentation.
 export function initializeResponsiveViewers(root=document) {
+ initializeTabOverflow(root);
  const narrow=matchMedia('(max-width:639.98px)');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const dialog=document.createElement('dialog');
@@ -81,4 +82,42 @@ export function initializeSegmentedTabs(tablist,onSelect=()=>{}) {
 
 export function ResponsiveViewer({id,label,cards,swipeBelow=639.98}) {
  return `<section class="rv-viewer" data-responsive-viewer data-swipe-below="${swipeBelow}" aria-label="${label}"><div class="rv-tabs" role="tablist" aria-label="${label}">${cards.map((card,i)=>`<button type="button" role="tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i===0}" tabindex="${i?'-1':'0'}">${card.title}</button>`).join('')}</div><div class="rv-track" data-card-track tabindex="0" aria-label="${label}">${cards.map((card,i)=>`<article role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" ${i?'hidden':''}>${card.html}<div class="rv-card-copy"><span class="rv-card-number type-eyebrow">${String(i+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}</span><h3 class="type-h3">${card.title}</h3>${card.caption?`<p class="type-caption">${card.caption}</p>`:''}</div></article>`).join('')}</div><div class="rv-status"><div class="rv-dots" data-dots></div><span class="type-caption" data-count></span>${swipeBelow>640?'<button type="button" data-view-step="-1" aria-label="Previous screen">←</button><button type="button" data-view-step="1" aria-label="Next screen">→</button>':''}</div></section>`;
+}
+
+// Shared overflow and keyboard handling for every case-study segmented control.
+export function initializeTabOverflow(root=document){
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ root.querySelectorAll('[role="tablist"]').forEach(track=>{
+  if(track.parentElement.classList.contains('tab-overflow'))return;
+  const style=getComputedStyle(track),wrap=document.createElement('div');
+  wrap.className='tab-overflow';
+  wrap.style.margin=style.margin;wrap.style.flexShrink='1';
+  wrap.style.setProperty('--tab-track-color',style.backgroundColor);
+  wrap.style.borderRadius=style.borderRadius;
+  track.before(wrap);wrap.append(track);track.style.margin='0';
+  // Inline layout overrides section-specific tracks without changing their tokens.
+  Object.assign(track.style,{display:style.display==='none'?'none':'flex',flexDirection:'row',flexWrap:'nowrap',width:'max-content',maxWidth:'100%',minWidth:'0',overflowX:'auto'});
+  const tabs=[...track.querySelectorAll('[role="tab"]')];
+  tabs.forEach(tab=>Object.assign(tab.style,{flex:'none',whiteSpace:'nowrap'}));
+  function edges(){wrap.dataset.l=String(track.scrollLeft>2);wrap.dataset.r=String(track.scrollWidth-track.clientWidth-track.scrollLeft>2);}
+  function reveal(){
+   const tab=track.querySelector('[aria-selected="true"]');if(!tab||!track.clientWidth)return;
+   const r=tab.getBoundingClientRect(),t=track.getBoundingClientRect();let left=track.scrollLeft;
+   if(r.left<t.left+36)left+=r.left-t.left-36;
+   else if(r.right>t.right-36)left+=r.right-t.right+36;
+   track.scrollTo({left:Math.max(0,Math.min(left,track.scrollWidth-track.clientWidth)),behavior:reduced.matches?'instant':'smooth'});edges();
+  }
+  track.addEventListener('scroll',edges,{passive:true});
+  track.addEventListener('keydown',event=>{
+   const i=tabs.indexOf(event.target);if(i<0)return;
+   const moves={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1};
+   if(!(event.key in moves))return;
+   event.preventDefault();event.stopImmediatePropagation();
+   const tab=tabs[moves[event.key]];tab.click();tab.focus({preventScroll:true});reveal();
+  },true);
+  new MutationObserver(reveal).observe(track,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  const resize=new ResizeObserver(()=>{edges();reveal();});resize.observe(track);
+  window.addEventListener('resize',()=>{track.style.removeProperty('display');track.style.display=getComputedStyle(track).display==='none'?'none':'flex';edges();reveal();});tabs.forEach(tab=>resize.observe(tab));
+  document.fonts.ready.then(()=>{edges();reveal();});edges();
+ });
 }

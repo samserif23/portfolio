@@ -1,0 +1,10 @@
+.tab-overflow{position:relative;width:fit-content;max-width:100%;min-width:0}
+.tab-overflow [role=tablist]{overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:4px}
+.tab-overflow [role=tablist]::-webkit-scrollbar{display:none}
+.tab-overflow [role=tab]{scroll-snap-align:start}
+.tab-overflow [role=tab]:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.tab-overflow::before,.tab-overflow::after{content:'';position:absolute;top:0;bottom:0;width:36px;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .2s}
+.tab-overflow::before{left:0;background:linear-gradient(to right,color-mix(in srgb,var(--tab-track-color) 30%,transparent),transparent)}
+.tab-overflow::after{right:0;background:linear-gradient(to left,color-mix(in srgb,var(--tab-track-color) 30%,transparent),transparent)}
+.tab-overflow[data-l=true]::before,.tab-overflow[data-r=true]::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.tab-overflow::before,.tab-overflow::after{transition:none}}

@@ -10,7 +10,7 @@
 .usdr-responsive #at-a-glance .v3-overview>*{grid-column:1/-1;max-width:none}
 .usdr-responsive .project-index{grid-template-columns:repeat(4,minmax(0,1fr))}
 .usdr-responsive .usdr-component-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.usdr-responsive .strategy-northstar-grid{grid-template-columns:1fr 3fr}
+.usdr-responsive .strategy-northstar-grid{grid-template-columns:1fr}
 .usdr-responsive .strategy-northstar-grid>span,.usdr-responsive .strategy-northstar-grid>div{grid-column:auto}
 .usdr-responsive #northstar .strategy-northstar-grid>div{display:block}
 .usdr-responsive .hero-engagement{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -39,18 +39,8 @@
 .phone-viewer .responsive-track article[hidden]{display:block!important}
 .phone-viewer .responsive-track article{max-width:300px;margin-inline:auto}
 .phone-viewer .responsive-card-copy h3{font:inherit;font-size:var(--type-caption-size)}
-.research-label{margin-top:32px!important;margin-bottom:12px!important}
-.research-blanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.research-blanks>div{min-height:120px;border:1px solid var(--project-rule);border-radius:8px}
-.implication-blank{min-height:72px;border-bottom:1px solid var(--project-rule)}
 .network-mobile,.victory-bento,.mobile-outcomes{display:none}
 .usdr-responsive .usdr-directory-hotspot{min-width:44px;min-height:44px}
-.usdr-responsive .strategy-metric-trigger{width:44px;height:44px;transform:none;top:8%;left:4%;border-radius:50%;background:var(--project-accent);color:#fff;font:500 18px var(--font-sans);z-index:2}
-.usdr-responsive .strategy-metric-trigger[aria-controls="strategy-metric-dialog"]{left:46%;top:38%}
-.usdr-responsive .strategy-metric-trigger-third{left:auto;right:4%;top:58%}
-.usdr-responsive .strategy-metric-card{left:4%;top:calc(8% + 52px);bottom:auto;right:auto;width:min(300px,44%);padding:20px;z-index:3;box-sizing:border-box}
-.usdr-responsive #strategy-metric-dialog{left:40%;right:auto;top:calc(38% + 52px);bottom:auto}
-.usdr-responsive .strategy-metric-card-third{left:auto;right:4%;top:auto;bottom:calc(42% + 8px)}
 .usdr-responsive .strategy-outcomes-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .image-expand-dialog{width:calc(100% - 32px);max-width:1400px;max-height:94dvh;padding:20px;background:#101923;color:white;border:0;border-radius:12px}
 .image-expand-dialog::backdrop,.usdr-menu::backdrop{background:#000b}
@@ -88,14 +78,12 @@
  .carousel-dots{display:flex;gap:0}.carousel-dots button{width:44px;height:44px;border:0;background:transparent;position:relative;cursor:pointer}
  .carousel-dots button::after{content:'';position:absolute;left:18px;top:18px;width:8px;height:8px;border-radius:8px;background:var(--project-rule)}
  .carousel-dots button[aria-current=true]::after{left:12px;width:20px;background:var(--project-accent)}
- .research-blanks{grid-template-columns:1fr}.research-blanks>div{min-height:80px}
  .network-mobile{display:block}.usdr-network-viewer,.usdr-prototype-caption{display:none}
  .usdr-preview-composition{display:none}.victory-bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 170px 170px;gap:12px}
  .victory-bento img{width:100%;height:100%;object-fit:cover;border-radius:8px;background:#fff}
  .bento-wide{grid-column:1/-1;object-position:top}.bento-phone{grid-row:2/4;object-position:top}
  .victory-bento .bento-detail{object-fit:cover;object-position:75% 35%}.victory-bento .bento-detail-two{object-position:75% 80%}
  .usdr-responsive .strategy-outcomes-visual,.usdr-responsive .strategy-outcomes-row{display:none}
- .mobile-outcomes{display:grid;gap:24px;margin-block:32px}.mobile-outcomes article{padding:24px;background:#fff;border:1px solid var(--project-rule);border-radius:12px}.mobile-outcomes hr{border:0;border-top:1px solid var(--project-rule);margin-block:20px}
  .usdr-responsive .usdr-component-grid{gap:24px 16px}
  .usdr-responsive .usdr-collaboration-preview{padding-block:48px}
  .usdr-responsive .section{padding-block:48px}
@@ -112,10 +100,10 @@
  .usdr-responsive #app main :is(.usdr-preview-intro,.strategy-transition,.strategy-outcomes-closing)>*{grid-column:7 / 13}
  .usdr-responsive #profile-pages .usdr-prototype-caption{margin-left:calc((100% + 24px)/2)}
  .usdr-responsive #northstar .strategy-northstar-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
- .usdr-responsive #northstar .strategy-northstar-grid>span{grid-column:1 / 3}
- .usdr-responsive #northstar .strategy-northstar-grid>div{grid-column:3 / 13;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px}
+ .usdr-responsive #northstar .strategy-northstar-grid>span{grid-column:1 / -1}
+ .usdr-responsive #northstar .strategy-northstar-grid>div{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
  .usdr-responsive #northstar .strategy-northstar-grid h2{grid-column:1 / -1}
- .usdr-responsive #northstar .strategy-northstar-grid p{grid-column:4 / 11}
+ .usdr-responsive #northstar .strategy-northstar-grid p{grid-column:6 / -1}
 }
 
 /* Center the desktop/phone pair on ten columns across the hero boundary. */
@@ -142,15 +130,58 @@
  .usdr-responsive #app main #barriers>.v3-editorial>h2,
  .usdr-responsive #app main #outcomes .v3-editorial>h2{grid-column:1 / 5}
  .usdr-responsive #app main .strategy-insight-shell>.strategy-transition>p{grid-column:6 / 13}
- .usdr-responsive #research-panel-0>.responsive-card-copy>h3,
- .usdr-responsive #research-panel-0>.responsive-card-copy>p:first-of-type{margin-left:calc((100% + 24px) * 5 / 12)}
 }
 
-/* Research tabs share the section background without a collapsed top margin. */
-.usdr-responsive .strategy-insight-shell>.responsive-viewer:first-child{margin-top:0}
-.usdr-responsive .strategy-insight-shell>.responsive-viewer>.segmented-tabs{background:#E9EBED}
-.usdr-responsive .strategy-insight-shell>.responsive-viewer>.segmented-tabs button[aria-selected=true]{background:#FFFFFF}
 
-.usdr-responsive #grant-collaboration>.responsive-viewer>.segmented-tabs{background:#E9EBED}
+.usdr-responsive #grant-collaboration>.responsive-viewer .segmented-tabs{background:#E9EBED}
 
 .usdr-responsive #at-a-glance .project-index>a:not(:last-child){border-right:1px solid var(--project-rule)}
+
+@media(max-width:768px){
+ .usdr-responsive :is(#barriers,#grant-collaboration,#profiles)>.v3-editorial>div{width:100%;max-width:none}
+}
+
+/* Outcomes: anchored disclosure cards and a single phone list. */
+#outcomes{background:#fff}
+#outcomes .strategy-outcomes-helper{font-size:15px;color:#555A66}
+#outcomes .strategy-outcomes-visual{position:relative;overflow:visible}
+#outcomes .strategy-outcomes-image{width:100%;height:auto}
+#outcomes .strategy-metric-point{position:absolute;z-index:2}
+#outcomes .strategy-metric-trigger{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:44px;height:44px;border:3px solid #fff;border-radius:50%;background:#2C4A7A;color:white;font:700 16px/1 var(--font-sans);box-shadow:0 0 0 6px rgba(44,74,122,.22),0 2px 8px #0003;cursor:pointer}
+#outcomes .strategy-metric-trigger[aria-expanded=true]{background:#13294B}
+#outcomes .strategy-metric-card{position:absolute;left:var(--card-left);top:56px;width:300px;padding:20px 20px 18px;border-radius:14px;background:white;box-shadow:0 12px 40px rgba(15,39,64,.18);display:grid;gap:8px}
+#outcomes .strategy-metric-card[hidden]{display:none}
+#outcomes .strategy-metric-header{display:flex;align-items:flex-start;gap:8px}
+#outcomes .strategy-metric-header strong{font-size:17px;font-weight:600;line-height:1.5}
+#outcomes .strategy-metric-close{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#F2F3F5;cursor:pointer}
+#outcomes .strategy-metric-card p{margin:0;font-size:15px;line-height:1.5;color:#3D3D39}
+#outcomes button:focus-visible{outline:2px solid #13294B;outline-offset:4px}
+#outcomes .strategy-outcomes-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--project-rule);margin-top:40px}
+#outcomes .strategy-outcomes-row article{padding:24px 28px 0}
+#outcomes .strategy-outcomes-row article+article{border-left:1px solid var(--project-rule)}
+#outcomes .strategy-outcomes-row article:first-child{padding-left:0}
+#outcomes .strategy-outcomes-row article:last-child{padding-right:0}
+#outcomes .strategy-outcomes-row strong{font-family:Newsreader,serif;font-size:44px;line-height:1;font-weight:500;color:#13294B}
+#outcomes .strategy-outcomes-row p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3D3D39}
+#outcomes .mobile-outcomes{display:none}
+@media(max-width:1023.98px){
+ #outcomes .strategy-metric-card{width:min(300px,60vw)}
+ #outcomes .strategy-outcomes-closing{max-width:none;width:100%}
+}
+@media(max-width:639.98px){
+ #outcomes .strategy-outcomes-visual,#outcomes .strategy-outcomes-row,#outcomes .strategy-outcomes-helper{display:none}
+ #outcomes .mobile-outcomes{display:grid;list-style:none;padding:0;margin:32px 0 0;gap:10px}
+ #outcomes .mobile-outcomes li{display:grid;gap:10px;background:white;border:0;border-radius:16px;padding:20px}
+ #outcomes .mobile-outcome-header{display:flex;align-items:baseline;gap:12px}
+ #outcomes .mobile-outcome-header strong{font-family:Newsreader,serif;font-size:40px;line-height:1;font-weight:500;color:#13294B}
+ #outcomes .mobile-outcome-header span{font-size:14px;line-height:1.4;color:#555A66}
+ #outcomes .mobile-outcomes p{margin:0;padding-top:10px;border-top:1px solid #E2E3E6;font-size:15px;line-height:1.5}
+}
+
+#profiles.usdr-human-connection{margin-top:0}
+#profile-pages{border-top:0}
+@media(min-width:640px){
+ /* grant-main.png includes the device frame. */
+ .usdr-responsive .hero-gallery-phone{border:0;background:transparent;aspect-ratio:auto;border-radius:17% / 8%}
+ .usdr-responsive .hero-gallery-phone>img{height:auto}
+}

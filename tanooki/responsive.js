@@ -1,5 +1,6 @@
+import {mountHeroGallery} from '../shared/hero-gallery.js';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=contract-exhibit2';
-import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=feed-scroll-end1';
+import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 const controls=()=>'<div class="rv-status"><p class="type-caption carousel-caption"></p><span class="type-caption carousel-count" aria-live="polite"></span><button type="button" data-prev aria-label="Previous screen">←</button><button type="button" data-next aria-label="Next screen">→</button></div>';
 
@@ -10,11 +11,7 @@ export function initializeTanookiResponsive(){
 }
 
 function setupGallery(){
- const preview=document.createElement('div');preview.className='tanooki-hero-preview flow-container';
- const mockups=document.createElement('div');mockups.className='hero-mockups';
- mockups.innerHTML='<div class="gallery-desktop" aria-label="Desktop image pending"><div class="browser-chrome" aria-hidden="true">● ● ● <span></span></div></div><div class="gallery-phone" aria-label="Phone image pending"></div>';
- preview.append(mockups);
- document.querySelector('#at-a-glance').before(preview);
+ mountHeroGallery('tanooki');
  document.querySelector('.hero-scroll')?.remove();
 }
 
@@ -108,7 +105,7 @@ function setupPaths(){
 
 function setupFeed(){
  const viewer=document.querySelector('#feed-elevated');
- initializeSegmentedTabs(viewer.querySelector('[role=tablist]'));
+ viewer.querySelectorAll('.feed-review-pair').forEach((track,i)=>{track.setAttribute('aria-label',i?'After feed screens':'Before feed screens');initializeCarousel(track,{endAtLast:true});});
  const controls=[...viewer.querySelectorAll('[data-change]')];
  const activate=choice=>controls.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.change===choice)));
  controls.forEach(button=>['click','pointerenter','focus'].forEach(event=>button.addEventListener(event,()=>activate(button.dataset.change))));
