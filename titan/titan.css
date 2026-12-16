@@ -1,0 +1,29 @@
+html[data-case-study="titan"] {
+ --red:#111111;--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-accent:#111111;--project-rule:#D4D4D4;
+}
+html[data-case-study="titan"] .copy-placeholder{color:var(--muted);font-style:italic}
+html[data-case-study="titan"] .hero .copy-placeholder{color:#BDBDBD}
+html[data-case-study="titan"] .hero .site-header,
+html[data-case-study="titan"] .hero .project-label,
+html[data-case-study="titan"] .hero .site-header .wordmark{color:var(--cream)}
+html[data-case-study="titan"] .hero .site-header{background:var(--red)}
+html[data-case-study="titan"] .hero .site-header.over-content{background:var(--paper);color:var(--ink)}
+html[data-case-study="titan"] .hero .site-header.over-content .wordmark{color:var(--ink)}
+html[data-case-study="titan"] .hero-support{border-color:#777}
+html[data-case-study="titan"] .nav-portrait{filter:grayscale(1)}
+html[data-case-study="titan"] .hero::before{filter:grayscale(1)}
+html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:calc(48px + var(--gallery-overlap))}
+html[data-case-study="titan"] .hero-gallery-desktop{border-color:#D4D4D4;box-shadow:0 16px 48px #0002}
+html[data-case-study="titan"] .hero-gallery-bar{background:#F5F5F5;border-color:#D4D4D4}
+html[data-case-study="titan"] .hero-gallery-bar i{background:#D4D4D4}
+html[data-case-study="titan"] .titan-hero-canvas{aspect-ratio:16/9;background:#EBEBEB;color:#5C5C5C;display:grid;place-items:center;text-align:center;padding:16px}
+html[data-case-study="titan"] .settings-panel{color:var(--ink);border-color:var(--project-rule)}
+html[data-case-study="titan"] .settings-panel .setting-toggle:hover{background:var(--subtle)}
+@media(max-width:639.98px){
+ html[data-case-study="titan"] .hero-gallery-inner{display:block}
+ html[data-case-study="titan"] .hero-gallery-desktop{height:auto}
+ html[data-case-study="titan"] .titan-hero-canvas{aspect-ratio:16/10}
+ html[data-case-study="titan"] .hero .site-header nav{display:flex;gap:12px}
+}
+
+html[data-case-study="titan"] .contact-footer{background:#111111;color:#FFFFFF}
