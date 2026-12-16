@@ -95,3 +95,6 @@ html[data-case-study="home"] .copy-placeholder{color:var(--muted);font-style:ita
  .home-more{display:flex}
 }
 @media(prefers-reduced-motion:reduce){.home-thumb,.home-node::before{transition:none}}
+
+/* Home footer: black instead of the case-study red. */
+.contact-footer.home-footer{background:#000}

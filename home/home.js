@@ -51,9 +51,9 @@ const edu = `<section class="home-wrap home-edu" aria-labelledby="edu-title"><h2
 
 document.querySelector('#app').innerHTML = header + '<main>' + intro + work + edu + '</main>' + ContactFooter({project:'home'});
 
-// Footer: link to both case studies from home instead of the single "next" link.
-const projects = document.querySelector('.footer-projects');
-if (projects) projects.innerHTML = '<span class="type-eyebrow">More work</span><a class="footer-project-link" href="../tanooki/">Tanooki <span aria-hidden="true">→</span></a><a class="footer-project-link" href="../usdr/">USDR <span aria-hidden="true">→</span></a>';
+// Home footer: no "More work" links, and its own (black) treatment via .home-footer.
+document.querySelector('#contact')?.classList.add('home-footer');
+document.querySelector('.footer-projects')?.remove();
 
 initializePatternReveal();
 
