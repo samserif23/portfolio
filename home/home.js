@@ -25,7 +25,7 @@ const entry = (e) => `<li class="home-entry">
 <div class="home-year type-eyebrow">${e.year}</div><div class="home-node" aria-hidden="true"></div>
 <div class="home-body">
 <div class="home-org"><span class="mark" aria-hidden="true" style="background:${e.mark}"></span><span class="name">${e.org}</span><span class="role">· ${e.role}</span></div>
-${e.title ? `<h3 class="home-title">${e.title}</h3>` : ''}
+${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</a>` : e.title}</h3>` : ''}
 <p class="home-desc">${e.desc}</p>
 <div class="home-proof-row"><span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>${e.href ? `<a class="home-case" href="${e.href}">READ CASE STUDY →</a>` : ''}</div>
 ${e.more ? `<a class="home-more" href="${e.more.href}">${e.more.label} <span aria-hidden="true">→</span></a>` : ''}
@@ -62,6 +62,36 @@ copyButton?.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText('hello@sam-serif.com'); copyButton.textContent = 'Copied'; setTimeout(() => { copyButton.textContent = 'Copy'; }, 1800); }
   catch { copyButton.textContent = 'Use email link'; }
 });
+
+// Draw wrapped headlines in reading order, with constant line-drawing speed.
+const headlineLinks = [...document.querySelectorAll('.home-title a')];
+function measureHeadline(link) {
+  const heading = link.parentElement;
+  const rects = [...link.getClientRects()].filter(rect => rect.width > 0);
+  heading.querySelector('.home-title-underlines')?.remove();
+  heading.classList.toggle('has-sequential-underline', rects.length > 1);
+  if (rects.length <= 1) return;
+  const origin = heading.getBoundingClientRect();
+  const total = rects.reduce((sum, rect) => sum + rect.width, 0);
+  const animationTime = 450;
+  const layer = document.createElement('span');
+  layer.className = 'home-title-underlines';
+  layer.setAttribute('aria-hidden', 'true');
+  let elapsed = 0;
+  rects.forEach(rect => {
+    const line = document.createElement('i');
+    const duration = animationTime * rect.width / total;
+    line.style.cssText = `left:${rect.left - origin.left}px;top:${rect.bottom - origin.top - 1.5}px;width:${rect.width}px;--duration:${duration}ms;--enter-delay:${elapsed}ms;--exit-delay:${Math.max(0, animationTime - elapsed - duration)}ms`;
+    layer.append(line);
+    elapsed += duration;
+  });
+  heading.append(layer);
+}
+const measureHeadlines = () => headlineLinks.forEach(measureHeadline);
+measureHeadlines();
+document.fonts?.ready.then(measureHeadlines);
+const headlineObserver = new ResizeObserver(measureHeadlines);
+headlineLinks.forEach(link => headlineObserver.observe(link.parentElement));
 
 // Timeline progress follows scroll: the line fills to ~60% of the viewport height.
 const timeline = document.querySelector('.home-timeline');
