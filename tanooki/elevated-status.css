@@ -48,3 +48,9 @@
 
 /* Status chapter: full-bleed #FAFAFA band, matching the contracts chapter. */
 .tanooki-responsive #brightlines #brightlines-status{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;clip-path:inset(0 -100vmax)}
+/* The solution half (from "The issue went beyond color.") sits on white: the grey band holds only the two exhibits.
+   Grey and white each get the chapter's top spacing; the section's clip-path ends the white at the chapter's bottom. */
+.tanooki-responsive #brightlines #brightlines-status{--status-band-space:64px}
+.tanooki-responsive #brightlines #brightlines-status>.status-audit{position:relative;margin-top:calc(var(--status-band-space) * 2)}
+.tanooki-responsive #brightlines #brightlines-status>.status-audit::before{content:"";position:absolute;z-index:-1;top:calc(var(--status-band-space) * -1);left:-100vmax;right:-100vmax;height:100000px;background:#FFFFFF;pointer-events:none}
+@media(max-width:639.98px){.tanooki-responsive #brightlines #brightlines-status{--status-band-space:48px}}
