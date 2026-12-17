@@ -1,5 +1,6 @@
-/* Feed formats motion. Opt-in only: nothing here applies without .has-scroll-lag (set by
-   shared/scroll-lag.js) or .has-offset on the grid, so existing grids are unchanged. */
+/* Phone-row motion (feed formats, Brightlines mobile screens). Opt-in only: nothing here applies
+   without .has-scroll-lag (set by shared/scroll-lag.js) or .has-offset on the row, so existing
+   rows are unchanged. */
 
 /* Desktop: reserve room under the row for the last phone's lag, so it never reaches the next section. */
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference){
@@ -7,9 +8,13 @@
 }
 
 /* Tablet 2×2: static offset, no motion. The right column (2nd and 4th items) sits 20% of a
-   phone's height lower. Phone height = 93.19% of the figure × 1720/812 = 1.974 × figure width,
-   so 20% of it is 0.3948 × figure width. Figures are capped at 300px, as in the case study. */
+   phone's height lower. --offset-ratio = 20% of phone height ÷ figure width:
+   - feed formats: image is 93.19% of the figure, 812×1720 → .2 × .9319 × 1720/812 = .3948
+   - Brightlines mobile: image fills the figure, 812×1720 → .2 × 1720/812 = .4236
+   Figures are capped at 300px, as in the case study. */
+.has-offset{--offset-ratio:.3948}
+.brightlines-mobile-gallery.has-offset{--offset-ratio:.4236}
 @media(min-width:640px) and (max-width:1023.98px){
- .has-offset{container-type:inline-size;padding-bottom:calc(min((100% - 24px) / 2, 300px) * .3948)}
- .has-offset>:nth-child(even){transform:translateY(calc(min((100cqw - 24px) / 2, 300px) * .3948))}
+ .has-offset{container-type:inline-size;padding-bottom:calc(min((100% - 24px) / 2, 300px) * var(--offset-ratio))}
+ .has-offset>:nth-child(even){transform:translateY(calc(min((100cqw - 24px) / 2, 300px) * var(--offset-ratio)))}
 }

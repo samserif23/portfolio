@@ -1,21 +1,32 @@
-/* Sandbox only: reproduces the case study's feed formats layout (from styles.css #feed rules and
-   tanooki/responsive.css), scoped to #sandbox-feed-motion, so the motion files can be judged here. */
+/* Sandbox only: reproduces the case study's phone-row layouts (feed formats from styles.css #feed
+   rules; both rows from tanooki/responsive.css), scoped to .sandbox-phone-motion, so the motion
+   files can be judged here. */
+.sandbox-phone-motion .feed-format-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px;min-width:0}
+.sandbox-phone-motion .feed-format-grid>figure{margin:0;min-width:0}
+.sandbox-phone-motion figcaption{padding-top:20px}
+.sandbox-phone-motion figcaption p{margin:8px 0 0}
+
+/* Feed formats */
 #sandbox-feed-motion .feed-formats{margin:0;padding:48px 0 0;border-top:1px solid #CFCAC2}
 #sandbox-feed-motion .feed-formats>p{margin:0;max-width:none;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#2B2A28}
-#sandbox-feed-motion .feed-format-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px;min-width:0}
-#sandbox-feed-motion .feed-format-grid>figure{margin:0;min-width:0}
 #sandbox-feed-motion .feed-format-crop{position:relative;width:93.1914894%;margin-inline:auto;aspect-ratio:812 / 1720;overflow:hidden}
 #sandbox-feed-motion .feed-format-image{position:absolute;display:block;width:115.7635468%;max-width:none;height:auto;left:-7.8817734%;top:-3.7209302%}
-#sandbox-feed-motion figcaption{padding-top:20px}
-#sandbox-feed-motion figcaption p{margin:8px 0 0}
+
+/* Brightlines mobile contracts, on the chapter's #FAFAFA band */
+#sandbox-brightlines-phone-motion{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;clip-path:inset(0 -100vmax)}
+#sandbox-brightlines-phone-motion .contract-mobile-copy{margin:0;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#2B2A28}
+#sandbox-brightlines-phone-motion .feed-format-grid{margin-top:48px}
+#sandbox-brightlines-phone-motion .feed-format-grid>figure{width:100%;max-width:300px;justify-self:center}
+#sandbox-brightlines-phone-motion .feed-format-image{display:block;width:100%;height:auto}
+
 @media(min-width:1024px){
- #sandbox-feed-motion .feed-formats>p{margin-left:calc((100% + 24px) * 5 / 12)}
+ #sandbox-feed-motion .feed-formats>p,#sandbox-brightlines-phone-motion .contract-mobile-copy{margin-left:calc((100% + 24px) * 5 / 12)}
 }
 @media(min-width:640px) and (max-width:1023.98px){
- #sandbox-feed-motion .feed-format-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
- #sandbox-feed-motion .feed-format-grid>figure{width:100%;max-width:300px;justify-self:center}
+ .sandbox-phone-motion .feed-format-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+ .sandbox-phone-motion .feed-format-grid>figure{width:100%;max-width:300px;justify-self:center}
 }
 @media(max-width:639.98px){
- #sandbox-feed-motion .feed-format-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-right:calc(100% - 240px)}
- #sandbox-feed-motion .feed-format-grid>figure{flex:0 0 240px;scroll-snap-align:start}
+ .sandbox-phone-motion .feed-format-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-right:calc(100% - 240px)}
+ .sandbox-phone-motion .feed-format-grid>figure{flex:0 0 240px;scroll-snap-align:start}
 }
