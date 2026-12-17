@@ -135,7 +135,7 @@
 /* Counter and arrows, bottom right */
 .onboarding-linear .rv-status{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0}
 .onboarding-linear .carousel-count{margin-right:8px;color:#3D3B37;font:400 17px/1.55 var(--font-sans);font-variant-numeric:tabular-nums}
-.onboarding-linear .rv-status button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid #CFC9C0;border-radius:50%;background:#FFFFFF;color:#1C1C1A;cursor:pointer;box-shadow:none}
+.onboarding-linear .rv-status button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #CFC9C0;border-radius:50%;background:#FFFFFF;color:#1C1C1A;cursor:pointer;box-shadow:none}
 .onboarding-linear .rv-status button:disabled{opacity:.4;cursor:default}
 .onboarding-linear .rv-status svg{width:18px;height:18px}
 
