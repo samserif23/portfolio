@@ -73,7 +73,7 @@ export function initializePathViewer(viewer,{rationaleInPanel=false,aside=''}={}
   const counter=panel.querySelector('.carousel-count'),previous=panel.querySelector('[data-prev]'),next=panel.querySelector('[data-next]');
   [previous,next].forEach((button,i)=>button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${i?'M5 12h14m-6-6 6 6-6 6':'M19 12H5m6-6-6 6 6 6'}"/></svg>`);
   let active=0;
-  const maxOffset=()=>Math.max(0,track.lastElementChild.offsetLeft+track.lastElementChild.offsetWidth-viewport.clientWidth);
+  const maxOffset=()=>Math.max(0,track.lastElementChild.offsetLeft+track.lastElementChild.offsetWidth+(parseFloat(getComputedStyle(track).paddingRight)||0)-viewport.clientWidth);
   const lastIndex=()=>desktop.matches?Math.ceil(maxOffset()/266):track.children.length-1;
   function paint(index){
    active=Math.min(index,lastIndex());counter.textContent=`${active+1} / ${track.children.length}`;

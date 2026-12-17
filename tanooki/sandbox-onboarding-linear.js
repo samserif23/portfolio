@@ -1,5 +1,5 @@
-import {PrototypeViewer} from './onboarding-viewer.js?v=linear1';
-import {initializePathViewer} from './responsive.js?v=linear1';
+import {PrototypeViewer} from './onboarding-viewer.js?v=linear3';
+import {initializePathViewer} from './responsive.js?v=linear3';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 // Disabled until the prototype is published.

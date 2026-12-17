@@ -2,7 +2,7 @@
 // Defaults render the case-study markup unchanged.
 export const flowColors = ['#FFE3B3','#FFD39A','#FFC27F','#FBB06E','#F69C62','#EE8858','#E3744F','#D46247','#C25241','#AF453E','#9E3B3D','#8C333C','#7C2C3A'];
 export const onboardingCopy = {
- reasoning: 'The first direction I explored was a streamlined version that removed some personal details and deferred system permissions until they were contextually needed. This reduced the onboarding down to eight steps, getting users to the core experience quicker.',
+ reasoning: 'The first direction I explored was a streamlined version that removed some personal details and deferred system permissions until they were contextually needed, reducing onboarding down to eight steps.',
  recommendation: 'The second exploration was a bigger sequencing change: start with preferences, let people experience the app, then ask them to create an account once they’ve had a taste.',
 };
 export function PrototypeViewer({idPrefix='',modifier='',rationaleClass=''}={}) {
