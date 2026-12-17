@@ -27,8 +27,7 @@ function badge(label,after,kind){
  return `<span class="comparison-badge ${shape}" style="--badge-bg:${bg};--badge-fg:${fg}">${label}</span>`;
 }
 function client(name){
- // TODO: Supply real client emails; no email addresses were provided.
- return `<span class="badge-client"><span class="badge-avatar" aria-hidden="true">${name.split(' ').map(n=>n[0]).join('')}</span><span><strong>${name}</strong><small>[Email]</small></span></span>`;
+ return `<span class="badge-client"><span class="badge-avatar" aria-hidden="true">${name.split(' ').map(n=>n[0]).join('')}</span><span><strong>${name}</strong></span></span>`;
 }
 function table(index,after){
  const cell=(value,col)=>{
