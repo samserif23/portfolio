@@ -62,10 +62,12 @@ I reduced persistent UI elements so they wouldn’t compete with the content: mo
 
 ### Find
 
-`The Dish App` ’s find page offers open-ended inspiration. As the discovery surface, it provides personalized browsing for users, with a search bar to navigate to a more targeted query. Content carousels leverage location and taste preferences to provide recommendations, while search would support a natural-language query across posts, dishes, and restaurants.
+Fond’s Find tab is built for open-ended browsing, with carousels and recommendations shaped by location and taste. Search had the opposite job: a natural-language query across posts, dishes and restaurants.
 
-A point of tension arose here around the pre-search state. Stakeholders wanted to add discovery content to the search window, in hopes of supporting users with visual cuisine suggestions and trending posts. 
+Tension came up around search’s empty state. Stakeholders wanted to fill it with discovery content, like visual cuisine suggestions and trending posts, to give people somewhere to start.
 
-I pushed for a more restrained pre-search state, keeping search focused on looking for something specific rather than repeating the discovery experience already available on Find. While exploring visual cuisine suggestions, we found the concept difficult to represent clearly and consistently, so we dropped it. Because user testing wasn’t available yet, I also ran a comparative audit of related products, which reinforced the simpler direction of separating browsing from search.
+My instinct was to keep search focused. User testing wasn’t available yet, so I tested that instinct against three comparable products: Instagram, Spotify and DoorDash. All three kept the pre-search state to recent searches and simple text shortcuts, and left visual browsing to a separate tab. Some suggested queries before or during typing through autocomplete, but always as plain text. Putting a feed inside search competes with the thing the person came to type.
 
-We shipped the simpler search-first approach, with text-only suggestions and a dedicated location input, to provide guidance without turning the page into another discovery feed.
+I recommended keeping search for finding something specific, and leaving browsing to Find.
+
+After walking stakeholders through the audit, we agreed to keep search’s empty state light. Our attempts at visual cuisine suggestions were also hard to show clearly and consistently, so we dropped them. We shipped recent searches, text-only cuisine suggestions and a dedicated location field. The cost was less inspiration at the moment of searching, a job we left to Find.
