@@ -1,4 +1,5 @@
 import {initializeSegmentedTabs} from '../shared/responsive-viewers.js?v=tanooki1';
+import {prototypeLink} from './onboarding-viewer.js?v=linear5';
 const versions=[
  {id:'original',title:'Original',screens:[['Collapsed contract listing',['Contracts expand within the list, with actions situated below','This layout made content harder to navigate'],'contracts-v3-01.png','contracts'],['Expanded contract details',['Long sequence of nested actions','Separate panel for actions and signatories'],'contracts-v3-02.png','contracts']]},
  {id:'exploration',title:'Exploration',screens:[['Contracts listing',['Simplified page design','Each agreement now opens on a dedicated page'],'contracts-v3-05.png','contracts'],['Contract detail workspace',['Cleaner design for contract details, but actions feel disconnected'],'contracts-v3-06.png','contracts/client-agreement-2026']]},
@@ -6,13 +7,15 @@ const versions=[
 ];
 const points=items=>items.map(item=>`<li>${item}</li>`).join('');
 const arrow=(direction)=>`<button type="button" data-contract-step="${direction}" aria-label="${direction<0?'Previous':'Next'} screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${direction<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6'}"/></svg></button>`;
-export function ElevatedContracts(){
- return `<div id="brightlines-contracts-elevated" class="review-exhibit"><div class="review-exhibit-bar"><div class="review-tabs" role="tablist" aria-label="Contract versions">${versions.map((v,i)=>`<button type="button" role="tab" id="contract-tab-${v.id}" aria-controls="contract-panel-${v.id}" aria-selected="${i===1}" tabindex="${i===1?0:-1}">${v.title}</button>`).join('')}</div><p class="review-prototype type-body-small"><span>Open live prototype</span> · Coming soon</p></div>${versions.map((v,i)=>`<div class="review-container" role="tabpanel" id="contract-panel-${v.id}" aria-labelledby="contract-tab-${v.id}" ${i===1?'':'hidden'}><div class="review-caption"><div class="review-caption-top"><h4 data-screen-name>${v.screens[0][0]}</h4><ul class="review-points type-body-small" data-screen-description>${points(v.screens[0][1])}</ul></div><div class="review-caption-bottom"><div class="review-screen-controls"><span data-screen-count aria-live="polite">Screen 1 / 2</span><div>${arrow(-1)}${arrow(1)}</div></div></div></div><div class="review-browser"><div class="review-browser-bar" aria-hidden="true"><div class="review-browser-dots"><i></i><i></i><i></i></div><span data-screen-path>brightlines.com/contracts</span></div><div class="review-browser-viewport" tabindex="0" role="region" aria-label="${v.title} prototype screen"><img src="../assets/brightlines/contracts/${v.screens[0][2]}" alt="${v.title}: ${v.screens[0][0]}" loading="lazy"></div></div></div>`).join('')}</div>`;
+// Defaults render the case-study markup unchanged; the sandbox passes its own ids, modifier and default tab.
+export function ElevatedContracts({id='brightlines-contracts-elevated',idPrefix='',modifier='',defaultIndex=1}={}){
+ const linear=modifier.includes('contracts-linear');
+ return `<div id="${id}" class="review-exhibit${modifier?` ${modifier}`:''}"><div class="review-exhibit-bar"><div class="review-tabs" role="tablist" aria-label="Contract versions">${versions.map((v,i)=>`<button type="button" role="tab" id="${idPrefix}contract-tab-${v.id}" aria-controls="${idPrefix}contract-panel-${v.id}" aria-selected="${i===defaultIndex}" tabindex="${i===defaultIndex?0:-1}">${v.title}</button>`).join('')}</div>${linear?prototypeLink:'<p class="review-prototype type-body-small"><span>Open live prototype</span> · Coming soon</p>'}</div>${versions.map((v,i)=>`<div class="review-container" role="tabpanel" id="${idPrefix}contract-panel-${v.id}" aria-labelledby="${idPrefix}contract-tab-${v.id}" ${i===defaultIndex?'':'hidden'}><div class="review-caption"><div class="review-caption-top"><h4 data-screen-name>${v.screens[0][0]}</h4><ul class="review-points type-body-small" data-screen-description>${points(v.screens[0][1])}</ul></div><div class="review-caption-bottom"><div class="review-screen-controls"><span data-screen-count aria-live="polite">Screen 1 / 2</span><div>${arrow(-1)}${arrow(1)}</div></div></div></div><div class="review-browser"><div class="review-browser-bar" aria-hidden="true"><div class="review-browser-dots"><i></i><i></i><i></i></div><span data-screen-path>brightlines.com/contracts</span></div><div class="review-browser-viewport" tabindex="0" role="region" aria-label="${v.title} prototype screen"><img src="../assets/brightlines/contracts/${v.screens[0][2]}" alt="${v.title}: ${v.screens[0][0]}" loading="lazy"></div></div></div>`).join('')}</div>`;
 }
-export function initializeElevatedContracts(){
- const exhibit=document.querySelector('#brightlines-contracts-elevated');
+// equalize holds every tab and screen at the height of the tallest caption, so the block never jumps.
+export function initializeElevatedContracts(exhibit=document.querySelector('#brightlines-contracts-elevated'),{idPrefix='',defaultIndex=1,equalize=false}={}){
  const selectScreens=versions.map(v=>{
-  const panel=exhibit.querySelector(`#contract-panel-${v.id}`);let current=0;
+  const panel=exhibit.querySelector(`#${idPrefix}contract-panel-${v.id}`);let current=0;
   const select=index=>{
    current=Math.max(0,Math.min(v.screens.length-1,index));const [name,description,file,path]=v.screens[current];
    panel.querySelector('[data-screen-name]').textContent=name;
@@ -25,5 +28,24 @@ export function initializeElevatedContracts(){
   };
   panel.querySelectorAll('[data-contract-step]').forEach(button=>button.addEventListener('click',()=>select(current+Number(button.dataset.contractStep))));select(0);return select;
  });
- initializeSegmentedTabs(exhibit.querySelector('[role=tablist]'),index=>selectScreens[index](0)).select(1);
+ initializeSegmentedTabs(exhibit.querySelector('[role=tablist]'),index=>selectScreens[index](0)).select(defaultIndex);
+ if(!equalize)return;
+ const tops=[...exhibit.querySelectorAll('.review-caption-top')];
+ const sizeCaptions=()=>{
+  const visible=tops.find(top=>!top.closest('[role=tabpanel]').hidden);if(!visible)return;
+  const probe=visible.cloneNode(true);
+  probe.style.cssText=`position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${visible.clientWidth}px;min-height:0`;
+  visible.parentElement.append(probe);
+  let tallest=0;
+  versions.forEach(v=>v.screens.forEach(([name,description])=>{
+   probe.querySelector('[data-screen-name]').textContent=name;
+   probe.querySelector('[data-screen-description]').innerHTML=points(description);
+   tallest=Math.max(tallest,probe.getBoundingClientRect().height);
+  }));
+  probe.remove();
+  tops.forEach(top=>top.style.minHeight=`${Math.ceil(tallest)}px`);
+ };
+ let lastWidth=0;
+ new ResizeObserver(()=>{if(exhibit.clientWidth!==lastWidth){lastWidth=exhibit.clientWidth;sizeCaptions();}}).observe(exhibit);
+ document.fonts.ready.then(sizeCaptions);
 }
