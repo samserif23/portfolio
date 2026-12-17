@@ -52,16 +52,20 @@ flowObserver.observe(document.querySelector('.flow-intro'));
 
 }
 
-function setupPaths(){
- const viewer=document.querySelector('#alternatives .prototype-viewer');
+function setupPaths(){initializePathViewer(document.querySelector('#alternatives .prototype-viewer'));}
+
+// Shared with the sandbox. Defaults keep the case-study layout; rationaleInPanel keeps each
+// rationale inside its panel and gives both panels the height of the taller one.
+export function initializePathViewer(viewer,{rationaleInPanel=false,aside=''}={}){
  viewer.className='path-viewer';const tablist=viewer.querySelector('.prototype-tabs');tablist.className='rv-tabs';
- const intro=document.createElement('div');intro.className='path-intro';viewer.prepend(intro);intro.append(tablist);
+ const intro=document.createElement('div');intro.className='path-intro';viewer.prepend(intro);intro.append(tablist);if(aside)intro.insertAdjacentHTML('beforeend',aside);
  viewer.querySelector('.prototype-content').className='feed-review-panel onboarding-container';
- const paragraphs=[],carousels=[];
+ const paragraphs=[],carousels=[],panels=[];
  const desktop=matchMedia('(min-width:1024px)');
  viewer.querySelectorAll('.onboarding-container>[role=tabpanel]').forEach(panel=>{
-  const paragraph=panel.querySelector('.prototype-rationale');paragraph.id=`${panel.id}-description`;panel.setAttribute('aria-describedby',paragraph.id);paragraphs.push(paragraph);intro.append(paragraph);
-  panel.querySelector('.onboarding-viewer-intro').remove();
+  const paragraph=panel.querySelector('.prototype-rationale');paragraph.id=`${panel.id}-description`;panel.setAttribute('aria-describedby',paragraph.id);paragraphs.push(paragraph);panels.push(panel);
+  if(rationaleInPanel)panel.querySelector('.onboarding-viewer-intro').replaceWith(paragraph);
+  else{intro.append(paragraph);panel.querySelector('.onboarding-viewer-intro').remove();}
   const track=panel.querySelector('.prototype-track');track.className='rv-carousel path-track';
   const viewport=document.createElement('div');viewport.className='path-viewport';track.before(viewport);viewport.append(track);
   panel.querySelector('.prototype-controls').remove();panel.insertAdjacentHTML('beforeend',controls());
@@ -88,7 +92,7 @@ function setupPaths(){
   const reset=()=>{carousel.reset();paint(0);};
   desktop.addEventListener('change',reset);new ResizeObserver(()=>{if(!panel.hidden)paint(active);}).observe(viewport);carousels.push({reset});
  });
- initializeSegmentedTabs(tablist,index=>{paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
+ initializeSegmentedTabs(tablist,index=>{if(!rationaleInPanel)paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
  // Reserve the taller description at each width without changing the 3-line minimum.
  const sizeDescriptions=()=>{
   const hidden=paragraphs.map(p=>p.hidden);
@@ -99,9 +103,20 @@ function setupPaths(){
   });
   paragraphs.forEach((p,i)=>{p.hidden=hidden[i];p.style.minHeight=`max(4.65em, ${Math.max(...heights)}px)`;});
  };
+ // Sandbox layout: hold the container at the taller panel's height at every width.
+ const sizePanels=()=>{
+  const hidden=panels.map(p=>p.hidden);
+  panels.forEach(p=>p.style.minHeight='');
+  const heights=panels.map((p,index)=>{
+   panels.forEach((other,i)=>other.hidden=i!==index);
+   return p.getBoundingClientRect().height;
+  });
+  panels.forEach((p,i)=>{p.hidden=hidden[i];p.style.minHeight=`${Math.max(...heights)}px`;});
+ };
+ const size=rationaleInPanel?sizePanels:sizeDescriptions;
  let lastWidth=0;
- new ResizeObserver(()=>{if(viewer.clientWidth!==lastWidth){lastWidth=viewer.clientWidth;sizeDescriptions();}}).observe(viewer);
- document.fonts.ready.then(sizeDescriptions);
+ new ResizeObserver(()=>{if(viewer.clientWidth!==lastWidth){lastWidth=viewer.clientWidth;size();}}).observe(viewer);
+ document.fonts.ready.then(size);
 
 }
 

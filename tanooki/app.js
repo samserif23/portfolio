@@ -1,10 +1,11 @@
-import {initializeTanookiResponsive} from './responsive.js?v=path-end1';
+import {initializeTanookiResponsive} from './responsive.js?v=linear1';
 import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts} from './elevated-contracts.js?v=body-small1';
 import {ElevatedSearch} from './elevated-search.js?v=search-audit1';
 import {ElevatedFeed} from './elevated-feed.js?v=parallel-feed2';
 import {StatusSection,initializeStatusComparison} from './status-section.js?v=before-bullets1';
+import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=linear1';
 import {FeedComparison,FeedLayout,DesktopContractViewer} from '../shared-viewers.js?v=fond1';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',
@@ -16,8 +17,8 @@ const copy = {
  dish: 'The Fond App is a mobile application that helps people discover what and where to eat. While other recommendation and reservation platforms showcase restaurants, The Fond App goes deeper to specific dishes, reviewed and rated by your community. It’s part foodstagram, part discovery, part search engine. Craving pasta carbonara? Find the best in town, rate it yourself, and share your love of food.',
  contribution: 'I took my seat at the table to build the MVP. As the lead designer, I developed Fond’s visual direction and user experience across onboarding, capture and posting, feed, discovery, search, and profiles. <strong>With an established product vision, my contribution revolved around improving usability: testing assumptions, balancing business goals with user needs, and reducing the complexity of the UX.</strong>',
  problem: 'The first set of features I worked on was the onboarding. The goal was to increase the share of new users who created an account, and the team started off with a 14-step flow that asked for your phone number, photo, allergens, privacy preferences, location, and tastes before users reached the app. The underlying assumption was that users would commit before seeing The Fond App’s value, as long as the setup itself felt frictionless.',
- reasoning: 'The first direction I explored was a streamlined version that removed some personal details and deferred system permissions until they were contextually needed. This reduced the onboarding down to eight steps, getting users to the core experience quicker.',
- recommendation: 'The second exploration was a bigger sequencing change: start with preferences, let people experience the app, then ask them to create an account once they’ve had a taste.',
+ reasoning: onboardingCopy.reasoning,
+ recommendation: onboardingCopy.recommendation,
  status: 'The decision was ultimately deferred so we could move more quickly into the app’s core features. The team intended to test both flows, measuring where users dropped off and whether they understood enough of Fond’s value to justify creating an account.'
 };
 const facts = [['Role','Senior product designer'],['Collaboration','Product managers & engineers'],['Scope','Product UX · user flows · visual direction'],['Timeline','Not supplied'],['Outcomes','Not supplied; onboarding decision deferred']];
@@ -25,13 +26,8 @@ function SectionHeading({eyebrow,title,level=2}) { return `<div class="section-h
 
 function EditorialSplit({left,right,variant=''}) {return `<div class="editorial-split ${variant}"><div>${left}</div><div class="copy">${right}</div></div>`;}
 function PhoneGroup({labels,arrangement=''}) {return `<div class="phone-group ${arrangement}">${labels.map(label=>`<div class="phone"><span class="phone-mark" aria-hidden="true">＋</span><span>${label}</span><small>Screen placeholder</small></div>`).join('')}</div>`;}
-const flowColors = ['#FFE3B3','#FFD39A','#FFC27F','#FBB06E','#F69C62','#EE8858','#E3744F','#D46247','#C25241','#AF453E','#9E3B3D','#8C333C','#7C2C3A'];
 function FlowScreens({count,prefix='',offset=0,original=false}) {
  return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} onboarding flow">${Array.from({length:count},(_,i)=>`<div class="flow-phone ${original&&i<12?'has-screen-asset':''}" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===1?-1:i===10?1:0}">${original&&i<12?`<img src="../assets/fond-onboarding/${String(i+1).padStart(2,'0')}-screen.png?v=1" alt="Fond original onboarding, step ${i+1}" width="1218" height="2580">`:`<span>[${prefix}${i+1}]</span>`}</div>`).join('')}</div>`;
-}
-function PrototypeViewer() {
- const variants=[{id:'one',title:'Streamlined setup',screens:[1,2,3,7,9,10,11,12],count:8,prefix:'A',offset:0,text:copy.reasoning},{id:'two',title:'Value before signup',screens:[1,10,11,'feed','value-signup'],labels:['Splash','Cuisines you love','Your flavor vibe','Feed','Signup'],count:5,prefix:'B',offset:8,text:copy.recommendation}];
- return `<div class="onboarding-elevated"><div class="prototype-viewer"><div class="prototype-tabs" role="tablist" aria-label="Onboarding explorations" aria-orientation="vertical">${[['one','Streamlined setup'],['two','Value before signup']].map(([id,name],i)=>`<button type="button" class="prototype-tab" id="tab-${id}" role="tab" aria-controls="panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><span class="type-eyebrow">0${i+1}</span><span class="viewer-tab-label">${name}</span></button>`).join('')}</div><div class="prototype-content">${variants.map((v,i)=>`<div id="panel-${v.id}" role="tabpanel" aria-labelledby="tab-${v.id}" tabindex="0" ${i?'hidden':''}><div class="onboarding-viewer-intro"><h3 class="type-h3">${v.title}</h3><p class="prototype-rationale">${v.text}</p></div><div class="prototype-controls"><span class="type-caption prototype-position" aria-live="polite">1 of ${v.count}</span><button type="button" data-step="-1" aria-label="Previous screen" disabled>←</button><button type="button" data-step="1" aria-label="Next screen">→</button></div><div class="prototype-track" tabindex="0" aria-label="${v.title} screen sequence">${Array.from({length:v.count},(_,j)=>`<figure class="prototype-card"><div class="flow-phone ${v.screens[j]==='signup'?'signup-placeholder':`has-screen-asset ${v.screens[j]==='feed'?'onboarding-feed-screen':''}`} " style="--fill:${flowColors[j+v.offset]};--label:${j+v.offset<6?'#4A2A18':'#FFF1E6'}">${v.screens[j]==='signup'?`<div><strong>Signup</strong><span>Screen placeholder</span></div>`:v.screens?`<img src="${v.screens[j]==='feed'?'../assets/feed/feed-01-image@2x.png?v=2':v.screens[j]==='value-signup'?'../assets/fond-onboarding/13-screen.png?v=1':`../assets/fond-onboarding/${String(v.screens[j]).padStart(2,'0')}-screen.png?v=1`}" alt="Fond ${v.title.toLowerCase()} — ${v.labels?.[j] || `original screen ${v.screens[j]}`}" width="1218" height="2580">`:`[${v.prefix}${j+1}]`}</div></figure>`).join('')}</div></div>`).join('')}</div></div></div>`;
 }
 
 function Onboarding() {

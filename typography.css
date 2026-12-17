@@ -35,3 +35,6 @@ body{font-family:var(--type-body-font);font-size:var(--type-body-size);line-heig
 :root{--type-body-small-font:var(--font-sans);--type-body-small-size:15px;--type-body-small-leading:24px;--type-body-small-weight:400}
 @media(max-width:600px){:root{--type-body-small-size:14px;--type-body-small-leading:22px}}
 .type-body-small{font-family:var(--type-body-small-font);font-size:var(--type-body-small-size);line-height:var(--type-body-small-leading);font-weight:var(--type-body-small-weight);letter-spacing:var(--tracking-body)}
+/* Body text inside tab panels only (e.g. viewer rationale). Captions keep their own styles. */
+:root{--type-panel-body-font:var(--font-sans);--type-panel-body-size:17px;--type-panel-body-leading:1.55;--type-panel-body-weight:400;--type-panel-body-color:#2B2A28}
+.type-panel-body{font-family:var(--type-panel-body-font);font-size:var(--type-panel-body-size);line-height:var(--type-panel-body-leading);font-weight:var(--type-panel-body-weight);letter-spacing:var(--tracking-body);color:var(--type-panel-body-color)}
