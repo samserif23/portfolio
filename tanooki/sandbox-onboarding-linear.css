@@ -49,7 +49,7 @@ body:has(#sandbox-onboarding-linear){overflow-x:clip}
 }
 .onboarding-linear .onboarding-container>[role=tabpanel]{display:flex;flex-direction:column;gap:24px;box-sizing:border-box}
 .onboarding-linear .onboarding-container>[role=tabpanel][hidden]{display:none}
-.onboarding-linear .prototype-rationale{margin:0}
+.onboarding-linear .prototype-rationale{margin:0;color:#2B2A28}
 
 /* Screens bleed off the container's right edge; spare height sits above them so they don't move between tabs. */
 .onboarding-linear .path-viewport{overflow:hidden;margin-top:auto;margin-right:calc(var(--linear-pad-inline) * -1)}
