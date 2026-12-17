@@ -1,10 +1,10 @@
 import {initializeTanookiResponsive} from './responsive.js?v=path-end1';
 import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=closing-layout3';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
-import {ElevatedContracts} from './elevated-contracts.js?v=contract-exhibit2';
+import {ElevatedContracts} from './elevated-contracts.js?v=body-small1';
 import {ElevatedSearch} from './elevated-search.js?v=search-layout2';
 import {ElevatedFeed} from './elevated-feed.js?v=parallel-feed2';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=no-audit-eyebrow1';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=before-bullets1';
 import {FeedComparison,FeedLayout,DesktopContractViewer} from '../shared-viewers.js?v=fond1';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',

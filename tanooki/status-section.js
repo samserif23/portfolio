@@ -1,4 +1,4 @@
-import {ElevatedStatusViewer} from './elevated-status.js?v=badge-problems2';
+import {ElevatedStatusViewer} from './elevated-status.js?v=before-bullets1';
 // Badge labels, colors, and shapes follow BLFP / 4.4 / Hierarchy-based Ruling.
 const colors={gray:['#51616b','#fff'],blue:['#1c57a5','#fff'],yellow:['#ffbf3c','#333'],purple:['#3b0764','#fff'],red:['#b02a30','#fff'],greenLight:['#dff2d8','#0e4f19'],grayLight:['#f1f2f4','#303b41'],redLight:['#fef0f0','#b02a30']};
 function badge(label,color='gray',shape='square') {

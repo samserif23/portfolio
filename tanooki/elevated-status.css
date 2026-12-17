@@ -4,17 +4,11 @@
 .tanooki-responsive #brightlines-status>.badge-problem-intro>div{flex:0 1 717px}
 .badge-problem-intro p{margin:0}
 #badge-problem-exhibit{margin-block:56px}
-.badge-problem-panel{align-items:start;min-height:710px}
-.review-caption.badge-problem-caption{justify-content:flex-start;gap:20px}
-.badge-problem-caption>p,.badge-change p{color:#2B2A28}
-.badge-problem-caption .badge-problem-counter{font:600 14px/1.4 var(--font-mono);color:#A8361B}
-.badge-change{display:flex;flex-direction:column;gap:8px;border-top:1px solid #DDDAD4;padding-top:20px}
-.badge-change h4{font:600 13px/1.4 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:#5C5852}
-.badge-problem-caption .review-prototype{padding-top:4px}
-.badge-comparison-pair{display:flex;flex-direction:column;gap:24px;min-width:0}
+.badge-problem-panel{align-items:start;align-content:start;row-gap:48px;min-height:710px}
+.review-caption.badge-problem-caption{justify-content:flex-start;gap:12px}
+.review-caption .badge-eyebrow{margin:0;font:600 13px/1.4 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:#6B665E}
+.review-caption .badge-eyebrow.is-after{color:#A8361B}
 .badge-comparison-figure{margin:0;min-width:0}
-.badge-comparison-figure figcaption{margin-bottom:10px;font:600 13px/1.4 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:#6B665E}
-.badge-comparison-figure figcaption.is-after{color:#A8361B}
 .badge-table-card{overflow:auto;background:#FFF;border:1px solid #E2E0DB;border-radius:12px;box-shadow:0 8px 24px rgba(40,30,20,.06);font-family:'Poppins',var(--font-sans)}
 .badge-table{min-width:610px;color:#303B41}
 .badge-table-header,.badge-table-row{display:grid;gap:12px;align-items:center;padding:10px 16px;grid-template-columns:1.35fr 1.1fr .7fr 1fr 1.3fr}
@@ -40,7 +34,8 @@
 @media(max-width:1023.98px){
  .tanooki-responsive #brightlines-status>.badge-problem-intro{flex-direction:column;gap:24px}
  .tanooki-responsive #brightlines-status>.badge-problem-intro>:is(h3,div){flex:auto;max-width:none;width:100%}
- .badge-problem-panel{min-height:0}
+ .badge-problem-panel{min-height:0;row-gap:16px}
+ .badge-problem-panel>.badge-problem-caption:nth-of-type(n+2){margin-top:24px}
 }
 @media(max-width:639.98px){
  #badge-problem-exhibit .review-tabs{flex-direction:column;width:100%}

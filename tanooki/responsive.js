@@ -1,5 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js';
-import {initializeElevatedContracts} from './elevated-contracts.js?v=contract-exhibit2';
+import {initializeElevatedContracts} from './elevated-contracts.js?v=body-small1';
 import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 const controls=()=>'<div class="rv-status"><p class="type-caption carousel-caption"></p><span class="type-caption carousel-count" aria-live="polite"></span><button type="button" data-prev aria-label="Previous screen">←</button><button type="button" data-next aria-label="Next screen">→</button></div>';
