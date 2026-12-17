@@ -1,10 +1,10 @@
-import {initializeTanookiResponsive} from './responsive.js?v=badges-linear1';
+import {initializeTanookiResponsive} from './responsive.js?v=badges-linear3';
 import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts} from './elevated-contracts.js?v=review-linear1';
 import {ElevatedSearch} from './elevated-search.js?v=search-audit1';
 import {ElevatedFeed} from './elevated-feed.js?v=parallel-feed2';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=before-bullets1';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=badges-linear3';
 import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=linear5';
 import {FeedComparison,FeedLayout,DesktopContractViewer} from '../shared-viewers.js?v=fond1';
 const copy = {

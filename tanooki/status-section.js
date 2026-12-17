@@ -1,4 +1,4 @@
-import {ElevatedStatusViewer} from './elevated-status.js?v=before-bullets1';
+import {ElevatedStatusViewer} from './elevated-status.js?v=badges-linear3';
 // Badge labels, colors, and shapes follow BLFP / 4.4 / Hierarchy-based Ruling.
 const colors={gray:['#51616b','#fff'],blue:['#1c57a5','#fff'],yellow:['#ffbf3c','#333'],purple:['#3b0764','#fff'],red:['#b02a30','#fff'],greenLight:['#dff2d8','#0e4f19'],grayLight:['#f1f2f4','#303b41'],redLight:['#fef0f0','#b02a30']};
 function badge(label,color='gray',shape='square') {
@@ -14,7 +14,7 @@ export function StatusSection(){
  ];
  return `<section id="brightlines-status" class="project-chapter status-section" aria-labelledby="brightlines-status-title">
  <div class="status-editorial"><div><h3 id="brightlines-status-title" class="type-display-h3">Too many badges, all asking for attention.</h3><p>While working across Brightlines, I noticed that statuses and labels weren’t always communicating clearly. Tables often contained several competing badges, making it hard to know where to focus. Colors could also be misleading: orange was used for both interactive elements and statuses, while red sometimes identified a concern category rather than something requiring urgent attention.</p></div></div>
- ${ElevatedStatusViewer()}
+ ${ElevatedStatusViewer({modifier:'review-linear'})}
  <p class="type-caption">Illustrative comparisons</p>
 
  <div class="status-editorial status-audit"><div><h3 class="type-h3">The issue went beyond color.</h3><p>I decided to audit these patterns and look for a more consistent approach. The interface wasn’t clearly distinguishing what an item was, what state it was in, and whether it needed attention.</p><p>Working with the PM, I developed a three-level hierarchy that separated primary entities, operational items, and supporting metadata through badge shapes and treatments. We also gave terminal states lighter colors, since they tended to remain visible long after requiring attention. This gave active and attention-relevant states greater visual prominence in the design.</p><p class="status-outcome-callout">The revised conventions were implemented across Brightlines and reused in subsequent design work, giving the team a shared approach to communicating status and hierarchy.</p></div></div>

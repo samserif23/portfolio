@@ -1,6 +1,6 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js';
 import {prototypeLink} from './onboarding-viewer.js?v=linear5';
-import {initializeBadgeExhibit} from './elevated-status.js?v=badges-linear1';
+import {initializeBadgeExhibit} from './elevated-status.js?v=badges-linear3';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=review-linear1';
 import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
@@ -136,7 +136,7 @@ function setupBadges(){
  const intro=document.querySelector('#brightlines-status>.status-editorial');
  intro.classList.add('badge-problem-intro');
  const heading=intro.querySelector('#brightlines-status-title');intro.prepend(heading);
- initializeBadgeExhibit();
+ initializeBadgeExhibit(undefined,{desktopMin:0});
 }
 
 function setupPhoneRows(){

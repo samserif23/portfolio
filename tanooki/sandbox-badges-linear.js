@@ -1,4 +1,4 @@
-import {ElevatedStatusViewer,initializeBadgeExhibit} from './elevated-status.js?v=badges-linear1';
+import {ElevatedStatusViewer,initializeBadgeExhibit} from './elevated-status.js?v=badges-linear3';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 // Brightlines badge problems exhibit with linear tabs. Same markup and logic as the case study; only the options differ.

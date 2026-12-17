@@ -38,8 +38,8 @@
  .badge-problem-panel>.badge-problem-caption:nth-of-type(n+2){margin-top:24px}
 }
 @media(max-width:639.98px){
- #badge-problem-exhibit .review-tabs{flex-direction:column;width:100%}
- #badge-problem-exhibit .review-tabs button{white-space:normal;text-align:left}
+ #badge-problem-exhibit:not(.review-linear) .review-tabs{flex-direction:column;width:100%}
+ #badge-problem-exhibit:not(.review-linear) .review-tabs button{white-space:normal;text-align:left}
 }
 
 /* Linear-tabs version (.review-linear, shared with the contracts viewer): no shadows. */
