@@ -6,15 +6,18 @@
 .review-container[hidden]{display:none}
 .review-caption{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
 .review-caption-top{display:flex;flex-direction:column;gap:12px}
-.review-caption p{margin:0;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#3D3B37}
+.review-caption p{margin:0;font:var(--type-body-small-weight) var(--type-body-small-size)/var(--type-body-small-leading) var(--type-body-small-font);color:#3D3B37}
+.review-caption .review-points{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:1.2em;color:#3D3B37}
 .review-caption .review-eyebrow{font:600 13px/1.4 var(--font-sans);text-transform:uppercase;letter-spacing:.06em;color:#A8361B}
 .review-caption h4{margin:0;font:600 var(--type-h4-size)/1.3 var(--type-h4-font);color:#1C1C1A}
 .review-caption-bottom{display:flex;flex-direction:column;gap:20px}
-.review-screen-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #DDDAD4;padding-top:20px;font:600 15px/1.4 var(--font-sans);color:#5C5852}
+.review-screen-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #DDDAD4;padding-top:20px;font:600 var(--type-body-small-size)/var(--type-body-small-leading) var(--type-body-small-font);color:#5C5852}
 .review-screen-controls>div{display:flex;gap:10px}
 .review-screen-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #CFCAC2;border-radius:50%;background:#FFF;color:#1C1C1A;cursor:pointer}
 .review-screen-controls button:disabled{opacity:.4;cursor:default}
-.review-caption .review-prototype{font-size:15px;color:#6B665F}
+.review-exhibit-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+.review-exhibit-bar .review-tabs{margin-bottom:0}
+.review-exhibit-bar .review-prototype{margin:0;color:#6B665F}
 .review-prototype>span{font-weight:600;color:#1C1C1A;text-decoration:underline;text-underline-offset:3px}
 .review-browser{display:flex;flex-direction:column;aspect-ratio:1.58;min-width:0;min-height:0;align-self:start;border:1px solid #E2E0DB;border-radius:12px;overflow:hidden;background:#FFF;box-shadow:0 12px 32px rgba(40,30,20,.07)}
 .review-browser-bar{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 36px;background:#F4F3F0}
