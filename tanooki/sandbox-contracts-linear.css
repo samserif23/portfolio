@@ -37,7 +37,7 @@
 }
 .contracts-linear .review-caption{position:relative}
 .contracts-linear .review-browser{box-shadow:none}
-.contracts-linear .review-screen-controls button{width:52px;height:52px;border-color:#CFC9C0;box-shadow:none}
+.contracts-linear .review-screen-controls button{width:44px;height:44px;border-color:#CFC9C0;box-shadow:none}
 
 @media(max-width:1023.98px){
  .contracts-linear{--linear-pad-block:24px;--linear-pad-inline:24px}
