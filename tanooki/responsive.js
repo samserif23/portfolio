@@ -1,6 +1,7 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js';
 import {prototypeLink} from './onboarding-viewer.js?v=linear5';
-import {initializeElevatedContracts} from './elevated-contracts.js?v=contracts-linear1';
+import {initializeBadgeExhibit} from './elevated-status.js?v=badges-linear1';
+import {initializeElevatedContracts} from './elevated-contracts.js?v=review-linear1';
 import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 const controls=()=>'<div class="rv-status"><p class="type-caption carousel-caption"></p><span class="type-caption carousel-count" aria-live="polite"></span><button type="button" data-prev aria-label="Previous screen">←</button><button type="button" data-next aria-label="Next screen">→</button></div>';
@@ -135,18 +136,7 @@ function setupBadges(){
  const intro=document.querySelector('#brightlines-status>.status-editorial');
  intro.classList.add('badge-problem-intro');
  const heading=intro.querySelector('#brightlines-status-title');intro.prepend(heading);
- initializeSegmentedTabs(document.querySelector('#badge-problem-exhibit [role=tablist]'));
- // Reserve the tallest panel’s measured height, including after fonts or viewport changes.
- const panels=[...document.querySelectorAll('.badge-problem-panel')];
- const size=()=>{
-  const height=Math.max(...panels.map(panel=>{
-   const hidden=panel.hidden;panel.hidden=false;panel.style.minHeight='0';
-   const measured=panel.getBoundingClientRect().height;panel.hidden=hidden;return measured;
-  }),matchMedia('(min-width:1024px)').matches?710:0);
-  panels.forEach(panel=>panel.style.minHeight=`${Math.ceil(height)}px`);
- };
- size();document.fonts.ready.then(size);
- let width=0;new ResizeObserver(entries=>{const next=entries[0].contentRect.width;if(next!==width){width=next;size();}}).observe(document.querySelector('#badge-problem-exhibit'));
+ initializeBadgeExhibit();
 }
 
 function setupPhoneRows(){

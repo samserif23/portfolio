@@ -1,3 +1,5 @@
+import {initializeSegmentedTabs} from '../shared/responsive-viewers.js?v=tanooki1';
+import {prototypeLink} from './onboarding-viewer.js?v=linear5';
 const problems=[
  ['Every badge looked the same',['All badges used the same shape and color intensity'],['Mix of rounded and square badges, fills and outlines, and color lightness to create hierarchical patterns']],
  ['Orange meant two things',['Orange used for both interactive elements and statuses'],['Orange remained associated with actions','“Sent” moved to a lighter treatment to distinguish a completed state']],
@@ -38,6 +40,24 @@ function table(index,after){
  };
  return `<figure class="badge-comparison-figure"><div class="badge-table-card">${index===1?'<div class="badge-table-toolbar"><strong>Clients</strong><span><span class="badge-filter">Filter By</span><span class="badge-create">Create Client</span></span></div>':''}<div role="table" aria-label="${after?'After':'Before'}: ${problems[index][0]}" class="badge-table badge-table-${index}"><div role="row" class="badge-table-header">${columns[index].map(c=>`<span role="columnheader">${c}</span>`).join('')}</div>${rows[index].map(row=>`<div role="row" class="badge-table-row">${row.map((value,col)=>`<div role="cell">${cell(value,col)}</div>`).join('')}</div>`).join('')}</div></div></figure>`;
 }
-export function ElevatedStatusViewer(){
- return `<div id="badge-problem-exhibit" class="review-exhibit"><div class="review-exhibit-bar"><div class="review-tabs" role="tablist" aria-label="Badge problems">${problems.map(([title],i)=>`<button type="button" role="tab" id="badge-problem-tab-${i}" aria-controls="badge-problem-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${title}</button>`).join('')}</div><p class="review-prototype type-body-small"><span>Open live prototype</span> · Coming soon</p></div>${problems.map(([title,problem,fix],i)=>`<div class="review-container badge-problem-panel" role="tabpanel" id="badge-problem-panel-${i}" aria-labelledby="badge-problem-tab-${i}" ${i?'hidden':''}><div class="review-caption badge-problem-caption"><h4 class="badge-eyebrow">Before</h4><ul class="review-points type-body-small">${problem.map(item=>`<li>${item}</li>`).join('')}</ul></div>${table(i,false)}<div class="review-caption badge-problem-caption"><h4 class="badge-eyebrow is-after">After</h4><ul class="review-points type-body-small">${fix.map(item=>`<li>${item}</li>`).join('')}</ul></div>${table(i,true)}</div>`).join('')}</div>`;
+// Defaults render the case-study markup unchanged; the sandbox passes its own ids and modifier.
+export function ElevatedStatusViewer({id='badge-problem-exhibit',idPrefix='',modifier=''}={}){
+ const linear=modifier.includes('review-linear');
+ return `<div id="${id}" class="review-exhibit${modifier?` ${modifier}`:''}"><div class="review-exhibit-bar"><div class="review-tabs" role="tablist" aria-label="Badge problems">${problems.map(([title],i)=>`<button type="button" role="tab" id="${idPrefix}badge-problem-tab-${i}" aria-controls="${idPrefix}badge-problem-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${title}</button>`).join('')}</div>${linear?prototypeLink:'<p class="review-prototype type-body-small"><span>Open live prototype</span> · Coming soon</p>'}</div>${problems.map(([title,problem,fix],i)=>`<div class="review-container badge-problem-panel" role="tabpanel" id="${idPrefix}badge-problem-panel-${i}" aria-labelledby="${idPrefix}badge-problem-tab-${i}" ${i?'hidden':''}><div class="review-caption badge-problem-caption"><h4 class="badge-eyebrow">Before</h4><ul class="review-points type-body-small">${problem.map(item=>`<li>${item}</li>`).join('')}</ul></div>${table(i,false)}<div class="review-caption badge-problem-caption"><h4 class="badge-eyebrow is-after">After</h4><ul class="review-points type-body-small">${fix.map(item=>`<li>${item}</li>`).join('')}</ul></div>${table(i,true)}</div>`).join('')}</div>`;
+}
+
+// Tabs plus a reserved height: every panel takes the tallest panel's measured height
+// (at least desktopMin on desktop: 710px for the original layout), including after fonts load or the viewport changes.
+export function initializeBadgeExhibit(exhibit=document.querySelector('#badge-problem-exhibit'),{desktopMin=710}={}){
+ initializeSegmentedTabs(exhibit.querySelector('[role=tablist]'));
+ const panels=[...exhibit.querySelectorAll('.badge-problem-panel')];
+ const size=()=>{
+  const height=Math.max(...panels.map(panel=>{
+   const hidden=panel.hidden;panel.hidden=false;panel.style.minHeight='0';
+   const measured=panel.getBoundingClientRect().height;panel.hidden=hidden;return measured;
+  }),matchMedia('(min-width:1024px)').matches?desktopMin:0);
+  panels.forEach(panel=>panel.style.minHeight=`${Math.ceil(height)}px`);
+ };
+ size();document.fonts.ready.then(size);
+ let width=0;new ResizeObserver(entries=>{const next=entries[0].contentRect.width;if(next!==width){width=next;size();}}).observe(exhibit);
 }

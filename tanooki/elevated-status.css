@@ -41,3 +41,8 @@
  #badge-problem-exhibit .review-tabs{flex-direction:column;width:100%}
  #badge-problem-exhibit .review-tabs button{white-space:normal;text-align:left}
 }
+
+/* Linear-tabs version (.review-linear, shared with the contracts viewer): no shadows, fades matched to the white chapter. */
+.review-linear:has(.badge-problem-panel){--linear-canvas:#FFFFFF}
+.review-linear .badge-table-card{box-shadow:none}
+.review-linear .badge-problem-panel{min-height:0}
