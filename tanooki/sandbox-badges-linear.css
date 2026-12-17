@@ -1,3 +1,3 @@
-/* Sandbox: white band behind the linear-tabs badge example, matching the case study's status chapter.
+/* Sandbox: #FAFAFA band behind the linear-tabs badge example, matching the case study's status chapter.
    The exhibit styles live in elevated-contracts.css (.review-linear) and elevated-status.css. */
-#sandbox-badges-linear{background:#FFFFFF;box-shadow:0 0 0 100vmax #FFFFFF;clip-path:inset(0 -100vmax)}
+#sandbox-badges-linear{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;clip-path:inset(0 -100vmax)}

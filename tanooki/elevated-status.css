@@ -42,7 +42,9 @@
  #badge-problem-exhibit .review-tabs button{white-space:normal;text-align:left}
 }
 
-/* Linear-tabs version (.review-linear, shared with the contracts viewer): no shadows, fades matched to the white chapter. */
-.review-linear:has(.badge-problem-panel){--linear-canvas:#FFFFFF}
+/* Linear-tabs version (.review-linear, shared with the contracts viewer): no shadows. */
 .review-linear .badge-table-card{box-shadow:none}
 .review-linear .badge-problem-panel{min-height:0}
+
+/* Status chapter: full-bleed #FAFAFA band, matching the contracts chapter. */
+.tanooki-responsive #brightlines #brightlines-status{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;clip-path:inset(0 -100vmax)}
