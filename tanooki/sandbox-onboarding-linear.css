@@ -9,8 +9,8 @@ body:has(#sandbox-onboarding-linear){overflow-x:clip}
 .onboarding-linear{
  --linear-pad-block:32px;
  --linear-pad-inline:48px;
- /* Container padding − tab padding + 1px border, so the first label lines up with the text. */
- --linear-inset:33px;
+ /* Container padding + 1px border, so the first tab's left edge lines up with the text. */
+ --linear-inset:calc(var(--linear-pad-inline) + 1px);
  --linear-phone:242px;
  width:auto;
  max-width:none;
@@ -72,12 +72,12 @@ body:has(#sandbox-onboarding-linear){overflow-x:clip}
  .onboarding-linear .path-track{overflow:visible;transition:transform 320ms ease}
 }
 @media(max-width:1023.98px){
- .onboarding-linear{--linear-pad-block:24px;--linear-pad-inline:24px;--linear-inset:9px}
+ .onboarding-linear{--linear-pad-block:24px;--linear-pad-inline:24px}
  .onboarding-linear .path-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
  .onboarding-linear .path-track::-webkit-scrollbar{display:none}
 }
 @media(max-width:639.98px){
- .onboarding-linear{--linear-pad-block:20px;--linear-pad-inline:20px;--linear-inset:5px;--linear-phone:200px}
+ .onboarding-linear{--linear-pad-block:20px;--linear-pad-inline:20px;--linear-phone:200px}
  .onboarding-linear .onboarding-container{border-radius:12px}
  /* The prototype link drops below the block so the tabs stay attached to the container. */
  .onboarding-linear .path-viewer{display:flex;flex-direction:column}
