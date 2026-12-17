@@ -1,5 +1,5 @@
 import {initializeUSDRResponsive} from './responsive.js?v=barriers1';
-import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=closing-layout3';
+import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 
 // December 1 approved content; responsive first-pass enhancements are opt-in.

@@ -1,4 +1,4 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js';
+import {CaseStudyHero, AtAGlance, CaseStudySection, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: 'Helping teams find information and see what needs attention <span class="copy-placeholder">[More impactful hero line]</span>',

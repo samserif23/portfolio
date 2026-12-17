@@ -1,5 +1,5 @@
 import {initializeTanookiResponsive} from './responsive.js?v=path-end1';
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=closing-layout3';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts} from './elevated-contracts.js?v=body-small1';
 import {ElevatedSearch} from './elevated-search.js?v=search-audit1';
@@ -158,7 +158,7 @@ const mobileMenu=document.createElement('dialog');
 mobileMenu.id='mobile-menu';
 mobileMenu.className='mobile-menu';
 mobileMenu.setAttribute('aria-label','Navigation');
-mobileMenu.innerHTML=`<div class="mobile-menu-header"><a class="mobile-menu-name" href="https://sam-serif.com/"><img class="nav-portrait" src="../assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button type="button" class="mobile-menu-close type-caption" autofocus>Close</button></div><nav class="mobile-menu-links" aria-label="Mobile portfolio"><a class="type-display-h2" href="#at-a-glance">Work</a><a class="type-display-h2" href="#about">About</a></nav><section class="mobile-menu-settings" aria-labelledby="mobile-settings-title"><h3 id="mobile-settings-title" class="type-eyebrow">Settings</h3></section>`;
+mobileMenu.innerHTML=`<div class="mobile-menu-header"><a class="mobile-menu-name" href="../home/"><img class="nav-portrait" src="../assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button type="button" class="mobile-menu-close type-caption" autofocus>Close</button></div><nav class="mobile-menu-links" aria-label="Mobile portfolio"><a class="type-display-h2" href="#at-a-glance">Work</a><a class="type-display-h2" href="#about">About</a></nav><section class="mobile-menu-settings" aria-labelledby="mobile-settings-title"><h3 id="mobile-settings-title" class="type-eyebrow">Settings</h3></section>`;
 document.body.append(mobileMenu);
 const mobileMenuTrigger=document.querySelector('.mobile-menu-trigger');
 const desktopNav=settings.parentElement;
