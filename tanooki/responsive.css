@@ -26,15 +26,11 @@
 .tanooki-responsive .flow-count{position:static;text-align:center;margin:16px 0 0}
 .tanooki-responsive .onboarding-images{overflow:visible}
 .tanooki-responsive .flow-toggle{min-height:44px}
-.path-viewer{min-width:0}
-.path-viewer .prototype-content,.feed-state-viewer .prototype-content{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0}
-.path-viewer .onboarding-viewer-intro{padding:0;margin-block:24px}
-.path-viewer .path-track{--path-phone:240px;padding-bottom:16px;padding-right:0;margin:0;gap:24px}
-.path-track .prototype-card{margin:0;flex:0 0 var(--path-phone);width:var(--path-phone);max-width:none}
-.path-track .flow-phone{width:100%;height:auto;aspect-ratio:1218/2580;border:0;border-radius:20px;overflow:hidden}
-.path-track .flow-phone img{width:100%;height:auto;display:block;max-width:none}
+
+.feed-state-viewer .prototype-content{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0}
+
 .carousel-caption{margin:0 auto 0 0;min-width:0}.carousel-count{white-space:nowrap}
-.path-viewer .rv-tabs .type-eyebrow{display:none}
+
 .tanooki-responsive #feed-elevated{border-block:1px solid var(--project-rule);padding-block:24px}
 .tanooki-responsive #feed-elevated .feed-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
 .tanooki-responsive #feed-elevated .feed-layout>div:first-child{grid-column:1;grid-row:1}
@@ -88,7 +84,7 @@
  .tanooki-responsive .project-index,.tanooki-responsive .hero-scroll{display:none}
  .tanooki-responsive .project-copy>p,.tanooki-responsive .project-subsection{margin-left:0}
  .tanooki-responsive .project-copy>h3{max-width:none}
- .path-viewer .path-track{--path-phone:210px}
+
  .tanooki-responsive #feed-elevated .feed-layout{grid-template-columns:minmax(0,1fr)}
  .tanooki-responsive #feed-elevated .feed-layout>.feed-story{grid-column:1;grid-row:2}
  .tanooki-responsive #feed-elevated .feed-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -118,9 +114,7 @@
  .gallery-desktop{grid-column:1/-1;margin:0;height:auto}.gallery-phone{position:static;grid-row:2/4;width:auto;height:auto;border-radius:12px}
  .gallery-detail{display:block;border:1px solid var(--project-rule);background:var(--prototype-paper);border-radius:12px}
  .tanooki-responsive .dish-project .original-screens{--phone-width:200px}
- .path-viewer .path-track{--path-phone:200px}
- .path-viewer .rv-status [data-prev],.path-viewer .rv-status [data-next]{display:none}
- .path-viewer .rv-tabs{gap:4px;padding:4px}.path-viewer .rv-tabs button{font-size:var(--type-caption-size)}
+
  .tanooki-responsive #feed-elevated .feed-notes{grid-template-columns:1fr;gap:0}
  .tanooki-responsive #feed-elevated .feed-comparison-floating{gap:8px}
  .tanooki-responsive .phone-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:calc(100% - 240px)}
@@ -231,14 +225,9 @@
  .tanooki-responsive #brightlines .project-copy>p{margin-left:calc((100% + 24px) * 5 / 12)}
 }
 
-.tanooki-responsive #alternatives .path-viewer .rv-tabs{background:#E8E0DC}
-.tanooki-responsive #alternatives .path-viewer .rv-tabs button,
-.tanooki-responsive #alternatives .path-viewer .rv-tabs .viewer-tab-label{text-align:center;justify-content:center}
-
 @media(min-width:1024px){
  .tanooki-responsive .find-dark-band>.flow-container>.v3-editorial>#find-title{grid-column:1 / 5}
 }
-.tanooki-responsive .path-track .onboarding-feed-screen>img{width:115.76355%;height:107.44186%;max-width:none;left:-7.88177%;top:-3.72093%;object-fit:fill}
 
 .tanooki-responsive #feed-elevated .feed-state-viewer>.rv-tabs{width:max-content;max-width:100%;grid-auto-columns:max-content;background:#E8E0DC;margin-left:max(0px,calc((100vw - 1312px)/2 - 32px),8px)}
 .tanooki-responsive #feed-elevated .feed-state-viewer>.rv-tabs button{width:auto;min-width:0;padding-inline:8px;text-align:center;justify-content:center}
@@ -269,45 +258,8 @@
 }
 /* Dish onboarding explorations. */
 .tanooki-responsive .path-viewer{border-top:2px dotted var(--project-rule);padding-top:24px}
-.tanooki-responsive .path-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
-.tanooki-responsive .path-intro>p{flex:0 1 calc((100% + 24px)*7/12 - 24px);min-width:0;max-width:none;margin:0;color:#2B2A28;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font)}
-.tanooki-responsive .path-intro>.prototype-rationale{min-height:4.65em}
-.tanooki-responsive #alternatives .path-intro>.rv-tabs{display:flex;flex-shrink:0;width:max-content;max-width:100%;gap:4px;padding:4px;margin:0;border-radius:14px;background:#E8E4DE}
-.tanooki-responsive .path-intro .rv-tabs button{align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;white-space:nowrap;color:#5C5852;background:transparent;box-shadow:none}
-.tanooki-responsive .path-intro .rv-tabs .viewer-tab-label{font:500 var(--type-body-size)/1.55 var(--type-body-font)}
-.tanooki-responsive .path-intro .rv-tabs button[aria-selected=true]{background:#FFF;color:#1C1C1A;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.tanooki-responsive .path-intro .rv-tabs button[aria-selected=true] .viewer-tab-label{font-weight:600}
-.tanooki-responsive .path-viewer .onboarding-container{margin-top:16px}
-.path-viewer .path-viewport{overflow:hidden}
-.tanooki-responsive .path-viewer .path-track{--path-phone:242px;gap:24px;padding:0;margin:0;transition:transform 320ms ease}
-.tanooki-responsive .path-track .flow-phone{box-sizing:border-box;width:242px;height:auto;aspect-ratio:1218/2580;border:0;border-radius:13.55% / 6.4%}
-.tanooki-responsive .path-track .flow-phone img{width:100%;height:100%;object-fit:fill}
-.tanooki-responsive .path-viewer .rv-status{justify-content:flex-end;gap:12px;margin-top:24px}
-.tanooki-responsive .path-viewer .carousel-count{margin-right:8px;color:#3D3B37;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);font-variant-numeric:tabular-nums}
-.tanooki-responsive .path-viewer .rv-status button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid #CFC9C0;background:#FFFFFF;color:#1C1C1A}
-.path-viewer .rv-status svg{width:18px;height:18px}
-@media(min-width:1024px){
- .path-viewer .path-viewport{width:calc(100% + 48px)}
- .tanooki-responsive .path-viewer .path-track{overflow:visible;scroll-snap-type:none}
-}
-@media(max-width:1023.98px){
- .tanooki-responsive .path-intro{flex-direction:column;gap:16px}
- .tanooki-responsive .path-intro>p{flex:auto;width:100%}
- .tanooki-responsive .path-viewer .path-track{transition:none;padding-right:0}
- .path-viewer .path-track::after{content:"";flex:0 0 calc(15% - 24px)}
- .tanooki-responsive .path-track .prototype-card{flex:0 0 85%;width:85%}
- .tanooki-responsive .path-track .flow-phone{width:100%;height:auto;aspect-ratio:1218/2580}
-}
-@media(max-width:479.98px){
- .tanooki-responsive #alternatives .path-intro>.rv-tabs{width:100%}
- .tanooki-responsive .path-intro .rv-tabs button{flex:1;min-width:0;padding-inline:8px;white-space:normal}
-}
-@media(prefers-reduced-motion:reduce){
- .tanooki-responsive .path-viewer .path-track{transition:none}
-}
 
 /* Preserve the supplied feed screen’s existing crop. */
-.tanooki-responsive .path-track .onboarding-feed-screen>img{width:115.76355%;height:107.44186%;max-width:none;left:-7.88177%;top:-3.72093%;object-fit:fill}
 
 @media(min-width:1024px){
  .tanooki-responsive .feed-duplicate-intro>.v3-editorial>#feed-duplicate-title{grid-column:1 / 5}
@@ -327,29 +279,18 @@
 }
 
 /* Reuse the feed panel surface; only onboarding layout and spacing differ. */
-.tanooki-responsive .path-viewer .onboarding-container{display:block;padding:40px 48px 32px;overflow:hidden}
+
 .tanooki-responsive #alternatives .onboarding-recommendation,.tanooki-responsive #find .find-search-tension .search-recommendation,.tanooki-responsive #brightlines-status .status-audit .status-outcome-callout,.tanooki-responsive #brightlines .project-copy .contract-recommendation{margin-top:16px;padding-left:20px;border-left:2px solid #C4402B;font:600 19px/1.5 var(--type-body-font);color:#1C1C1A}
 .tanooki-responsive .onboarding-outcome{width:calc((100% + 24px)*7/12 - 24px);margin:40px 0 0 auto}
 .tanooki-responsive .onboarding-outcome p{margin:0;font:var(--type-body-weight) var(--type-body-size)/1.55 var(--type-body-font);color:#2B2A28}
 .tanooki-responsive .onboarding-outcome p+p{margin-top:16px}
 @media(max-width:1023.98px){
- .tanooki-responsive .path-viewer .onboarding-container{padding:32px}
- .path-viewer .path-viewport{width:calc(100% + 32px)}
- .tanooki-responsive .path-track .prototype-card{flex-basis:calc((100% + 32px)*.85);width:calc((100% + 32px)*.85)}
+
  .tanooki-responsive .onboarding-outcome{width:100%}
 }
 @media(max-width:639.98px){
- .tanooki-responsive .path-viewer .onboarding-container{padding:20px;border-radius:20px}
- .path-viewer .path-viewport{width:calc(100% + 20px)}
- .tanooki-responsive .path-track .prototype-card{flex-basis:200px;width:200px}
- .path-viewer .path-track::after{content:none}
- .tanooki-responsive .path-viewer .path-track{padding-right:20px}
- .tanooki-responsive #alternatives .onboarding-recommendation,.tanooki-responsive #find .find-search-tension .search-recommendation,.tanooki-responsive #brightlines-status .status-audit .status-outcome-callout,.tanooki-responsive #brightlines .project-copy .contract-recommendation{font-size:17px}
-}
 
-@media(min-width:640px) and (max-width:1023.98px){
- .tanooki-responsive .path-track .prototype-card{flex-basis:242px;width:242px}
- .path-viewer .path-track::after{flex-basis:calc(100% - 266px)}
+ .tanooki-responsive #alternatives .onboarding-recommendation,.tanooki-responsive #find .find-search-tension .search-recommendation,.tanooki-responsive #brightlines-status .status-audit .status-outcome-callout,.tanooki-responsive #brightlines .project-copy .contract-recommendation{font-size:17px}
 }
 
 @media(min-width:640px) and (max-width:1023.98px){
@@ -368,6 +309,4 @@
 @media(max-width:768px){.tanooki-responsive .status-hierarchy{grid-template-columns:minmax(0,1fr)}}
 
 /* End onboarding sequences at the final phone, without trailing empty slides. */
-.tanooki-responsive .path-viewer .path-viewport{width:100%}
-.tanooki-responsive .path-viewer .path-track{padding-right:0}
-.tanooki-responsive .path-viewer .path-track::after{content:none}
+

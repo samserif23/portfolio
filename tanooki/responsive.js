@@ -1,4 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js';
+import {prototypeLink} from './onboarding-viewer.js?v=linear5';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=body-small1';
 import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
@@ -52,7 +53,7 @@ flowObserver.observe(document.querySelector('.flow-intro'));
 
 }
 
-function setupPaths(){initializePathViewer(document.querySelector('#alternatives .prototype-viewer'));}
+function setupPaths(){initializePathViewer(document.querySelector('#alternatives .prototype-viewer'),{rationaleInPanel:true,aside:prototypeLink});}
 
 // Shared with the sandbox. Defaults keep the case-study layout; rationaleInPanel keeps each
 // rationale inside its panel and gives both panels the height of the taller one.
