@@ -73,7 +73,7 @@ function measureHeadline(link) {
   if (rects.length <= 1) return;
   const origin = heading.getBoundingClientRect();
   const total = rects.reduce((sum, rect) => sum + rect.width, 0);
-  const animationTime = 450;
+  const animationTime = 300;
   const layer = document.createElement('span');
   layer.className = 'home-title-underlines';
   layer.setAttribute('aria-hidden', 'true');
