@@ -27,7 +27,8 @@
 .review-browser-viewport{flex:1;min-height:0;overflow:auto}
 /* The exports include 104px of browser chrome at 3428px wide; hide it beneath our single bar. */
 .review-browser-viewport img{display:block;width:100%;height:auto;max-width:none;margin-top:-3.04%}
-.tanooki-responsive #brightlines #brightlines-contracts{background:#FAFAFA}
+/* The chapter section has no id; it is labelled by its title. Full-bleed band, as in the Brightlines sandbox. */
+.tanooki-responsive #brightlines .project-chapter[aria-labelledby="brightlines-contracts-title"]{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;clip-path:inset(0 -100vmax)}
 .tanooki-responsive #brightlines-contracts>.contracts-review-module{margin-block:56px}
 .tanooki-responsive #brightlines-contracts>.project-copy:first-child>.v3-editorial{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;margin:0}
 .tanooki-responsive #brightlines-contracts>.project-copy:first-child>.v3-editorial>#brightlines-contracts-title{flex:0 1 410px;max-width:410px;margin:0;font:400 44px/1.12 var(--font-editorial);letter-spacing:-.015em}
