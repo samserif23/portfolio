@@ -1,8 +1,8 @@
 // TODO: add tanooki-detail-a.jpg, tanooki-detail-b.jpg, usdr-detail-a.jpg,
 // and usdr-detail-b.jpg to assets/ and replace the desktop-image fallbacks below.
 const galleries={
- tanooki:{desktop:'brightlines/contracts/contracts-updated-v2-detail.png',phone:'brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.png',desktopAlt:'Brightlines contract workspace with agreement preview, signatories, and activity.',phoneAlt:'Brightlines mobile contract detail with agreement summary and document preview.',mobilePhones:[['fond-onboarding/01-screen.png','Fond welcome screen with food photos around the logo.'],['brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.png','Brightlines mobile contract detail with a "Needs approval" status and an Approve Contract button.']],details:[['50% 20%','Brightlines agreement summary and signatories.'],['50% 65%','Brightlines related documents and recent contract activity.']]},
- usdr:{desktop:'usdr/grant-iteration-final.png',phone:'usdr/grant-main.png',desktopAlt:'Federal Grant Finder with grant details and applicant collaboration notes.',phoneAlt:'Federal Grant Finder grant detail page on mobile.',details:[['100% 15%','Grant activity with following controls and a field for applicant notes.'],['100% 65%','Applicant collaboration notes and grant sharing controls.']]}
+ tanooki:{desktop:'brightlines/contracts/contracts-updated-v2-detail.png',phone:'brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.png',desktopAlt:'Brightlines contract workspace with agreement preview, signatories, and activity.',phoneAlt:'Brightlines mobile contract detail with agreement summary and document preview.',mobilePhoneSize:[812,1720],mobilePhones:[['fond-onboarding/01-screen.png','Fond welcome screen with food photos around the logo.'],['brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.png','Brightlines mobile contract detail with a "Needs approval" status and an Approve Contract button.']],details:[['50% 20%','Brightlines agreement summary and signatories.'],['50% 65%','Brightlines related documents and recent contract activity.']]},
+ usdr:{desktop:'usdr/grant-iteration-final.png',phone:'usdr/grant-main.png',desktopAlt:'Federal Grant Finder with grant details and applicant collaboration notes.',phoneAlt:'Federal Grant Finder grant detail page on mobile.',mobilePhoneSize:[874,1776],mobilePhones:[['usdr/grant-main.png','Grant detail page on mobile, with a Follow button and applicant notes.'],['usdr/grant-final.png','Grant detail page on mobile, with applied status and sharing to a team.']],details:[['100% 15%','Grant activity with following controls and a field for applicant notes.'],['100% 65%','Applicant collaboration notes and grant sharing controls.']]}
 };
 export function mountHeroGallery(name){
  const data=galleries[name],figure=document.createElement('figure');figure.className=data.mobilePhones?'hero-gallery has-mobile-phones':'hero-gallery';figure.setAttribute('aria-label',`${name==='usdr'?'USDR':'Tanooki'} product screens`);
@@ -11,7 +11,7 @@ export function mountHeroGallery(name){
   const phones=document.createElement('div');phones.className='hero-gallery-phones';
   for(const [src,alt] of data.mobilePhones){
    const item=document.createElement('div');item.className='hero-gallery-phones-item';
-   const img=document.createElement('img');img.src=`../assets/${src}`;img.alt=alt;img.width=812;img.height=1720;img.loading='eager';
+   const img=document.createElement('img');img.src=`../assets/${src}`;img.alt=alt;[img.width,img.height]=data.mobilePhoneSize;img.loading='eager';
    item.append(img);phones.append(item);
   }
   figure.append(phones);

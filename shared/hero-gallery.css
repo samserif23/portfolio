@@ -31,13 +31,13 @@
  .hero-gallery-detail>img{height:100%;object-fit:cover}
 }
 
-/* Tanooki uses two baked-bezel phone images instead of the mobile bento. */
+/* Case studies with baked-bezel phones use these instead of the mobile bento. */
 @media(max-width:639.98px){
  .hero-gallery.has-mobile-phones .hero-gallery-inner{display:none}
- .hero-gallery.has-mobile-phones .hero-gallery-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,calc(7.62vw - 21.72px),24px);max-width:440px;margin-inline:auto}
- .hero-gallery.has-mobile-phones .hero-gallery-phones-item{aspect-ratio:812/1720;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(28,28,26,.14)}
- .hero-gallery.has-mobile-phones .hero-gallery-phones-item>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
- .tanooki-responsive .hero.has-hero-gallery{padding-bottom:120px}
- .tanooki-responsive .hero-gallery.has-mobile-phones{margin-top:-100px;padding:0 20px;position:relative;z-index:1}
- .tanooki-responsive .hero-gallery.has-mobile-phones+#at-a-glance{padding-top:40px}
+ .hero-gallery.has-mobile-phones .hero-gallery-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,calc(15.238vw - 51.429px),40px);max-width:440px;margin-inline:auto}
+ .hero-gallery.has-mobile-phones .hero-gallery-phones-item{border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(28,28,26,.14)}
+ .hero-gallery.has-mobile-phones .hero-gallery-phones-item>img{display:block;width:100%;height:auto;object-fit:cover;object-position:50% 0}
+ :is(.tanooki-responsive,.usdr-responsive) .hero.has-hero-gallery{padding-bottom:120px}
+ :is(.tanooki-responsive,.usdr-responsive) .hero-gallery.has-mobile-phones{margin-top:-100px;padding:0 20px;position:relative;z-index:1}
+ :is(.tanooki-responsive,.usdr-responsive) .hero-gallery.has-mobile-phones+#at-a-glance{padding-top:40px}
 }
