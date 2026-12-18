@@ -1,4 +1,4 @@
-import {initializeUSDRResponsive} from './responsive.js?v=grant-linear1';
+import {initializeUSDRResponsive} from './responsive.js?v=research-linear1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 
@@ -143,10 +143,10 @@ function StrategySection(){return `<section id="barriers" class="strategy-shell 
   <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener"><img src="../assets/usdr/fishbone.png" alt="Fishbone diagram showing the current network, networking barriers, and the ideal network for grant applicants"></a>
   <figcaption><strong>Research synthesis:</strong> the current network, networking barriers, and the ideal network for grant applicants. <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener">Open image at full size</a></figcaption>
  </figure>
- <div class="strategy-tabs" role="tablist" aria-label="Research barriers">
+ <div class="strategy-exhibit usdr-linear"><div class="strategy-bar"><div class="strategy-tabs" role="tablist" aria-label="Research barriers">
   ${strategyItems.map((item,i)=>`<button type="button" role="tab" id="research-tab-${i}" aria-controls="research-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${item.title}</button>`).join('')}
- </div>
- <div class="strategy-panels">${strategyItems.map(strategyPanel).join('')}</div>
+ </div></div>
+ <div class="strategy-panels">${strategyItems.map(strategyPanel).join('')}</div></div>
  <div class="strategy-transition"><p>Our research uncovered a broad landscape of hurdles, but addressing every problem wasn’t realistic.</p><p class="strategy-callout">Building on the team’s broad direction, I drew on these findings and competitive analysis to develop the three principles above—translating the ambition of collaboration into more specific opportunities for the experience.</p></div></section><section id="northstar" class="strategy-northstar" aria-labelledby="strategy-northstar-title"><div class="flow-container strategy-northstar-grid"><span class="type-eyebrow">North Star</span><div><h2 id="strategy-northstar-title" class="type-display-h2">“Supporting collaboration” inside the Federal Grant Finder is about finding and creating opportunities for collaboration through <span>transparency.</span></h2><p>Our goal is to help grant-seekers find and share relevant opportunities, connect with new and existing partners, and align towards collaboration—thereby strengthening applications and increasing funding for their communities.</p></div></div></section>`;}
 
 function initializeStrategy(){
