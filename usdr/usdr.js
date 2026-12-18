@@ -1,4 +1,4 @@
-import {initializeUSDRResponsive} from './responsive.js?v=mobile-phones3';
+import {initializeUSDRResponsive} from './responsive.js?v=grant-linear1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=home-link1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 
