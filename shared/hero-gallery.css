@@ -10,7 +10,7 @@
 .hero-gallery-desktop>img{aspect-ratio:16/10;object-position:top}
 .hero-gallery-phone{position:absolute;right:0;bottom:calc(-1 * var(--gallery-overhang));width:21%;max-width:290px;aspect-ratio:9/19.5;border:7px solid #1C1C1A;border-radius:38px;overflow:hidden;background:white;box-shadow:0 16px 48px rgba(60,40,20,.18)}
 .hero-gallery-phone>img{height:100%;object-position:top}
-.hero-gallery-detail{display:none}
+.hero-gallery-detail,.hero-gallery-phones{display:none}
 .after-hero-gallery{margin-top:var(--gallery-overhang)}
 @media(min-width:640px) and (max-width:1023.98px){
  :root{--gallery-overlap:210px;--gallery-overhang:44px}
@@ -29,4 +29,15 @@
  .hero-gallery-phone{position:static;grid-row:span 2;width:100%;max-width:none;height:268px;aspect-ratio:auto}
  .hero-gallery-detail{display:block;height:130px}
  .hero-gallery-detail>img{height:100%;object-fit:cover}
+}
+
+/* Tanooki uses two baked-bezel phone images instead of the mobile bento. */
+@media(max-width:639.98px){
+ .hero-gallery.has-mobile-phones .hero-gallery-inner{display:none}
+ .hero-gallery.has-mobile-phones .hero-gallery-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px;margin-inline:auto}
+ .hero-gallery.has-mobile-phones .hero-gallery-phones-item{aspect-ratio:812/1720;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(28,28,26,.14)}
+ .hero-gallery.has-mobile-phones .hero-gallery-phones-item>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+ .tanooki-responsive .hero.has-hero-gallery{padding-bottom:120px}
+ .tanooki-responsive .hero-gallery.has-mobile-phones{margin-top:-100px;padding:0 20px;position:relative;z-index:1}
+ .tanooki-responsive .hero-gallery.has-mobile-phones+#at-a-glance{padding-top:40px}
 }
