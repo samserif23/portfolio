@@ -1,5 +1,5 @@
 // Part 1: Search (sections 1–6 of the V3 design).
-import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=search1';
+import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=plain1';
 
 const ph=text=>`<span class="copy-placeholder">${text}</span>`;
 
@@ -9,7 +9,7 @@ function SearchIntro(){
   '<p>Users indicated the platform’s search functionality—a central set of features necessary to find database records, manage work, and produce reports—<strong>was overwhelming and confusing, leading to avoidance and frustration.</strong> Ensuring the search functionality is usable is essential to users’ work outputs.</p>'+
   '<p>I conducted eight usability sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. In each session, I asked people to walk me through their usual searches and think aloud.</p>'
  );
- const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten'});
+ const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
  const points=[
   ['Too many choices for everyday searches','Individual contributors needed simple queries, but the number of available fields made it hard to get started.'],
   ['Results were hard to verify.','Users couldn’t confidently check a search when the field they searched wasn’t visible in the results grid.'],
@@ -19,7 +19,7 @@ function SearchIntro(){
   '<h3 class="type-h3">The problems showed up after users entered a query, too.</h3>'+
   '<p>Across the eight sessions, I saw users struggle at three points: choosing search fields, checking whether results were relevant, and opening records to understand their details.</p>'+
   '<p>Those findings shaped three changes I worked on with product and engineering. We reduced the fields shown at first, made searched values easier to verify in the results, and added record previews so users could review details without leaving the page.</p>'
- )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotating discovered pain points and opportunities.')}<div class="titan-points">${points.map(([title,body])=>`<article><h3 class="type-h4">${title}</h3><p>${body}</p></article>`).join('')}</div></div>`;
+ )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotating discovered pain points and opportunities.',{frame:false})}<div class="titan-points">${points.map(([title,body])=>`<article><h3 class="type-h4">${title}</h3><p>${body}</p></article>`).join('')}</div></div>`;
  return TitanSection({id:'search',background:'fafafa',content:problem+sitemap+findings});
 }
 

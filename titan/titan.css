@@ -124,3 +124,19 @@ html[data-case-study="titan"] .titan-before-after>div:last-child{flex:2060 1 34p
 /* At a glance: full-width headline with the metadata grid beneath, as in USDR and Tanooki. */
 html[data-case-study="titan"] #at-a-glance .v3-overview{grid-template-columns:minmax(0,1fr)}
 html[data-case-study="titan"] #at-a-glance .v3-overview>*{grid-column:1 / -1;max-width:none}
+
+/* Hero: let the dashboard frame sit over the hero's bottom edge (as USDR and Tanooki do); the fixed nav keeps z-index 20. No scroll arrow. */
+html[data-case-study="titan"] .hero{z-index:auto;isolation:auto}
+html[data-case-study="titan"] .hero::before{z-index:0}
+html[data-case-study="titan"] .hero>.container{position:relative;z-index:2}
+html[data-case-study="titan"] .hero .hero-scroll{display:none}
+
+/* Diagrams sit directly on the section background. Sitemap: 10 of 12 columns, centred. */
+html[data-case-study="titan"] .titan-figure-ten-center{width:calc((100% - 264px) * 10 / 12 + 216px);margin-inline:auto}
+html[data-case-study="titan"] .titan-figure-plain>img{display:block;width:100%;height:auto}
+@media(max-width:1023.98px){html[data-case-study="titan"] .titan-figure-ten-center{width:100%}}
+/* Phones: the dashboard still overlaps the hero, as in USDR and Tanooki. */
+@media(max-width:639.98px){
+ html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:120px}
+ html[data-case-study="titan"] .titan-hero-image{margin-top:-100px;padding:0 20px}
+}

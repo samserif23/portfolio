@@ -1,7 +1,7 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
-import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=search1';
-import {SearchChapter} from './search.js?v=search1';
+import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=plain1';
+import {SearchChapter} from './search.js?v=plain1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: 'Helping teams find information and see what needs attention <span class="copy-placeholder">[More impactful hero line]</span>',

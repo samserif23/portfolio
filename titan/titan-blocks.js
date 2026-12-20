@@ -33,8 +33,9 @@ export function TitanFrame(path,alt,{label=''}={}){
 }
 
 // Figure under split text. width: 'full' | 'ten' (10 of 12 columns, left-aligned).
-export function TitanFigure(path,alt,caption,{width='full'}={}){
- return `<figure class="titan-figure titan-figure-${width}">${TitanFrame(path,alt)}<figcaption class="type-caption">${caption}</figcaption></figure>`;
+// frame:false places the image straight on the section background (no white box, border or padding).
+export function TitanFigure(path,alt,caption,{width='full',frame=true}={}){
+ return `<figure class="titan-figure titan-figure-${width}${frame?'':' titan-figure-plain'}">${frame?TitanFrame(path,alt):TitanImage(path,alt)}<figcaption class="type-caption">${caption}</figcaption></figure>`;
 }
 
 // Label or heading on the left, copy on the right; right-only when left is empty.
