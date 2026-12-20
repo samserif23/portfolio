@@ -42,7 +42,7 @@ const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <h1 class="type-display-h3">I’m a senior product designer with a soft spot for complicated problems and a knack for making them simpler.</h1>
 <p class="home-sub">8+ years helping teams work out what matters to their users, then making it come together.</p>
 <img class="home-portrait" src="../assets/profile-picture.png" alt="Samuel Bendriem" width="160" height="160">
-<div class="home-next"><span class="type-eyebrow">Next</span><strong>${ph('[What you’re looking for next]')}</strong><span class="sub">${ph('[Type of work and timing]')}</span><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
+<div class="home-next"><span class="type-eyebrow">Next</span><strong>${ph('[What you’re looking for next]')}</strong><span class="sub">${ph('[Type of work and timing]')}</span><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div><p class="home-note">${ph('[Re-add proof points?]')}</p>
 </section>`;
 
 const work = `<section class="home-wrap home-work" id="work" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;

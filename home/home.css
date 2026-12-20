@@ -26,6 +26,7 @@ html[data-case-study="home"] .copy-placeholder{color:var(--muted);font-style:ita
 .home-next .type-eyebrow{color:var(--home-link)}
 .home-next strong{font:500 17px/24px var(--font-sans);letter-spacing:-.01em}
 .home-next span.sub{font-size:15px;color:var(--muted)}
+.home-note{grid-column:1 / -1;margin:4px 0 0;font-size:15px;color:var(--muted)}
 .home-email{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 14px/20px var(--font-sans);text-decoration:none}
 .home-email:hover{opacity:.85}
 
