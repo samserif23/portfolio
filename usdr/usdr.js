@@ -6,7 +6,7 @@ import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=view
 const hero = CaseStudyHero({
   project:'US Digital Response',
   title:'From finding grants to finding partners.',
-  supporting:'Working with a cross-functional team, I helped refine the UX strategy and design new features to foster collaboration, strengthen applications, and increase federal funding for communities.',
+  supporting:'Working with a cross-functional team, I helped refine the UX strategy and designed new collaboration features for USDR\u2019s federal grant tools, which served 530+ state and local governments.',
   engagements:'<div><p class="type-eyebrow">Client</p><p class="type-body">US Digital Response</p></div><div><p class="type-eyebrow">Role and Contributions</p><p class="type-body">UX strategy<br>Prototyping / concept development<br>User testing<br>Design System management</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Jan — Nov 2024</p></div>',
   portrait:'../assets/profile-picture.png',reviewSettings:'basic',settingsLinks:[{href:'strategy-sandbox/index.html',label:'Product strategy sandbox'}]
 });
