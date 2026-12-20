@@ -1,4 +1,7 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
+import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
+import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=search1';
+import {SearchChapter} from './search.js?v=search1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: 'Helping teams find information and see what needs attention <span class="copy-placeholder">[More impactful hero line]</span>',
@@ -24,15 +27,18 @@ const glance = AtAGlance({
   metadata,
   index
 });
-const stubs = navigation.map(([id,title]) => CaseStudySection({id,content:`<div class="flow-container"><h2 id="${id}-title" class="type-display-h2">${title}</h2><p class="type-caption copy-placeholder">[Section content to come]</p></div>`})).join('');
-function mountHeroPlaceholder(){
+// Stubs remain only for chapters not yet built (Phase 2).
+const stubs = navigation.filter(([id]) => id !== 'search').map(([id,title]) => CaseStudySection({id,content:`<div class="flow-container"><h2 id="${id}-title" class="type-display-h2">${title}</h2><p class="type-caption copy-placeholder">[Section content to come]</p></div>`})).join('');
+function mountHeroImage(){
  const glance=document.querySelector('#at-a-glance');
- glance.insertAdjacentHTML('beforebegin','<figure class="hero-gallery titan-hero-placeholder" aria-label="Hero image placeholder"><div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="titan-hero-canvas type-caption copy-placeholder">[Hero image: final dashboard]</div></div></div></figure>');
+ glance.insertAdjacentHTML('beforebegin',`<figure class="hero-gallery titan-hero-image"><div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div>${TitanImage('hero-dashboard.png','The final Titan dashboard: columns for my to-dos, items coming due and overdue, and my organization at a glance',{lazy:false})}</div></div></figure>`);
  document.querySelector('.hero').classList.add('has-hero-gallery');
  glance.classList.add('after-hero-gallery');
 }
-document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study draft">'+stubs+'</main>'+ContactFooter({project:'titan'});
-mountHeroPlaceholder();
+document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study draft">'+SearchChapter()+stubs+'</main>'+ContactFooter({project:'titan'});
+mountHeroImage();
+initializeTitanTabs();
+initializeTabOverflow(document.querySelector('main'));
 initializePatternReveal();
 initializeReviewSettings();
 const header=document.querySelector('.site-header');
