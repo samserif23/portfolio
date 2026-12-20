@@ -5,7 +5,7 @@ import {SandboxOnboardingLinear,initializeOnboardingLinear} from './sandbox-onbo
 import {SandboxFeedDrag} from './sandbox-feed-drag.js?v=viewer-label1';
 import {SandboxElevatedStatus,initializeStatusDrag} from './sandbox-elevated-status.js?v=viewer-label1';
 import {SandboxDishIntro} from './sandbox-dish-intro.js?v=viewer-label1';
-import {SandboxClosing,initializeSandboxClosing} from './sandbox-closing.js?v=linear1';
+import {SandboxClosing,initializeSandboxClosing} from './sandbox-closing.js?v=about-trim1';
 import {ArchivedStatus,initializeArchivedStatus} from './archived-status.js?v=viewer-label1';
 import {ArchivedContracts,initializeArchivedContracts} from './archived-contracts.js?v=viewer-label1';
 import {ArchivedSearch} from './archived-search.js?v=viewer-label1';

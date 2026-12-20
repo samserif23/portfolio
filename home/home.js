@@ -1,4 +1,4 @@
-import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js';
+import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
 
 const ph = (t) => `<span class="copy-placeholder">${t}</span>`;
 const entries = [
