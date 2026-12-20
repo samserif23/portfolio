@@ -50,6 +50,7 @@ export function ElevatedStatusViewer({id='badge-problem-exhibit',idPrefix='',mod
 // (at least desktopMin on desktop: 710px for the original layout), including after fonts load or the viewport changes.
 export function initializeBadgeExhibit(exhibit=document.querySelector('#badge-problem-exhibit'),{desktopMin=710}={}){
  initializeSegmentedTabs(exhibit.querySelector('[role=tablist]'));
+ if(exhibit.id==='badge-problem-exhibit')revealPriority(exhibit.querySelector('#badge-problem-panel-2'));
  const panels=[...exhibit.querySelectorAll('.badge-problem-panel')];
  const size=()=>{
   const height=Math.max(...panels.map(panel=>{
@@ -60,4 +61,24 @@ export function initializeBadgeExhibit(exhibit=document.querySelector('#badge-pr
  };
  size();document.fonts.ready.then(size);
  let width=0;new ResizeObserver(entries=>{const next=entries[0].contentRect.width;if(next!==width){width=next;size();}}).observe(exhibit);
+}
+
+// Wait for the selected panel's layout, ignoring temporary reveals during height measurement.
+function revealPriority(panel){
+ const mobile=matchMedia('(width < 640px)');
+ const observer=new ResizeObserver(entries=>{
+  if(panel.hidden || !mobile.matches)return;
+  for(const {target:card} of entries){
+   if(!card.clientWidth)continue;
+   const [,concern,priority]=card.querySelectorAll('[role=columnheader]');
+   const right=priority.getBoundingClientRect().right;
+   const viewportRight=card.getBoundingClientRect().left+card.clientLeft+card.clientWidth;
+   const max=card.scrollWidth-card.clientWidth;
+   const offset=Math.ceil(card.scrollLeft+right-viewportRight);
+   card.scrollLeft=right-concern.getBoundingClientRect().left>card.clientWidth
+    ?max:Math.max(0,Math.min(offset,max));
+   observer.unobserve(card);
+  }
+ });
+ panel.querySelectorAll('.badge-table-card').forEach(card=>observer.observe(card));
 }

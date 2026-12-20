@@ -11,7 +11,20 @@ export function initializeResponsiveViewers(root=document) {
  dialog.querySelector('button').onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
  dialog.addEventListener('close',()=>{document.body.classList.remove('image-expanded');trigger?.focus({preventScroll:true});});
- function expand(image,button){trigger=button;dialog.querySelector('img').src=image.src;dialog.querySelector('img').alt=image.alt;dialog.querySelector('#expand-title').textContent=image.alt;dialog.showModal();document.body.classList.add('image-expanded');dialog.querySelector('.expanded-image-scroll').scrollLeft=0;}
+ function showImage({src,alt}){
+  const image=dialog.querySelector('img');
+  image.src=src;
+  image.alt=alt;
+  dialog.querySelector('#expand-title').textContent=alt;
+  dialog.querySelector('.expanded-image-scroll').scrollTo(0,0);
+ }
+ function expand(image,button){
+  trigger=button;
+  showImage(image);
+  dialog.showModal();
+  document.body.classList.add('image-expanded');
+ }
+ initializeScreenInspection(root,dialog,expand,showImage,narrow);
  root.querySelectorAll('[data-expand-image]').forEach(image=>{
   const button=document.createElement('button');button.type='button';button.className='expand-image';button.setAttribute('aria-label',`Expand ${image.alt}`);
   image.replaceWith(button);button.append(image);const icon=document.createElement('span');icon.className='expand-icon';icon.textContent='↗';icon.setAttribute('aria-hidden','true');button.append(icon);button.onclick=()=>expand(image,button);
@@ -119,5 +132,103 @@ export function initializeTabOverflow(root=document){
   const resize=new ResizeObserver(()=>{edges();reveal();});resize.observe(track);
   window.addEventListener('resize',()=>{track.style.removeProperty('display');track.style.display=getComputedStyle(track).display==='none'?'none':'flex';edges();reveal();});tabs.forEach(tab=>resize.observe(tab));
   document.fonts.ready.then(()=>{edges();reveal();});edges();
+ });
+}
+
+// Each trigger provides its full screens in order, ending with the detail view.
+function initializeScreenInspection(root,dialog,expand,showImage,narrow){
+ const buttons=root.querySelectorAll('[data-expand-screen]');
+ if(!buttons.length)return;
+ const viewport=dialog.querySelector('.expanded-image-scroll');
+ const image=viewport.querySelector('img');
+ const controls=document.createElement('div');
+ controls.className='screen-zoom';
+ controls.innerHTML='<button type="button" aria-label="Zoom out">−</button><button type="button">Fit</button><button type="button" aria-label="Zoom in">+</button>';
+ viewport.after(controls);
+ const [minus,fit,plus]=controls.children;
+ const nav=document.createElement('div');
+ nav.className='screen-navigation';
+ nav.innerHTML='<span class="type-caption" aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="Previous screen">←</button><button type="button" aria-label="Next screen">→</button>';
+ controls.after(nav);
+ const [counter,previous,next]=nav.children;
+ let screens=[],current=0,zoom=1;
+ function select(index,trigger){
+  current=index;
+  zoom=1;
+  const screen=screens[current];
+  if(trigger)expand(screen,trigger);
+  else showImage(screen);
+  counter.textContent=`Screen ${current+1} / ${screens.length}`;
+  const focused=document.activeElement;
+  previous.disabled=current===0;
+  next.disabled=current===screens.length-1;
+  if(focused===previous && previous.disabled)next.focus();
+  if(focused===next && next.disabled)previous.focus();
+  resize(1);
+ }
+ previous.onclick=()=>select(current-1);
+ next.onclick=()=>select(current+1);
+
+ function resize(value){
+  if(!dialog.open || !dialog.classList.contains('screen-inspection') || !image.naturalWidth)return;
+  const {clientWidth:w,clientHeight:h}=viewport;
+  const x=(viewport.scrollLeft+w/2)/viewport.scrollWidth;
+  const y=(viewport.scrollTop+h/2)/viewport.scrollHeight;
+  zoom=Math.min(12,Math.max(1,value));
+  image.style.width=Math.min(w,h*image.naturalWidth/image.naturalHeight)*zoom+'px';
+  viewport.scrollTo(x*viewport.scrollWidth-w/2,y*viewport.scrollHeight-h/2);
+  viewport.style.cursor=zoom===1?'':'grab';
+  minus.disabled=zoom===1;
+  plus.disabled=zoom===12;
+ }
+ minus.onclick=()=>resize(zoom/1.6);
+ fit.onclick=()=>resize(1);
+ plus.onclick=()=>resize(zoom*1.6);
+ image.addEventListener('load',()=>resize(zoom));
+ new ResizeObserver(()=>resize(zoom)).observe(viewport);
+ // Native scrolling handles single-finger panning and keyboard arrows.
+ viewport.addEventListener('pointerdown',event=>{
+  if(event.pointerType!=='mouse' || event.button!==0 || zoom===1)return;
+  event.preventDefault();
+  viewport.setPointerCapture(event.pointerId);
+ });
+ viewport.addEventListener('pointermove',event=>{
+  if(event.pointerType==='mouse' && viewport.hasPointerCapture(event.pointerId))
+   viewport.scrollBy(-event.movementX,-event.movementY);
+ });
+ dialog.addEventListener('keydown',event=>{
+  if(event.key!=='Tab' || !dialog.classList.contains('screen-inspection'))return;
+  const first=dialog.querySelector('header button');
+  const last=next.disabled?previous:next;
+  if(event.shiftKey?event.target===first:event.target===last){
+   event.preventDefault();
+   (event.shiftKey?last:first).focus();
+  }
+ });
+ let pinch;
+ const distance=([a,b])=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ viewport.addEventListener('touchstart',event=>{
+  if(dialog.classList.contains('screen-inspection') && event.touches.length===2)
+   pinch=distance(event.touches)/zoom;
+ });
+ viewport.addEventListener('touchmove',event=>{
+  if(!pinch || event.touches.length!==2)return;
+  event.preventDefault();
+  resize(distance(event.touches)/pinch);
+ },{passive:false});
+ viewport.addEventListener('touchend',()=>{pinch=null;});
+ dialog.addEventListener('close',()=>{
+  dialog.classList.remove('screen-inspection');
+  viewport.style.removeProperty('cursor');
+  image.style.removeProperty('width');
+ });
+ buttons.forEach(button=>{
+  const preview=button.parentElement.querySelector('img');
+  button.onclick=()=>{
+   screens=JSON.parse(button.dataset.expandScreen);
+   dialog.classList.add('screen-inspection');
+   select(screens.length-1,button);
+  };
+  preview.addEventListener('click',()=>{if(narrow.matches)button.click();});
  });
 }

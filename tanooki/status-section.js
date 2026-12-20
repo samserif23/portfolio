@@ -17,10 +17,11 @@ export function StatusSection(){
  ${ElevatedStatusViewer({modifier:'review-linear'})}
  <p class="type-caption">Illustrative comparisons</p>
 
+ <div class="status-solution">
  <div class="status-editorial status-audit"><div><h3 class="type-h3">The issue went beyond color.</h3><p>I decided to audit these patterns and look for a more consistent approach. The interface wasn’t clearly distinguishing what an item was, what state it was in, and whether it needed attention.</p><p>Working with the PM, I developed a three-level hierarchy that separated primary entities, operational items, and supporting metadata through badge shapes and treatments. We also gave terminal states lighter colors, since they tended to remain visible long after requiring attention. This gave active and attention-relevant states greater visual prominence in the design.</p><p class="status-outcome-callout">The revised conventions were implemented across Brightlines and reused in subsequent design work, giving the team a shared approach to communicating status and hierarchy.</p></div></div>
  <div class="status-hierarchy">${cards.map(([level,title,description,badges])=>`<article class="status-hierarchy-card"><p class="type-eyebrow">${level}</p><h4 class="type-h4">${title}</h4><p class="type-caption">${description}</p><div class="status-badge-samples">${badges}</div></article>`).join('')}</div>
  <div class="status-lifecycle"><p class="type-caption">Report task statuses</p><div class="status-lifecycle-groups"><div class="status-active-group"><div class="status-state-path">${[['Unstarted','gray'],['Generating','purple'],['In Progress','blue'],['Awaiting QA','yellow'],['Rework Requested','yellow'],['Stuck','red']].map(([l,c])=>badge(l,c)).join('<span class="status-arrow" aria-hidden="true">⟶</span>')}</div><div class="status-bracket"><span class="type-eyebrow">Active</span><p class="type-caption">Strong colors · still needs someone</p></div></div><div class="status-terminal-group"><div class="status-state-path">${badge('Complete','greenLight')}<span class="status-arrow" aria-hidden="true">⟶</span>${badge('Not Applicable','grayLight')}</div><div class="status-bracket"><span class="type-eyebrow">Terminal</span><p class="type-caption">Light colors · done, but stays visible</p></div></div></div></div>
-
+ </div>
  </section>`;
 }
 export function initializeStatusComparison(){

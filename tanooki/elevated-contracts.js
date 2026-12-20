@@ -1,9 +1,9 @@
 import {initializeSegmentedTabs} from '../shared/responsive-viewers.js?v=tanooki1';
 import {prototypeLink} from './onboarding-viewer.js?v=linear5';
 const versions=[
- {id:'original',title:'Original',screens:[['Collapsed contract listing',['Contracts expand within the list, with actions situated below','This layout made content harder to navigate'],'contracts-v3-01.png','contracts'],['Expanded contract details',['Long sequence of nested actions','Separate panel for actions and signatories'],'contracts-v3-02.png','contracts']]},
- {id:'exploration',title:'Exploration',screens:[['Contracts listing',['Simplified page design','Each agreement now opens on a dedicated page'],'contracts-v3-05.png','contracts'],['Contract detail workspace',['Cleaner design for contract details, but actions feel disconnected'],'contracts-v3-06.png','contracts/client-agreement-2026']]},
- {id:'updated',title:'Updated',screens:[['Contracts listing',['Simplified page design','Each agreement now opens on a dedicated page'],'contracts-updated-v2-list.png','contracts'],['Contract detail workspace',['Clearer grouping of information','Contract-specific actions sit alongside the agreement summary, making it clearer which document they apply to.'],'contracts-updated-v2-detail.png','contracts/client-agreement-2026']]}
+ {id:'original',title:'Original',screens:[['Collapsed contract listing',['Contracts expand within the list, with actions situated below','This layout made content harder to navigate'],'contracts-v3-01.png','contracts'],['Expanded contract details',['Long sequence of nested actions','Separate panel for actions and signatories'],'contracts-v3-02.png','contracts','contracts-original-detail-mobile@2x.png']]},
+ {id:'exploration',title:'Exploration',screens:[['Contracts listing',['Simplified page design','Each agreement now opens on a dedicated page'],'contracts-v3-05.png','contracts'],['Contract detail workspace',['Cleaner design for contract details, but actions feel disconnected'],'contracts-v3-06.png','contracts/client-agreement-2026','contracts-exploration-detail-mobile@2x.png']]},
+ {id:'updated',title:'Updated',screens:[['Contracts listing',['Simplified page design','Each agreement now opens on a dedicated page'],'contracts-updated-v2-list.png','contracts'],['Contract detail workspace',['Clearer grouping of information','Contract-specific actions sit alongside the agreement summary, making it clearer which document they apply to.'],'contracts-updated-v2-detail.png','contracts/client-agreement-2026','contracts-updated-detail-mobile@2x.png']]}
 ];
 const points=items=>items.map(item=>`<li>${item}</li>`).join('');
 const arrow=(direction)=>`<button type="button" data-contract-step="${direction}" aria-label="${direction<0?'Previous':'Next'} screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${direction<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6'}"/></svg></button>`;
@@ -14,18 +14,37 @@ export function ElevatedContracts({id='brightlines-contracts-elevated',idPrefix=
 }
 // equalize holds every tab and screen at the height of the tallest caption, so the block never jumps.
 export function initializeElevatedContracts(exhibit=document.querySelector('#brightlines-contracts-elevated'),{idPrefix='',defaultIndex=1,equalize=false}={}){
+ const inspect=exhibit.id==='brightlines-contracts-elevated';
+ const mobile=inspect?matchMedia('(width < 640px)'):{matches:false};
+ const asset=file=>`../assets/brightlines/contracts/${file}`;
  const selectScreens=versions.map(v=>{
   const panel=exhibit.querySelector(`#${idPrefix}contract-panel-${v.id}`);let current=0;
+  const image=panel.querySelector('img');
+  if(inspect){
+   const expand=document.createElement('button');
+   expand.type='button';
+   expand.className='contract-expand type-caption';
+   expand.dataset.expandScreen=JSON.stringify(v.screens.map(([name,,file])=>({
+    src:asset(file),alt:`${v.title}: ${name}`
+   })));
+   expand.setAttribute('aria-label',`Expand screen — ${v.title}: ${v.screens[1][0]}`);
+   expand.textContent='Expand screen ↗';
+   panel.querySelector('.review-browser').append(expand);
+  }
+  // Keep desktop navigation independent of the mobile detail preview.
   const select=index=>{
-   current=Math.max(0,Math.min(v.screens.length-1,index));const [name,description,file,path]=v.screens[current];
+   current=Math.max(0,Math.min(v.screens.length-1,index));
+   const [name,description,file,path,crop]=v.screens[mobile.matches?1:current];
    panel.querySelector('[data-screen-name]').textContent=name;
    panel.querySelector('[data-screen-description]').innerHTML=points(description);
    panel.querySelector('[data-screen-count]').textContent=`Screen ${current+1} / ${v.screens.length}`;
    panel.querySelector('[data-screen-path]').textContent=`brightlines.com/${path}`;
-   const image=panel.querySelector('img');image.src=`../assets/brightlines/contracts/${file}`;image.alt=`${v.title}: ${name}`;
+   image.src=asset(mobile.matches?crop:file);
+   image.alt=`${v.title}: ${name}`;
    panel.querySelector('.review-browser-viewport').scrollTop=0;
    panel.querySelectorAll('[data-contract-step]').forEach(button=>{button.disabled=Number(button.dataset.contractStep)<0?current===0:current===v.screens.length-1;button.setAttribute('aria-disabled',String(button.disabled));});
   };
+  if(inspect)mobile.addEventListener('change',()=>select(current));
   panel.querySelectorAll('[data-contract-step]').forEach(button=>button.addEventListener('click',()=>select(current+Number(button.dataset.contractStep))));select(0);return select;
  });
  initializeSegmentedTabs(exhibit.querySelector('[role=tablist]'),index=>selectScreens[index](0)).select(defaultIndex);

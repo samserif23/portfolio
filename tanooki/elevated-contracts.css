@@ -103,3 +103,17 @@
  .review-linear .review-container{order:1}
  .review-linear .linear-prototype-link{order:2;align-self:flex-end;margin-top:12px}
 }
+
+.contract-expand{display:none}
+@media (width < 640px){
+ #brightlines-contracts-elevated .review-browser{aspect-ratio:auto;width:100%}
+ #brightlines-contracts-elevated .review-browser-viewport{flex:none}
+ #brightlines-contracts-elevated .review-caption-bottom,
+ #brightlines-contracts-elevated .review-browser-bar{display:none}
+ #brightlines-contracts-elevated .review-browser-viewport img{margin-top:0;cursor:zoom-in}
+ .contract-expand{
+  display:block;min-height:44px;border:0;border-top:1px solid #E2E0DB;
+  background:white;color:#353330;font-weight:600;cursor:zoom-in
+ }
+ .contract-expand:focus-visible{outline-offset:-4px}
+}
