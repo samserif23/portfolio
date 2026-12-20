@@ -120,3 +120,7 @@ html[data-case-study="titan"] .titan-before-after>div:last-child{flex:2060 1 34p
  html[data-case-study="titan"] .titan-linear .tab-overflow{position:relative;z-index:1;margin:0 var(--linear-inset) -1px!important;max-width:calc(100% - 2 * var(--linear-inset));align-self:flex-start}
  html[data-case-study="titan"] .titan-linear-panels{border-radius:12px}
 }
+
+/* At a glance: full-width headline with the metadata grid beneath, as in USDR and Tanooki. */
+html[data-case-study="titan"] #at-a-glance .v3-overview{grid-template-columns:minmax(0,1fr)}
+html[data-case-study="titan"] #at-a-glance .v3-overview>*{grid-column:1 / -1;max-width:none}
