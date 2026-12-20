@@ -3,7 +3,7 @@ import {ContactFooter, initializePatternReveal} from '../shared/case-study-block
 const ph = (t) => `<span class="copy-placeholder">${t}</span>`;
 const entries = [
   {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', mark:'#E8DFC9', title:'Bringing clarity to products as they take shape and grow.',
-   desc:'Shaped user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
+   desc:'Led user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
    proof:['4 products','inception to design-ready'], href:'../tanooki/', thumb:['#C23D1E','#FAF5EE','#2A1A14']},
   {year:'2024', org:'US Digital Response', role:'Product Designer', mark:'#111111', title:'From finding grants to finding partners.',
    desc:'Designed collaboration features and refined UX strategy for a grant platform serving 530+ state and local governments.',
