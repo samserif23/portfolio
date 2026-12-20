@@ -9,7 +9,7 @@ import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?
 import {FeedComparison,FeedLayout,DesktopContractViewer} from '../shared-viewers.js?v=fond1';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',
- supporting: 'At Tanooki Labs, I shaped user experiences and visual direction across consumer apps and enterprise software. My work helped bring three new products through development and introduced new client-facing features to an established platform.',
+ supporting: 'At Tanooki Labs, I led user experience and visual direction across consumer apps and enterprise software. My work helped bring three new products through development and introduced new client-facing features to an established platform.',
  summary: 'Tanooki Labs is a design and development studio that helps companies build and launch digital products. As a senior product designer, I worked with product managers and engineers to turn evolving requirements into coherent product experiences, ranging from consumer mobile apps to complex enterprise platforms.',
  overview: 'Tanooki Labs is a design and development studio that helps companies build and launch digital products. As a senior product designer, I worked alongside product managers and engineers on projects ranging from consumer mobile apps to complex enterprise platforms.',
  context: 'Working from early requirements and wireframes, I helped shape navigation, refine user flows, and build consistent, polished interfaces. Much of my work involved making sense of evolving requirements, exploring design alternatives, and turning rough concepts into designs ready for development.',
