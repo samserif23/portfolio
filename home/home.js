@@ -4,16 +4,16 @@ const ph = (t) => `<span class="copy-placeholder">${t}</span>`;
 const entries = [
   {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', mark:'#E8DFC9', title:'Bringing clarity to products as they take shape and grow.',
    desc:'Led user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
-   proof:['4 products','inception to design-ready'], href:'../tanooki/', thumb:['#C23D1E','#FAF5EE','#2A1A14']},
+   href:'../tanooki/', thumb:['#C23D1E','#FAF5EE','#2A1A14']},
   {year:'2024', org:'US Digital Response', role:'Product Designer', mark:'#111111', title:'From finding grants to finding partners.',
    desc:'Designed collaboration features and refined UX strategy for a grant platform serving 530+ state and local governments.',
-   proof:['3x','grant detail page views in six weeks'], href:'../usdr/', thumb:['#13294B','#FFFFFF','#2F5BEA']},
+   href:'../usdr/', thumb:['#13294B','#FFFFFF','#2F5BEA']},
   {year:'2019', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:ph('[Case study title in impact speech]'),
    desc:ph('[Two lines about what you did here, who it was for and the impact it had.]'),
-   proof:['46%','rise in daily searches after the search redesign'], href:'../titan/', thumb:['#C7C0E6','#FFFFFF','#1F1A3A']},
+   href:'../titan/', thumb:['#C7C0E6','#FFFFFF','#1F1A3A']},
   {year:'2016–2018', org:'Motivate', role:'UX Designer', mark:'#E8501F', title:'',
    desc:'Design work for clients including Mediacom and Ad Council. ' + ph('[Add what you did and the impact.]'),
-   proof:[ph('[Metric]'),ph('[proof point]')], more:{label:'More visual work in the Index', href:'#'}}
+   more:{label:'More visual work in the Index', href:'#'}}
 ];
 const education = [
   {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid work on Phoenix Magazine and ASAP journals']},
@@ -27,7 +27,7 @@ const entry = (e) => `<li class="home-entry">
 <div class="home-org"><span class="mark" aria-hidden="true" style="background:${e.mark}"></span><span class="name">${e.org}</span><span class="role">· ${e.role}</span></div>
 ${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</a>` : e.title}</h3>` : ''}
 <p class="home-desc">${e.desc}</p>
-<div class="home-proof-row"><span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>${e.href ? `<a class="home-case" href="${e.href}">READ CASE STUDY →</a>` : ''}</div>
+${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">READ CASE STUDY →</a>` : ''}</div>` : ''}
 ${e.more ? `<a class="home-more" href="${e.more.href}">${e.more.label} <span aria-hidden="true">→</span></a>` : ''}
 </div>
 <div class="home-thumb-cell">${e.thumb ? `<a class="home-thumb" href="${e.href}" aria-label="${e.org} case study" style="background:${e.thumb[0]}"><i class="a" aria-hidden="true" style="background:${e.thumb[1]}"></i><i class="b" aria-hidden="true" style="background:${e.thumb[2]}"></i></a>` : ''}</div>
