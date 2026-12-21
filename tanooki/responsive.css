@@ -294,15 +294,15 @@
 }
 
 @media(min-width:640px) and (max-width:1023.98px){
- .tanooki-responsive #feed .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding-right:0;overflow:visible;scroll-snap-type:none}
- .tanooki-responsive #feed .feed-format-grid+.phone-row-status,.tanooki-responsive .brightlines-mobile-gallery+.phone-row-status{display:none}
+ .tanooki-responsive :is(#feed,#find) .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding-right:0;overflow:visible;scroll-snap-type:none}
+ .tanooki-responsive :is(#feed,#find) .feed-format-grid+.phone-row-status,.tanooki-responsive .brightlines-mobile-gallery+.phone-row-status{display:none}
 }
 
 /* Keep the original phone stack beneath the fixed navigation. */
 .tanooki-responsive .flow-stage{isolation:isolate}
 
 @media(max-width:639.98px){
- .tanooki-responsive #feed .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{padding-right:0}
+ .tanooki-responsive :is(#feed,#find) .feed-format-grid.phone-row,.tanooki-responsive .brightlines-mobile-gallery.phone-row{padding-right:0}
 }
 
 @media(max-width:1023.98px){.tanooki-responsive #find .find-search-intro>#find-title{max-width:none}}
@@ -310,3 +310,24 @@
 
 /* End onboarding sequences at the final phone, without trailing empty slides. */
 
+
+.tanooki-responsive .outcomes{min-width:0;padding-bottom:calc(var(--chapter-space)*2)}
+.tanooki-responsive .outcomes p{margin:0}
+@media(min-width:1024px){
+ .tanooki-responsive .outcomes{margin-left:calc((100% + 24px)*5/12)}
+}
+.tanooki-responsive .outcomes table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:20px;text-align:left;overflow-wrap:anywhere}
+.tanooki-responsive .outcomes :is(th,td){padding:12px 0;border-bottom:1px solid rgba(43,42,40,.18);vertical-align:top;text-align:left}
+.tanooki-responsive .outcomes th:first-child{width:max(38%,124px);padding-right:12px}
+.tanooki-responsive .outcomes th{font-weight:600}
+
+/* Temporary copy review */
+.tanooki-responsive .copy-review-new{color:#1d4ed8}
+
+/* Match the visible phone width in the Feed gallery. */
+.search-gallery.phone-row{margin-top:-24px}
+.search-gallery.phone-row img{width:93.1914894%;margin-inline:auto}
+@media(max-width:600px){.search-gallery.phone-row img{width:74.5531915%}}
+
+.tanooki-responsive #find .find-search-closing.find-search-tension,
+.tanooki-responsive #find .find-search-closing .search-recommendation:first-child{margin-top:0}

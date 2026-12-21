@@ -141,10 +141,10 @@ function setupBadges(){
 }
 
 function setupPhoneRows(){
- document.querySelectorAll('.feed-format-grid').forEach((track,i)=>{
-  track.classList.add('phone-row');track.setAttribute('aria-label',i?'Mobile contract screens':'Feed formats');
+ document.querySelectorAll('.feed-format-grid').forEach(track=>{
+  track.classList.add('phone-row');if(!track.hasAttribute('aria-label'))track.setAttribute('aria-label','Feed formats');
   const status=document.createElement('div');status.className='rv-status phone-row-status';status.innerHTML='<div class="rv-dots"></div><span class="type-caption" aria-live="polite"></span>';track.after(status);
-  if(i)track.querySelectorAll('figure').forEach(figure=>{const caption=document.createElement('figcaption');caption.className='type-caption';caption.textContent=figure.querySelector('img').alt.replace(/^Brightlines mobile — /,'').replace(/^./,letter=>letter.toUpperCase());figure.append(caption);});
+  if(track.matches('.brightlines-mobile-gallery'))track.querySelectorAll('figure').forEach(figure=>{const caption=document.createElement('figcaption');caption.className='type-caption';caption.textContent=figure.querySelector('img').alt.replace(/^Brightlines mobile — /,'').replace(/^./,letter=>letter.toUpperCase());figure.append(caption);});
   initializeCarousel(track,{counter:status.querySelector('span'),dots:status.querySelector('.rv-dots'),endAtLast:true});
   // Desktop scroll lag and tablet 2×2 offset (tanooki/feed-formats-motion.css).
   track.classList.add('has-offset');initializeScrollLag(track,{maxLag:160,minWidth:1024});
