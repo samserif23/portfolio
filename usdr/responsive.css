@@ -56,7 +56,8 @@
  .usdr-responsive .project-index,.usdr-responsive .hero-scroll{display:none}
  .usdr-responsive .usdr-component-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .usdr-responsive .strategy-northstar-grid{grid-template-columns:1fr}
- .usdr-responsive .strategy-transition,.usdr-responsive .strategy-outcomes-closing{display:block;max-width:640px}
+ .usdr-responsive .strategy-transition{display:flex;flex-direction:column;gap:24px;max-width:640px}
+ .usdr-responsive .strategy-outcomes-closing{display:block;max-width:640px}
  .usdr-responsive .usdr-preview-intro{display:block;max-width:640px}
 }
 @media(max-width:639.98px){
@@ -110,7 +111,8 @@
 .usdr-responsive{--hero-mockup-overlap:clamp(100px,18vw,250px)}
 .usdr-responsive .hero{padding-bottom:calc(var(--hero-mockup-overlap) + 48px);z-index:auto;isolation:auto}
 .usdr-responsive .hero::before{z-index:0}
-.usdr-responsive .hero>.container{position:relative;z-index:1}
+/* Keep the fixed header above the gallery without trapping it in a stacking context. */
+.usdr-responsive .hero>.container{position:relative;z-index:auto}
 .usdr-responsive .usdr-hero-preview{position:relative;margin-top:calc(-1 * var(--hero-mockup-overlap))}
 .usdr-hero-preview .usdr-preview-composition{display:block;width:calc((100% - 24px) * 5 / 6);margin-inline:auto;padding-bottom:32px}
 .usdr-hero-preview .usdr-preview-devices{display:block;width:90%;height:auto;border-radius:0;border:0;background:transparent;box-shadow:none;padding:0}

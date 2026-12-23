@@ -1,5 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=mobile-phones3';
-import {replaceGrantViewer} from './grant-viewer.js?v=research-linear1';
+import {replaceGrantViewer} from './grant-viewer.js?v=copy1';
 import {initializeResponsiveViewers} from '../shared/responsive-viewers.js?v=tab-overflow1';
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 function viewer(id,label,items,{phones=false,cardsOnly=false}={}){

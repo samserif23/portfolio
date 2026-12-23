@@ -98,7 +98,9 @@
 .usdr-preview-devices{display:block;width:100%;height:auto}
 @media(max-width:800px){.usdr-collaboration-preview{padding-block:64px}.usdr-preview-intro{margin-bottom:40px}.usdr-preview-intro h2,.usdr-preview-intro p{grid-column:1 / -1}}
 
-.usdr-discovery-image{display:block;width:100%;height:auto;margin-block:40px 64px}
+.usdr-discovery-image{display:block;width:100%;height:auto;margin:0}
+#rethinking-grant-discovery .dish-opening:first-child p:last-child{margin-bottom:0}
+#rethinking-grant-discovery .dish-opening:last-child p:first-child{margin-top:0}
 
 /* Full-width interactive network prototype. */
 #profile-pages .usdr-network-viewer{width:100%;margin:0}
@@ -228,3 +230,24 @@
  .strategy-row{gap:8px}
  .strategy-principle h3{font-size:22px}
 }
+
+/* Nevada partner evidence and further reading */
+.analytics-source{margin:16px 0 0}
+.nevada-feedback,.usdr-sources a{border:1px solid var(--project-rule);border-radius:14px;padding:clamp(20px,3vw,40px)}
+.nevada-feedback{margin:48px 0 24px;background:var(--dish-paper)}
+.nevada-feedback blockquote,.nevada-feedback p,.nevada-counts dd{margin:0}
+.nevada-feedback figcaption{margin-top:12px}
+.nevada-counts,.usdr-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:20px}
+.nevada-counts{margin:28px 0;padding-top:24px;border-top:1px solid var(--project-rule)}
+.nevada-feedback .nevada-counts>div{display:flex;flex-direction:column-reverse;gap:6px;border:0;padding:0}
+.usdr-sources a{display:flex;flex-direction:column;gap:8px;padding:22px;text-decoration:none}
+.usdr-sources a:hover,.usdr-sources a:focus-visible{border-color:currentColor}
+.usdr-sources a span:last-child{margin-top:auto;padding-top:12px}
+.usdr-sources a span:last-child,.nevada-feedback a{text-decoration:underline;text-underline-offset:3px}
+.usdr-sources a,.nevada-feedback a{color:inherit}
+
+#app .hero{--cream:#fff}
+#app .hero :is(h1,.hero-support,.project-label,.hero-engagement p){color:#fff!important}
+
+/* Temporary copy review for remaining sections. */
+#app .usdr-copy-review,#app .usdr-copy-review *{color:#2464ad}
