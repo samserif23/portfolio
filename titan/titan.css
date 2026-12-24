@@ -1,5 +1,5 @@
 html[data-case-study="titan"] {
- --red:#111111;--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-accent:#111111;--project-rule:#D4D4D4;
+ --red:#1C2733;--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-accent:#111111;--project-rule:#D4D4D4;
 }
 html[data-case-study="titan"] .copy-placeholder{color:var(--muted);font-style:italic}
 html[data-case-study="titan"] .hero .copy-placeholder{color:#BDBDBD}
@@ -16,14 +16,127 @@ html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:calc(48px + 
 html[data-case-study="titan"] .hero-gallery-desktop{border-color:#D4D4D4;box-shadow:0 16px 48px #0002}
 html[data-case-study="titan"] .hero-gallery-bar{background:#F5F5F5;border-color:#D4D4D4}
 html[data-case-study="titan"] .hero-gallery-bar i{background:#D4D4D4}
-html[data-case-study="titan"] .titan-hero-canvas{aspect-ratio:16/9;background:#EBEBEB;color:#5C5C5C;display:grid;place-items:center;text-align:center;padding:16px}
 html[data-case-study="titan"] .settings-panel{color:var(--ink);border-color:var(--project-rule)}
 html[data-case-study="titan"] .settings-panel .setting-toggle:hover{background:var(--subtle)}
 @media(max-width:639.98px){
  html[data-case-study="titan"] .hero-gallery-inner{display:block}
  html[data-case-study="titan"] .hero-gallery-desktop{height:auto}
- html[data-case-study="titan"] .titan-hero-canvas{aspect-ratio:16/10}
+ html[data-case-study="titan"] .titan-hero-image .hero-gallery-desktop>img{height:auto;aspect-ratio:16/10}
  html[data-case-study="titan"] .hero .site-header nav{display:flex;gap:12px}
 }
 
 html[data-case-study="titan"] .contact-footer{background:#111111;color:#FFFFFF}
+
+/* ---------- Titan V3 build: shared layout (split, figures, bands) ---------- */
+html[data-case-study="titan"] .titan-hero-image .hero-gallery-desktop>img{height:auto;object-fit:cover;object-position:top}
+html[data-case-study="titan"] .titan-band{padding:96px 0;scroll-margin-top:88px}
+html[data-case-study="titan"] .titan-bg-fafafa{background:#FAFAFA}
+html[data-case-study="titan"] .titan-bg-ffffff{background:#FFFFFF}
+html[data-case-study="titan"] .titan-bg-000000{background:#000000}
+/* Split: label left (columns 1–5), copy right (columns 6–12), as USDR's .v3-editorial. One column below 1024. */
+html[data-case-study="titan"] .titan-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+html[data-case-study="titan"] .titan-split-label{grid-column:1 / 6;min-width:0}
+html[data-case-study="titan"] .titan-split-body{grid-column:6 / -1;min-width:0}
+html[data-case-study="titan"] .titan-split-label>h2{margin:0;max-width:none}
+html[data-case-study="titan"] .titan-split-body>h3{margin:0 0 24px;max-width:none}
+html[data-case-study="titan"] .titan-split-body p{margin:0;max-width:780px}
+html[data-case-study="titan"] .titan-split-body p+p{margin-top:24px}
+html[data-case-study="titan"] .titan-subsection{margin-top:96px}
+/* Figures: white frame, caption below. */
+html[data-case-study="titan"] .titan-figure{margin:48px 0 0}
+html[data-case-study="titan"] .titan-figure-ten{width:calc((100% - 264px) * 10 / 12 + 216px)}
+html[data-case-study="titan"] .titan-frame{background:#FFFFFF;padding:16px;border:1px solid #D4D4D4;border-radius:16px}
+html[data-case-study="titan"] .titan-frame img{display:block;width:100%;height:auto}
+html[data-case-study="titan"] .titan-figure figcaption{margin:16px 0 0;padding:0;color:var(--muted);max-width:780px}
+html[data-case-study="titan"] .titan-frame-label{margin:0 0 12px;color:var(--muted)}
+/* Caption left, image right (section 4). */
+html[data-case-study="titan"] .titan-figure-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+html[data-case-study="titan"] .titan-figure-split figcaption{grid-column:1 / 6;grid-row:1;align-self:end;margin:0}
+html[data-case-study="titan"] .titan-figure-split .titan-frame{grid-column:6 / -1;grid-row:1}
+/* Pain points: three columns, top rule. */
+html[data-case-study="titan"] .titan-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+html[data-case-study="titan"] .titan-points article{border-top:1px solid #D4D4D4;padding-top:24px}
+html[data-case-study="titan"] .titan-points h3{margin:0 0 12px;max-width:none}
+html[data-case-study="titan"] .titan-points p{margin:0;color:var(--muted)}
+/* Flyout iterations: one row, 2×2 below 1024. */
+html[data-case-study="titan"] .titan-flyouts{margin-top:64px}
+html[data-case-study="titan"] .titan-flyout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+/* Outcome band: black, light text. */
+html[data-case-study="titan"] .titan-dark{color:#FFFFFF}
+html[data-case-study="titan"] .titan-dark .type-eyebrow{margin:0 0 16px;color:#BDBDBD}
+html[data-case-study="titan"] .titan-dark .copy-placeholder{color:#BDBDBD}
+html[data-case-study="titan"] .titan-dark .titan-split-body>h3{margin:0 0 16px}
+html[data-case-study="titan"] .titan-metric{margin:0;font-family:var(--font-editorial);font-size:var(--type-display-size);line-height:var(--type-display-leading);font-weight:var(--type-display-weight);letter-spacing:var(--tracking-editorial)}
+html[data-case-study="titan"] .titan-metric-note{margin:16px 0 0;max-width:400px}
+
+/* ---------- Linear tabs: Titan copy of .usdr-linear / .review-linear, neutral accent ---------- */
+html[data-case-study="titan"] .titan-linear{--linear-pad-block:32px;--linear-pad-inline:48px;--linear-inset:calc(var(--linear-pad-inline) + 1px);--linear-canvas:#FFFFFF;margin-top:48px}
+html[data-case-study="titan"] .titan-linear-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding:0 var(--linear-inset);margin-bottom:-1px;position:relative;z-index:1}
+html[data-case-study="titan"] .titan-linear-tabs{display:flex;flex-wrap:nowrap;gap:0;padding:0;margin:0;background:none;width:auto;max-width:100%;overflow-x:auto}
+html[data-case-study="titan"] .titan-linear [role=tab]{display:flex;align-items:center;flex:none;min-height:48px;padding:0 16px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#5C5C5C;font:500 17px/1.55 var(--font-sans);white-space:nowrap;box-shadow:none;cursor:pointer}
+html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=false]:hover{background:rgba(17,17,17,.03)}
+html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=true]{background:rgba(17,17,17,.05);border-bottom-color:#111111;color:#111111;font-weight:600}
+html[data-case-study="titan"] .titan-linear [role=tab]:focus-visible{outline:2px solid #111111;outline-offset:-3px}
+html[data-case-study="titan"] .titan-linear .tab-overflow::before{background:linear-gradient(to right,var(--linear-canvas),transparent)}
+html[data-case-study="titan"] .titan-linear .tab-overflow::after{background:linear-gradient(to left,var(--linear-canvas),transparent)}
+/* On a white section the container is #FAFAFA instead of 30% white. Panels share one cell so the tallest sets the height. */
+html[data-case-study="titan"] .titan-linear-panels{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;padding:var(--linear-pad-block) var(--linear-pad-inline);background-color:#FAFAFA;border:1px solid #DEDEDE;border-radius:16px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html[data-case-study="titan"] .titan-linear-panel{grid-area:1 / 1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;align-content:start;min-width:0}
+html[data-case-study="titan"] .titan-linear-panel[hidden]{display:grid;visibility:hidden;pointer-events:none}
+html[data-case-study="titan"] .titan-linear-panel:focus-visible{outline:2px solid #111111;outline-offset:4px;border-radius:4px}
+html[data-case-study="titan"] .titan-linear-copy p{margin:0;font:400 17px/1.55 var(--font-sans);color:#2B2A28}
+html[data-case-study="titan"] .titan-linear-copy strong{font-weight:600}
+html[data-case-study="titan"] .titan-linear-media{min-width:0}
+/* Grow in proportion to each image's width at equal height; the 34px basis is the frame's padding and border, so both images render at the same height. */
+html[data-case-study="titan"] .titan-before-after{display:flex;gap:16px;align-items:flex-start}
+html[data-case-study="titan"] .titan-before-after>div{min-width:0}
+html[data-case-study="titan"] .titan-before-after>div:first-child{flex:1008 1 34px}
+html[data-case-study="titan"] .titan-before-after>div:last-child{flex:2060 1 34px}
+
+@media(max-width:1023.98px){
+ html[data-case-study="titan"] .titan-band{padding:72px 0}
+ html[data-case-study="titan"] .titan-subsection{margin-top:72px}
+ html[data-case-study="titan"] .titan-split{grid-template-columns:minmax(0,1fr);row-gap:24px}
+ html[data-case-study="titan"] .titan-split-label,html[data-case-study="titan"] .titan-split-body{grid-column:1}
+ html[data-case-study="titan"] .titan-split-body p{max-width:640px}
+ html[data-case-study="titan"] .titan-figure-ten{width:100%}
+ html[data-case-study="titan"] .titan-figure-split{grid-template-columns:minmax(0,1fr)}
+ html[data-case-study="titan"] .titan-figure-split .titan-frame{grid-column:1;grid-row:1}
+ html[data-case-study="titan"] .titan-figure-split figcaption{grid-column:1;grid-row:2;margin-top:16px}
+ html[data-case-study="titan"] .titan-flyout-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-case-study="titan"] .titan-linear{--linear-pad-block:24px;--linear-pad-inline:24px}
+ html[data-case-study="titan"] .titan-linear-panel{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media(max-width:639.98px){
+ html[data-case-study="titan"] .titan-band{padding:56px 0}
+ html[data-case-study="titan"] .titan-subsection{margin-top:56px}
+ html[data-case-study="titan"] .titan-figure{margin-top:32px}
+ html[data-case-study="titan"] .titan-points{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}
+ html[data-case-study="titan"] .titan-flyouts{margin-top:48px}
+ html[data-case-study="titan"] .titan-flyout-grid{gap:16px}
+ html[data-case-study="titan"] .titan-before-after{gap:8px}
+ html[data-case-study="titan"] .titan-linear{--linear-pad-block:20px;--linear-pad-inline:20px;display:flex;flex-direction:column}
+ html[data-case-study="titan"] .titan-linear-bar{display:contents}
+ html[data-case-study="titan"] .titan-linear .tab-overflow{position:relative;z-index:1;margin:0 var(--linear-inset) -1px!important;max-width:calc(100% - 2 * var(--linear-inset));align-self:flex-start}
+ html[data-case-study="titan"] .titan-linear-panels{border-radius:12px}
+}
+
+/* At a glance: full-width headline with the metadata grid beneath, as in USDR and Tanooki. */
+html[data-case-study="titan"] #at-a-glance .v3-overview{grid-template-columns:minmax(0,1fr)}
+html[data-case-study="titan"] #at-a-glance .v3-overview>*{grid-column:1 / -1;max-width:none}
+
+/* Hero: let the dashboard frame sit over the hero's bottom edge (as USDR and Tanooki do); the fixed nav keeps z-index 20. No scroll arrow. */
+html[data-case-study="titan"] .hero{z-index:auto;isolation:auto}
+html[data-case-study="titan"] .hero::before{z-index:0}
+html[data-case-study="titan"] .hero>.container{position:relative;z-index:2}
+html[data-case-study="titan"] .hero .hero-scroll{display:none}
+
+/* Diagrams sit directly on the section background. Sitemap: 10 of 12 columns, centred. */
+html[data-case-study="titan"] .titan-figure-ten-center{width:calc((100% - 264px) * 10 / 12 + 216px);margin-inline:auto}
+html[data-case-study="titan"] .titan-figure-plain>img{display:block;width:100%;height:auto}
+@media(max-width:1023.98px){html[data-case-study="titan"] .titan-figure-ten-center{width:100%}}
+/* Phones: the dashboard still overlaps the hero, as in USDR and Tanooki. */
+@media(max-width:639.98px){
+ html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:120px}
+ html[data-case-study="titan"] .titan-hero-image{margin-top:-100px;padding:0 20px}
+}

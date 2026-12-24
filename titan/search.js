@@ -1,0 +1,67 @@
+// Part 1: Search (sections 1–6 of the V3 design).
+import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=plain1';
+
+const ph=text=>`<span class="copy-placeholder">${text}</span>`;
+
+function SearchIntro(){
+ const problem=TitanSplit(
+  '<h2 id="search-title" class="type-display-h2">Search: Users were struggling with a central workflow.</h2>',
+  '<p>Users indicated the platform’s search functionality—a central set of features necessary to find database records, manage work, and produce reports—<strong>was overwhelming and confusing, leading to avoidance and frustration.</strong> Ensuring the search functionality is usable is essential to users’ work outputs.</p>'+
+  '<p>I conducted eight usability sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. In each session, I asked people to walk me through their usual searches and think aloud.</p>'
+ );
+ const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
+ const points=[
+  ['Too many choices for everyday searches','Individual contributors needed simple queries, but the number of available fields made it hard to get started.'],
+  ['Results were hard to verify.','Users couldn’t confidently check a search when the field they searched wasn’t visible in the results grid.'],
+  ['Understanding results required leaving them','Users had to open individual records to see more detail, interrupting their review of the results.']
+ ];
+ const findings=`<div class="titan-subsection">${TitanSplit('',
+  '<h3 class="type-h3">The problems showed up after users entered a query, too.</h3>'+
+  '<p>Across the eight sessions, I saw users struggle at three points: choosing search fields, checking whether results were relevant, and opening records to understand their details.</p>'+
+  '<p>Those findings shaped three changes I worked on with product and engineering. We reduced the fields shown at first, made searched values easier to verify in the results, and added record previews so users could review details without leaving the page.</p>'
+ )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotating discovered pain points and opportunities.',{frame:false})}<div class="titan-points">${points.map(([title,body])=>`<article><h3 class="type-h4">${title}</h3><p>${body}</p></article>`).join('')}</div></div>`;
+ return TitanSection({id:'search',background:'fafafa',content:problem+sitemap+findings});
+}
+
+function FocusSearches(){
+ const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
+  {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle menu provides an option to expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
+  {title:'Before &amp; after',lead:'Before &amp; after.',body:'Updates to the search modal allow users to edit search queries, find search fields easily, and show/hide unselected field values.',media:`<div class="titan-before-after"><div>${TitanFrame('search/search-modal-before.png','Search modal before the redesign',{label:'Before'})}</div><div>${TitanFrame('search/search-modal-after.png','Search modal after the redesign',{label:'After'})}</div></div>`},
+  {title:'Filter modals',lead:'Filter modals.',body:'I created new filter modals as part of our expanding design library. Filters provide shortcuts to common search fields such as role, due date, and organization.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
+ ]});
+ return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
+  '<h3 id="search-focus-title" class="type-h3">Using research and usage data to focus everyday searches</h3>'+
+  '<p>I compared interview feedback with field-usage data to decide what users should see first.</p>'+
+  '<p>My recommendation was a shorter default list, keeping less common fields available via an expanded search.</p>'+
+  '<p>I also designed filter modals for common fields such as role, due date, and organization, as part of the design system.</p>'
+ )+tabs});
+}
+
+function VisibleValues(){
+ return TitanSection({id:'search-verify',background:'fafafa',content:TitanSplit('',
+  '<h3 id="search-verify-title" class="type-h3">Making searched values visible in the results</h3>'+
+  '<p>To address the difficulty verifying results, I used customizable columns to let users bring the searched field into the results grid and check returned records against it.</p>'
+ )+`<figure class="titan-figure titan-figure-split"><figcaption class="type-caption">Edit Grid Columns lets users add the searched field to the results grid and check returned records against it.</figcaption>${TitanFrame('search/search-edit-columns.png','Edit Grid Columns panel open over the search results')}</figure>`});
+}
+
+function ReviewingRecords(){
+ const flyouts=[['v1','V1','Flyout version 1'],['v2','V2','Flyout version 2'],['v3','V3','Flyout version 3'],['final','Final','Final flyout']];
+ return TitanSection({id:'search-preview',background:'ffffff',content:TitanSplit('',
+  '<h3 id="search-preview-title" class="type-h3">Reviewing records without leaving the results</h3>'+
+  '<p>Managers needed more than a list of results; they wanted to see each record’s status, next step, due date, and owner.</p>'+
+  '<p>Since opening a record took them away from search and required a lengthy load, I developed a preview that surfaced those details alongside the results.</p>'
+ )+TitanFigure('search/search-preview-panel.png','Record preview panel beside the search results','The preview panel with a sample notification and record workflow summary. Users can quickly navigate search results through the preview panel arrows.')+
+ `<figure class="titan-figure titan-figure-full titan-flyouts"><div class="titan-flyout-grid">${flyouts.map(([file,label,alt])=>`<div>${TitanFrame(`search/search-flyout-${file}.png`,alt,{label})}</div>`).join('')}</div><figcaption class="type-caption">Preview flyout iterations (V1 to final), refined through user feedback and weekly reviews with the product owner.</figcaption></figure>`});
+}
+
+function SearchOutcome(){
+ return TitanSection({id:'search-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
+  `<p class="type-eyebrow">Outcome</p><p class="titan-metric">${ph('[X%]')}</p><p class="titan-metric-note">${ph('[Metric description: what changed, and over what period]')}</p>`,
+  `<p class="type-eyebrow">Part 1 · Search</p><h3 id="search-outcome-title" class="type-h3">${ph('[Search outcome headline]')}</h3><p>${ph('[Two or three lines on the search results after release: what you measured, what moved, and what it meant for users.]')}</p>`,
+  'titan-outcome'
+ )});
+}
+
+export function SearchChapter(){
+ return SearchIntro()+FocusSearches()+VisibleValues()+ReviewingRecords()+SearchOutcome();
+}
