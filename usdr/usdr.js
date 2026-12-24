@@ -1,5 +1,5 @@
-import {grantCaptions} from './grant-viewer.js?v=copy1';
-import {initializeUSDRResponsive} from './responsive.js?v=copy1';
+import {grantCaptions} from './grant-viewer.js?v=grant-width1';
+import {initializeUSDRResponsive} from './responsive.js?v=dashboard1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
@@ -38,20 +38,20 @@ const chapters=[
   {
     "id": "profiles",
     "title": "Encouraging Connection Through a More Human Interface",
-    body:`<p><span class="usdr-copy-review">With collaboration now a focus of the Grant Finder, I revisited our existing avatar component to make people more visible and easier to contact.</span></p>
-<p><span class="usdr-copy-review">I explored how much information the avatar component needed to communicate. Adding email addresses made outreach easier, while people's roles helped establish relevance.</span></p>
-<p><span class="usdr-copy-review">But adding roles made the component four lines tall, leaving less room for dates and comments. I moved the extra information into a hover panel to keep the component compact.</span></p><p><em>[COMPACT IMAGE SEQUENCE: Existing four component states. These can share one row or comparison treatment rather than becoming four large displays.]</em></p><p><em>Proposed captions:</em></p><ul><li><strong>V0 — Initials:</strong> Limited information about the person expressing interest.</li><li><strong>V1 — Email addresses:</strong> Contact information available for outreach.</li><li><strong>V2 — Roles inline:</strong> More context, with a larger component footprint.</li><li><strong>V3 — Photos + hover details:</strong> Additional context available while keeping the default component compact.</li></ul>`
+    body:`<p>A tool alone doesn’t create collaboration—people do. But our platform still felt impersonal. The next step was to make it more human and inviting.</p>
+<p>I explored how much information the avatar component needed to communicate. Adding email addresses made outreach easier, while people's roles helped establish relevance.</p>
+<p>Even though adding profile photos increased onboarding complexity, the benefit was clear: familiarity drives trust. With this final iteration, our platform no longer felt like a faceless database—it became a space where real people connect.</p><p><em>[COMPACT IMAGE SEQUENCE: Existing four component states. These can share one row or comparison treatment rather than becoming four large displays.]</em></p><p><em>Proposed captions:</em></p><ul><li><strong>V0 — Initials:</strong> Limited information about the person expressing interest.</li><li><strong>V1 — Email addresses:</strong> Contact information available for outreach.</li><li><strong>V2 — Roles inline:</strong> More context, with a larger component footprint.</li><li><strong>V3 — Photos + hover details:</strong> Additional context available while keeping the default component compact.</li></ul>`
   },
 {
   "id": "profile-pages",
   "title": "Making People and Network Activity Visible",
-  body:`<p><span class="usdr-copy-review">Knowing who was interested in a grant was only part of the challenge. Applicants also needed to establish whether someone would be a suitable partner.</span></p>
-<p><span class="usdr-copy-review">I designed individual and team profiles that surfaced people's roles, contact information, team focus, and the grants they had previously worked on or won. People and Team Directories gave applicants a way to explore their wider network beyond individual grant opportunities.</span></p>
-<p><span class="usdr-copy-review">For coordinators, we also introduced a dashboard that made network activity visible, helping them identify where to facilitate collaboration.</span></p>`
+  body:`<p>Knowing who was interested in a grant was only part of the challenge. Applicants also needed to establish whether someone would be a suitable partner.</p>
+<p>I designed individual and team profiles that surfaced people's roles, contact information, team focus, and the grants they had previously worked on or won. People and Team Directories gave applicants a way to explore their wider network beyond individual grant opportunities.</p>
+<p>For coordinators, we also introduced a dashboard that made network activity visible, helping them identify where to facilitate collaboration.</p>`
 }
 ]},
  {id:'outcomes',title:'Early signs of engagement'},
- {id:'reflections',title:'Reflections',reflections:[["Finding direction in ambiguity", "This project showed me how much of design involves setting direction before exploring solutions. In ambiguous situations, I now ask more questions at the outset. That can initially make the problem feel more complex, but it helps establish a throughline for the work. I’ve carried this into tickets and request documents, treating them as part of the design work: a place to clarify the problem, questions, and direction before moving into screens."], ["Making design intent easier to implement", `<span class="usdr-copy-review">During handoff, I assumed the engineers were familiar with Figma's Dev Mode. When they struggled with the first implementation pass, I walked them through how to access specifications directly in the design file.</span></p><p><span class="usdr-copy-review">It taught me to be more deliberate about communicating design intent through demos, documentation, and walkthroughs, rather than assuming the file contained everything the team needed.</span>`]]},
+ {id:'reflections',title:'Reflections',reflections:[["Finding direction in ambiguity", "This project showed me how much of design involves setting direction before exploring solutions. In ambiguous situations, I now ask more questions at the outset. That can initially make the problem feel more complex, but it helps establish a throughline for the work. I’ve carried this into tickets and request documents, treating them as part of the design work: a place to clarify the problem, questions, and direction before moving into screens."], ["Making design intent easier to implement", `During handoff, I assumed the engineers were familiar with Figma's Dev Mode. When they struggled with the first implementation pass, I walked them through how to access specifications directly in the design file.</p><p>It taught me to be more deliberate about communicating design intent through demos, documentation, and walkthroughs, rather than assuming the file contained everything the team needed.`]]},
  {id:'credits',title:'Credits',body:`<p>Samuel Bendriem, Product Designer<br>Kathleen Henning, UX Researcher<br>Claire Valdivia, Product Manager<br>Caitlin Winner, Product Lead<br>Ty Hendrickson, Engineering Lead</p>`}
 ];
 function MediaSlots(slots=[]){return slots.length?`<div class="draft-slots">${slots.map(label=>`<div class="draft-slot"><span class="type-caption">${label}</span></div>`).join('')}</div>`:'';}
@@ -64,8 +64,32 @@ function HumanConnectionSection(child){
  const captions=[...child.body.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]);
  return `<section id="${child.id}" class="draft-subsection usdr-human-connection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening"><div class="usdr-section-copy"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3>${intro}</div></div><div class="usdr-component-grid">${captions.map((caption,i)=>`<figure><div class="usdr-component-image"><img src="../assets/usdr/share-v${i}.png" alt="Share grant modal — avatar iteration V${i}" loading="lazy"></div><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>`;
 }
+const directoryScreens = [
+ {id:'users', file:'users-tab', alt:'Federal Grant Finder People directory',
+  profile:['profile','to-profile','Open Gretchen Mango’s profile']},
+ {id:'teams', file:'teams-tab', alt:'Federal Grant Finder Teams directory V3',
+  profile:['team-profile','to-team-profile','Open State of Nevada Administrative Services team profile']},
+ {id:'dashboard', file:'dashboard-tab', alt:'Federal Grant Finder Dashboard — active grants, latest activity and followers'},
+ {id:'team-profile', file:'team-profile-v3', alt:'Administration: Administrative Services team profile V3, State of Nevada',
+  back:['teams','team-profile-back','Back to Teams directory']},
+ {id:'profile', file:'user-profile-v3', alt:'Gretchen Mango user profile V3',
+  back:['users','profile-back','Back to People directory']}
+];
+const directoryTabs = [
+ ['dashboard','to-dashboard','View Dashboard'],
+ ['users','to-people','View People'],
+ ['teams','to-teams','View Teams']
+];
+function directoryPage({id,file,alt,profile,back}){
+ const links=back ? [back] : directoryTabs.filter(([target])=>target!==id);
+ if(profile) links.push(profile);
+ return `<div class="usdr-directory-page" data-directory-page="${id}" ${id==='users'?'':'hidden'}>
+   <img class="usdr-network-screen" src="../assets/usdr/${file}.png" alt="${alt}" loading="eager">
+   ${links.map(([target,position,label])=>`<button type="button" class="usdr-directory-hotspot ${position}" data-directory-target="${target}" aria-label="${label}"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button>`).join('')}
+ </div>`;
+}
 function NetworkActivitySection(child){
- return `<section id="${child.id}" class="draft-subsection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening"><div class="usdr-section-copy"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3>${child.body}</div></div><div id="dashboard" class="onboarding-elevated usdr-network-viewer"><div class="prototype-content"><div class="desktop-browser-placeholder"><div class="desktop-browser-toolbar" aria-hidden="true"><span>● ● ●</span><div></div></div><div class="usdr-directory-demo">${['users','teams'].map((page,i)=>`<div class="usdr-directory-page" data-directory-page="${page}" ${i?'hidden':''}><img class="usdr-network-screen" src="../assets/usdr/${page}-tab.png" alt="Federal Grant Finder ${i?'Teams directory V3':'People directory'}" loading="eager"><button type="button" class="usdr-directory-hotspot ${i?'to-people':'to-teams'}" data-directory-target="${i?'users':'teams'}" aria-label="${i?'Back to People':'View Teams'}"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button>${i?`<button type="button" class="usdr-directory-hotspot to-team-profile" data-directory-target="team-profile" aria-label="Open State of Nevada Administrative Services team profile"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button>`:`<button type="button" class="usdr-directory-hotspot to-profile" data-directory-target="profile" aria-label="Open Gretchen Mango’s profile"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button>`}</div>`).join('')}<div class="usdr-directory-page" data-directory-page="team-profile" hidden><img class="usdr-network-screen" src="../assets/usdr/team-profile-v3.png" alt="Administration: Administrative Services team profile V3, State of Nevada" loading="eager"><button type="button" class="usdr-directory-hotspot team-profile-back" data-directory-target="teams" aria-label="Back to Teams directory"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button></div><div class="usdr-directory-page" data-directory-page="profile" hidden><img class="usdr-network-screen" src="../assets/usdr/user-profile-v3.png" alt="Gretchen Mango user profile V3" loading="eager"><button type="button" class="usdr-directory-hotspot profile-back" data-directory-target="users" aria-label="Back to People directory"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button></div></div></div></div></div></section>`;
+ return `<section id="${child.id}" class="draft-subsection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening"><div class="usdr-section-copy"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3>${child.body}</div></div><div id="dashboard" class="onboarding-elevated usdr-network-viewer"><div class="prototype-content"><div class="desktop-browser-placeholder"><div class="desktop-browser-toolbar" aria-hidden="true"><span>● ● ●</span><div></div></div><div class="usdr-directory-demo">${directoryScreens.map(directoryPage).join('')}</div></div></div></div></section>`;
 }
 function GrantDiscoverySection(chapter){
  const marker='<p><em>[IMAGE: Original search interface or original grant-detail page. Choose one to establish the existing experience.]</em></p>';
@@ -97,11 +121,12 @@ function PartnerFeedback(){
    </dl>
    <p class="type-caption">Source: <a href="${sources[0].url}">USDR's published Nevada partner case study</a></p>
  </figure>
- <nav class="usdr-sources usdr-copy-review" aria-label="Further reading">
-   ${sources.map(({title,publisher,action,url})=>`<a href="${url}">
-     <strong class="type-body">${title}</strong>
+ <nav class="usdr-sources" aria-label="Further reading">
+   ${sources.map(({title,publisher,action,url})=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${title} — ${publisher} — ${action} (opens in a new tab)">
+     <strong class="type-body">${title}
+       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+     </strong>
      <span class="type-caption">${publisher}</span>
-     <span class="type-caption">${action}</span>
    </a>`).join('')}
  </nav>`;
 }
@@ -175,12 +200,14 @@ function updateHeader(){const midpoint=header.getBoundingClientRect().height/2;c
 window.addEventListener('scroll',updateHeader,{passive:true});window.addEventListener('resize',updateHeader);updateHeader();
 const copyButton=document.querySelector('.copy-email');
 copyButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@sam-serif.com');copyButton.textContent='Copied';setTimeout(()=>{copyButton.textContent='Copy';},1800);}catch{copyButton.textContent='Use email link';}});
-// Keep both exports in the browser frame; hotspots scale with each image.
+// Return keyboard focus to the control that leads back to the previous screen.
 document.querySelectorAll('[data-directory-target]').forEach(button=>{
  button.addEventListener('click',()=>{
   const demo=button.closest('.usdr-directory-demo');
-  demo.querySelectorAll('[data-directory-page]').forEach(page=>{page.hidden=page.dataset.directoryPage!==button.dataset.directoryTarget;});
-  const target=button.dataset.directoryTarget==='teams'&&button.closest('[data-directory-page]').dataset.directoryPage==='team-profile'?demo.querySelector('.to-team-profile'):button.dataset.directoryTarget==='users'&&button.closest('[data-directory-page]').dataset.directoryPage==='profile'?demo.querySelector('.to-profile'):demo.querySelector('[data-directory-page]:not([hidden]) button');
-  target.focus({preventScroll:true});
+  const from=button.closest('[data-directory-page]');
+  const next=demo.querySelector(`[data-directory-page="${button.dataset.directoryTarget}"]`);
+  from.hidden=true;
+  next.hidden=false;
+  next.querySelector(`[data-directory-target="${from.dataset.directoryPage}"]`).focus({preventScroll:true});
  });
 });

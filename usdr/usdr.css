@@ -57,6 +57,8 @@
 
 .usdr-directory-page{position:relative}.usdr-directory-page[hidden]{display:none}
 .usdr-directory-hotspot{position:absolute;top:10.2%;height:5.2%;width:10.5%;border:0;background:transparent;cursor:pointer;border-radius:4px;padding:0}
+.usdr-directory-hotspot.to-dashboard{left:39.65%}
+.usdr-directory-hotspot:is(.to-dashboard,.to-people,.to-teams){top:12.75%;transform:translateY(-50%)}
 .usdr-directory-hotspot.to-teams{left:78.6%}.usdr-directory-hotspot.to-people{left:57.7%}
 .usdr-directory-hotspot:focus-visible{outline:2px solid #315ce7;outline-offset:2px}
 .usdr-hotspot-pulse{position:absolute;right:4%;top:50%;width:12px;height:12px;transform:translateY(-50%);border-radius:50%;background:#315ce7;box-shadow:0 0 0 2px white}
@@ -188,7 +190,7 @@
 
 /* Grant-specific image and caption layout. */
 #grant-collaboration .grant-exhibit.usdr-linear{margin-top:40px}
-#grant-collaboration .grant-exhibit.usdr-linear .grant-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start;min-width:0}
+#grant-collaboration .grant-exhibit.usdr-linear .grant-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,3fr);gap:40px;align-items:start;min-width:0}
 #grant-collaboration .grant-exhibit.usdr-linear .grant-panel[hidden]{display:grid;visibility:hidden;pointer-events:none}
 #grant-collaboration .grant-exhibit.usdr-linear .grant-caption{min-width:0}
 #grant-collaboration .grant-exhibit.usdr-linear .grant-caption p{margin:0;font:400 17px/1.55 var(--font-sans);color:#2B2A28}
@@ -242,8 +244,9 @@
 .nevada-feedback .nevada-counts>div{display:flex;flex-direction:column-reverse;gap:6px;border:0;padding:0}
 .usdr-sources a{display:flex;flex-direction:column;gap:8px;padding:22px;text-decoration:none}
 .usdr-sources a:hover,.usdr-sources a:focus-visible{border-color:currentColor}
-.usdr-sources a span:last-child{margin-top:auto;padding-top:12px}
-.usdr-sources a span:last-child,.nevada-feedback a{text-decoration:underline;text-underline-offset:3px}
+.usdr-sources strong{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.usdr-sources svg{flex:none;margin-top:.2em}
+.nevada-feedback a{text-decoration:underline;text-underline-offset:3px}
 .usdr-sources a,.nevada-feedback a{color:inherit}
 
 #app .hero{--cream:#fff}

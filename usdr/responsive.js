@@ -1,5 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=mobile-phones3';
-import {replaceGrantViewer} from './grant-viewer.js?v=copy1';
+import {replaceGrantViewer} from './grant-viewer.js?v=grant-width1';
 import {initializeResponsiveViewers} from '../shared/responsive-viewers.js?v=tab-overflow1';
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 function viewer(id,label,items,{phones=false,cardsOnly=false}={}){
@@ -14,7 +14,7 @@ export function initializeUSDRResponsive(){
  phones.outerHTML=viewer('phones','Mobile grant screens',phoneItems,{phones:true});
  const network=document.querySelector('.usdr-network-viewer');
  const screens=[...network.querySelectorAll('.usdr-directory-page img')].map(img=>({title:img.alt,image:img.getAttribute('src'),alt:img.alt}));
- network.insertAdjacentHTML('afterend',`<div class="network-mobile">${viewer('network','People and Teams prototype',screens,{cardsOnly:true})}<p class="type-caption">Interactive prototype on a larger screen</p></div>`);
+ network.insertAdjacentHTML('afterend',`<div class="network-mobile">${viewer('network','People, Teams and Dashboard prototype',screens,{cardsOnly:true})}<p class="type-caption">Interactive prototype on a larger screen</p></div>`);
  document.querySelector('.usdr-discovery-image').dataset.expandImage='narrow';
  mountHeroGallery('usdr');
  document.querySelector('#collaboration-preview').remove();
