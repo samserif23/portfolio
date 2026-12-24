@@ -187,3 +187,16 @@
  .usdr-responsive .hero-gallery-phone{border:0;background:transparent;aspect-ratio:auto;border-radius:17% / 8%}
  .usdr-responsive .hero-gallery-phone>img{height:auto}
 }
+
+/* V1 mobile visual QA: keep the phone artwork and labels free of card chrome. */
+@media(max-width:639.98px){
+ .usdr-responsive .hero-gallery.has-mobile-phones .hero-gallery-phones-item{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+ .usdr-responsive .hero-gallery.has-mobile-phones .hero-gallery-phones-item>img{background:transparent;box-shadow:none}
+ .usdr-responsive .phone-viewer .responsive-track article{background:transparent}
+ .usdr-responsive :is(.phone-viewer,.network-mobile) .expand-icon{display:none}
+ .usdr-responsive .phone-viewer .card-number{display:none}
+ .usdr-responsive .phone-viewer .responsive-card-copy{background:transparent;padding:12px 0 0}
+ .usdr-responsive .phone-viewer .responsive-card-copy h3{margin:0}
+ #outcomes .nevada-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ #outcomes .nevada-counts>div{min-width:0}
+}
