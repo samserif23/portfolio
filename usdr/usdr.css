@@ -254,3 +254,7 @@
 
 /* Temporary copy review for remaining sections. */
 #app .usdr-copy-review,#app .usdr-copy-review *{color:#2464ad}
+
+/* Portfolio strategy evidence, using the existing research figure treatment. */
+.strategy-fishbone.strategy-insight-card{box-sizing:border-box;width:min(100%,650px);margin:48px auto 0}
+@media(max-width:800px){.strategy-fishbone.strategy-insight-card{margin-top:32px}}
