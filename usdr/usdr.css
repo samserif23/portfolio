@@ -259,3 +259,9 @@
 .strategy-artifact-pair{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:48px}
 .strategy-artifact-pair>.strategy-fishbone{margin:0;min-width:0;width:100%;box-sizing:border-box}
 @media(max-width:900px){.strategy-artifact-pair{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}.strategy-artifact-pair>.strategy-insight-card{max-width:650px;margin-inline:auto}}
+.strategy-artifact-pair>.strategy-fishbone{padding-inline:12px}
+.strategy-artifact-pair>.strategy-fishbone>a{padding:12px}
+@media(max-width:800px){
+ .strategy-artifact-pair>.strategy-fishbone{padding-inline:4px}
+ .strategy-artifact-pair>.strategy-fishbone>a{padding:8px}
+}

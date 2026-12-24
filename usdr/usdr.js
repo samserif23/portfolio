@@ -168,7 +168,7 @@ function StrategySection(){return `<section id="barriers" class="strategy-shell 
  </div></div>
  <div class="strategy-panels">${strategyItems.map(strategyPanel).join('')}</div></div>
  <div class="strategy-transition">
-<p><span class="usdr-copy-review">Drawing on a recent UX strategy course, I looked at where customer needs, USDR's offering, and gaps in competing products intersected.</span></p><p class="strategy-callout"><span class="usdr-copy-review">I developed a North Star and three supporting principles, which I brought into our team's brainstorming sessions to help guide our design explorations.</span></p></div>
+<p>Drawing on a recent UX strategy course, I looked at where customer needs, USDR's offering, and gaps in competing products intersected.</p><p class="strategy-callout">I developed three strategic principles and brought them to our team’s brainstorming sessions. We used them to define our North Star and guide our design explorations.</p></div>
  <div class="strategy-artifact-pair">
  <figure class="strategy-fishbone">
   <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener"><img src="../assets/usdr/fishbone.png" width="2858" height="1488" loading="lazy" decoding="async" alt="Fishbone diagram showing the current network, networking barriers, and the ideal network for grant applicants"></a>
