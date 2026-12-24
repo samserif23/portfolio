@@ -108,7 +108,7 @@
  .tanooki-responsive :is(.container,.flow-container){width:calc(100% - 40px)}
  .tanooki-responsive .hero-engagement,.tanooki-responsive .v3-meta{grid-template-columns:minmax(0,1fr)}
  .tanooki-responsive .hero-engagement>div{border-top:1px solid currentColor;padding-top:16px}
- .tanooki-responsive .v3-meta>div{border-left:0;border-bottom:1px solid var(--project-rule)}
+ .tanooki-responsive .v3-meta>div{border-left:0;border-bottom:0}
  .tanooki-responsive .site-header nav{display:none}.tanooki-responsive .mobile-menu-trigger{display:block}
  .victory-placeholders{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 170px 170px;gap:12px;padding:0}
  .gallery-desktop{grid-column:1/-1;margin:0;height:auto}.gallery-phone{position:static;grid-row:2/4;width:auto;height:auto;border-radius:12px}
