@@ -207,7 +207,9 @@
 .strategy-fishbone>a{display:block;padding:24px;background:white;border:1px solid #E2E2DF;border-radius:16px}
 .strategy-fishbone img{display:block;width:100%;height:auto}
 .strategy-fishbone figcaption{margin-top:12px;font-size:15px;color:#555A66}
-.strategy-fishbone figcaption a{text-decoration:underline;color:inherit}
+.strategy-fishbone>a{position:relative}
+.strategy-fishbone>a>svg{position:absolute;top:4px;right:4px;box-sizing:content-box;padding:7px;border-radius:50%;background:white;color:#102b40;box-shadow:0 1px 5px #102b4033}
+.strategy-fishbone>a:is(:hover,:focus-visible)>svg{background:#102b40;color:white}
 /* Inactive research panels still size the shared grid cell. */
 .strategy-panel{--row-space:32px;grid-area:1/1;display:grid;align-content:start;gap:var(--row-space);color:#0D2840}
 .strategy-panel[inert]{visibility:hidden}
