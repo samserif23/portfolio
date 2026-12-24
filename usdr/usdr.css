@@ -140,20 +140,20 @@
 #barriers.strategy-shell,.strategy-insight-shell{position:relative;isolation:isolate}
 #barriers.strategy-shell::before,.strategy-insight-shell::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:var(--dish-paper);z-index:-1}
 #northstar.strategy-northstar{background:var(--dish-paper)}
-#profiles,#profile-pages{border-top:2px dotted var(--project-rule)}
+#profile-pages{border-top:2px dotted var(--project-rule)}
 #northstar .strategy-northstar-grid{padding-block:96px}@media(max-width:800px){#northstar .strategy-northstar-grid{padding-block:64px}}
 @media(min-width:801px){#northstar .strategy-northstar-grid>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px}#northstar .strategy-northstar-grid h2{grid-column:1 / -1}#northstar .strategy-northstar-grid p{grid-column:4 / -1}}
 #northstar .strategy-northstar-grid h2{max-width:none;width:100%}
 
 /* North Star band: retain the existing grid and typography. */
-#northstar.strategy-northstar{background:var(--red);padding-block:112px}
+#northstar.strategy-northstar{background:var(--red);padding-block:80px}
 #northstar.strategy-northstar .strategy-northstar-grid{border-top:0;border-bottom:0;padding-block:0}
 #northstar.strategy-northstar .strategy-northstar-grid>span{color:#9DBBE0}
 #northstar.strategy-northstar h2{color:#FFFFFF}
 #northstar.strategy-northstar h2 span{text-decoration-color:#9DBBE0}
-#northstar.strategy-northstar p{color:#C7D2DD}
-@media(max-width:800px){#northstar.strategy-northstar{padding-block:72px}}
-@media(max-width:480px){#northstar.strategy-northstar{padding-block:56px}}
+#northstar.strategy-northstar p{color:#fff;margin-top:50px}
+@media(max-width:800px){#northstar.strategy-northstar{padding-block:56px}#northstar.strategy-northstar p{margin-top:34px}}
+@media(max-width:480px){#northstar.strategy-northstar{padding-block:48px}}
 
 /* Grant collaboration exhibit; the surrounding designs section stays blue. */
 .usdr-responsive #designs{padding-top:0}
@@ -237,12 +237,13 @@
 
 /* Nevada partner evidence and further reading */
 .analytics-source{margin:16px 0 0}
+#outcomes .analytics-source+.strategy-outcomes-row{margin-top:24px}
 .nevada-feedback,.usdr-sources a{border:1px solid var(--project-rule);border-radius:14px;padding:clamp(20px,3vw,40px)}
 .nevada-feedback{margin:48px 0 24px;background:var(--dish-paper)}
 .nevada-feedback blockquote,.nevada-feedback p,.nevada-counts dd{margin:0}
 .nevada-feedback figcaption{margin-top:12px}
 .nevada-counts,.usdr-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:20px}
-.nevada-counts{margin:28px 0;padding-top:24px;border-top:1px solid var(--project-rule)}
+.nevada-counts{margin:28px 0 0;padding-top:24px;border-top:1px solid var(--project-rule)}
 .nevada-feedback .nevada-counts>div{display:flex;flex-direction:column-reverse;gap:6px;border:0;padding:0}
 .usdr-sources a{display:flex;flex-direction:column;gap:8px;padding:22px;text-decoration:none}
 .usdr-sources a:hover,.usdr-sources a:focus-visible{border-color:currentColor}
