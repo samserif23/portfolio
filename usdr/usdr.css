@@ -255,6 +255,7 @@
 /* Temporary copy review for remaining sections. */
 #app .usdr-copy-review,#app .usdr-copy-review *{color:#2464ad}
 
-/* Portfolio strategy evidence, using the existing research figure treatment. */
-.strategy-fishbone.strategy-insight-card{box-sizing:border-box;width:min(100%,650px);margin:48px auto 0}
-@media(max-width:800px){.strategy-fishbone.strategy-insight-card{margin-top:32px}}
+/* Pair the research and strategy artifacts without changing their existing figure treatment. */
+.strategy-artifact-pair{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:48px}
+.strategy-artifact-pair>.strategy-fishbone{margin:0;min-width:0;width:100%;box-sizing:border-box}
+@media(max-width:900px){.strategy-artifact-pair{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}.strategy-artifact-pair>.strategy-insight-card{max-width:650px;margin-inline:auto}}

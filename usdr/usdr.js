@@ -163,20 +163,22 @@ function strategyPanel(item,i){
 }
 function StrategySection(){return `<section id="barriers" class="strategy-shell flow-container"><div class="v3-editorial dish-opening"><h2 class="type-display-h2">Why finding a grant wasn’t enough</h2><div><p>Our team spoke with grant coordinators and applicants across the country to understand how organizations currently collaborate and what gets in their way.</p>
 <p><strong>I synthesized the team's research into three barriers that made it harder for organizations to identify, assess and connect with potential partners.</strong></p></div></div></section><section class="strategy-shell strategy-insight-shell flow-container">
- <figure class="strategy-fishbone">
-  <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener"><img src="../assets/usdr/fishbone.png" alt="Fishbone diagram showing the current network, networking barriers, and the ideal network for grant applicants"></a>
-  <figcaption><strong>Research synthesis:</strong> the current network, networking barriers, and the ideal network for grant applicants. <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener">Open image at full size</a></figcaption>
- </figure>
  <div class="strategy-exhibit usdr-linear"><div class="strategy-bar"><div class="strategy-tabs" role="tablist" aria-label="Research barriers">
   ${strategyItems.map((item,i)=>`<button type="button" role="tab" id="research-tab-${i}" aria-controls="research-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${item.title}</button>`).join('')}
  </div></div>
  <div class="strategy-panels">${strategyItems.map(strategyPanel).join('')}</div></div>
  <div class="strategy-transition">
 <p><span class="usdr-copy-review">Drawing on a recent UX strategy course, I looked at where customer needs, USDR's offering, and gaps in competing products intersected.</span></p><p class="strategy-callout"><span class="usdr-copy-review">I developed a North Star and three supporting principles, which I brought into our team's brainstorming sessions to help guide our design explorations.</span></p></div>
+ <div class="strategy-artifact-pair">
+ <figure class="strategy-fishbone">
+  <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener"><img src="../assets/usdr/fishbone.png" width="2858" height="1488" loading="lazy" decoding="async" alt="Fishbone diagram showing the current network, networking barriers, and the ideal network for grant applicants"></a>
+  <figcaption><strong>Research synthesis:</strong> the current network, networking barriers, and the ideal network for grant applicants. <a href="../assets/usdr/fishbone.png" target="_blank" rel="noopener" aria-label="Open fishbone diagram at full size">Open image at full size</a></figcaption>
+ </figure>
  <figure class="strategy-fishbone strategy-insight-card">
   <a href="../assets/usdr/insight-card.png" target="_blank" rel="noopener"><img src="../assets/usdr/insight-card.png" width="3228" height="3228" alt="August insight card connecting customer needs, product value, and competitive gaps to the opportunity for teams to engage around grants." loading="lazy" decoding="async"></a>
-  <figcaption><span class="usdr-copy-review">An insight card from my August 2024 synthesis exercises, connecting customer needs, USDR’s product offering, and competitive gaps.</span> <a href="../assets/usdr/insight-card.png" target="_blank" rel="noopener">Open image at full size</a></figcaption>
+  <figcaption><span class="usdr-copy-review">An insight card from my August 2024 synthesis exercises, connecting customer needs, USDR’s product offering, and competitive gaps.</span> <a href="../assets/usdr/insight-card.png" target="_blank" rel="noopener" aria-label="Open insight card at full size">Open image at full size</a></figcaption>
  </figure>
+ </div>
  </section><section id="northstar" class="strategy-northstar" aria-labelledby="strategy-northstar-title"><div class="flow-container strategy-northstar-grid"><span class="type-eyebrow">North Star</span><div><h2 id="strategy-northstar-title" class="type-display-h2">“Supporting collaboration” inside the Federal Grant Finder is about finding and creating opportunities for collaboration through <span>transparency.</span></h2><p>Our goal is to help grant-seekers find and share relevant opportunities, connect with new and existing partners, and align towards collaboration—thereby strengthening applications and increasing funding for their communities.</p></div></div></section>`;}
 function initializeStrategy(){
  const tabs=document.querySelectorAll('.strategy-tabs [role="tab"]');
