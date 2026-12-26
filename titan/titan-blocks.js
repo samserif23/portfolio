@@ -24,7 +24,9 @@ export const IMAGE_SIZES = {
 
 export function TitanImage(path,alt,{lazy=true,className=''}={}){
  const [width,height]=IMAGE_SIZES[path];
- return `<img${className?` class="${className}"`:''} src="../cadre5/${path}" alt="${alt}" width="${width}" height="${height}"${lazy?' loading="lazy"':''} decoding="async">`;
+ const image=`<img${className?` class="${className}"`:''} src="../cadre5/${path}" alt="${alt}" width="${width}" height="${height}"${lazy?' loading="lazy"':''} decoding="async">`;
+ if(path==='hero-dashboard.png')return image;
+ return `<a class="titan-full-size" href="../cadre5/${path}" target="_blank" rel="noopener" aria-label="Open full-size image in a new tab: ${alt}">${image}</a>`;
 }
 
 // A white framed image; label (eyebrow) sits above the frame when given.
@@ -35,7 +37,7 @@ export function TitanFrame(path,alt,{label=''}={}){
 // Figure under split text. width: 'full' | 'ten' (10 of 12 columns, left-aligned).
 // frame:false places the image straight on the section background (no white box, border or padding).
 export function TitanFigure(path,alt,caption,{width='full',frame=true}={}){
- return `<figure class="titan-figure titan-figure-${width}${frame?'':' titan-figure-plain'}">${frame?TitanFrame(path,alt):TitanImage(path,alt)}<figcaption class="type-caption">${caption}</figcaption></figure>`;
+ return `<figure class="titan-figure titan-figure-${width}${frame?'':' titan-figure-plain'}">${frame?TitanFrame(path,alt):TitanImage(path,alt)}${caption?`<figcaption class="type-caption">${caption}</figcaption>`:''}</figure>`;
 }
 
 // Label or heading on the left, copy on the right; right-only when left is empty.

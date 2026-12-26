@@ -1,11 +1,12 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
-import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=plain1';
-import {SearchChapter} from './search.js?v=plain1';
+import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=v1review';
+import {SearchChapter} from './search.js?v=v1review';
+import {DashboardChapter} from './dashboard.js?v=v1review';
 const hero = CaseStudyHero({
   project: 'NNSA',
-  title: 'Helping teams find information and see what needs attention <span class="copy-placeholder">[More impactful hero line]</span>',
-  supporting: 'Titan brought multiple legacy applications into one platform for National Nuclear Security Administration facilities. As the platform expanded, users needed clearer ways to search records, understand their status, and prioritize work.',
+  title: `<span class="copy-review-new">Improving how 550+ enterprise users find information and prioritize work.</span>`,
+  supporting: `<span class="copy-review-new">Titan consolidated multiple legacy applications into a single platform for National Nuclear Security Administration facilities. As the platform grew, so did the complexity of its users' day-to-day workflows.</span>`,
   engagements:
     '<div><p class="type-eyebrow">Role</p><p class="type-body">Lead UX Designer</p></div>' +
     '<div><p class="type-eyebrow">Contributions</p><p class="type-body">Usability interviews and synthesis<br>Concept development and prototyping<br>Design systems</p></div>' +
@@ -14,28 +15,44 @@ const hero = CaseStudyHero({
   reviewSettings: 'basic'
 });
 const metadata = [
-  ['Problem',  '<span class="copy-placeholder">[Two to three lines on the problem.]</span>'],
-  ['Role',     'At Cadre5, I started by researching problems with Titan’s search. I later took the lead on the dashboard design, building on early work I’d done with another designer. For both projects, I worked with product and engineering to figure out what users needed and how we could address it.'],
-  ['Approach', '<span class="copy-placeholder">[Two to three lines on the approach.]</span>'],
-  ['Impact',   'Average daily searches rose 46%, to 2,200 a day, in the month after release. <span class="copy-placeholder">[Dashboard adoption result.]</span>']
+  ['Problem', `Users were struggling to navigate a complex search interface and had to look across multiple modules to keep track of their assignments, deadlines, and team progress.`],
+  ['Role', `I led the search usability research and redesign as the sole designer. I later took the lead on the dashboard, building on early explorations with another designer. Throughout both initiatives, I worked closely with product and engineering.`],
+  ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
+  ['Impact', `Average daily searches rose 46% to 2,200 in the month after release. The new dashboard saw early adoption, with users sharing and exporting dashboards.`],
 ];
-const navigation = [['search','Search'],['dashboard','Dashboard'],['outcomes','Outcomes'],['reflections','Reflections']];
+const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
 
 const glance = AtAGlance({
-  headline: '<span class="copy-placeholder">[One sentence on what you did across search and the dashboard.]</span>',
+  headline: `<span class="copy-review-new">I led two initiatives to improve how users find, understand, and act on information across Titan.</span>`,
   metadata,
   index
 });
-// Stubs remain only for chapters not yet built (Phase 2).
-const stubs = navigation.filter(([id]) => id !== 'search').map(([id,title]) => CaseStudySection({id,content:`<div class="flow-container"><h2 id="${id}-title" class="type-display-h2">${title}</h2><p class="type-caption copy-placeholder">[Section content to come]</p></div>`})).join('');
+const reflections = CaseStudyReflections([
+  ['<span class="copy-review-new">Designing for different user needs</span>', '<span class="copy-review-new">Through the search research, I learned how differently managers and individual contributors approached the same feature. In hindsight, I would have organized separate research efforts around these user groups to better understand their respective needs and workflows.</span>'],
+  ['<span class="copy-review-new">Measuring beyond adoption</span>', `<span class="copy-review-new">While product analytics helped us understand changes in usage, establishing usability metrics earlier in the process would have allowed us to better evaluate how the improvements affected users' efficiency and confidence.</span>`]
+]);
+const credits = CaseStudySection({
+  id: 'credits',
+  theme: 'titan-credits',
+  content: `<div class="flow-container">
+    <div class="case-study-closing-layout">
+      <h2 id="credits-title" class="type-display-h2 copy-review-new">Credits</h2>
+      <div><p class="type-body copy-review-new">Samuel Bendriem, Lead UX Designer at Cadre5<br>
+        Shawn Ashmore, Engineering Manager<br>
+        Ken Lowery, Project Director<br>
+        Darla Self, Product Owner<br>
+        Aric Pair, UX Designer</p></div>
+    </div>
+  </div>`
+});
 function mountHeroImage(){
  const glance=document.querySelector('#at-a-glance');
  glance.insertAdjacentHTML('beforebegin',`<figure class="hero-gallery titan-hero-image"><div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div>${TitanImage('hero-dashboard.png','The final Titan dashboard: columns for my to-dos, items coming due and overdue, and my organization at a glance',{lazy:false})}</div></div></figure>`);
  document.querySelector('.hero').classList.add('has-hero-gallery');
  glance.classList.add('after-hero-gallery');
 }
-document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study draft">'+SearchChapter()+stubs+'</main>'+ContactFooter({project:'titan'});
+document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study draft">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ContactFooter({project:'titan'});
 mountHeroImage();
 initializeTitanTabs();
 initializeTabOverflow(document.querySelector('main'));
