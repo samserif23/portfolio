@@ -23,13 +23,16 @@ html[data-case-study="titan"] .hero-gallery-bar i{background:#D4D4D4}
  html[data-case-study="titan"] .hero .site-header nav{display:flex;gap:12px}
 }
 
-@media(max-width:600px) and (max-height:740px){
- html[data-case-study="titan"] .hero .project-label{margin-block:24px}
- html[data-case-study="titan"] .hero h1{
-  font-size:var(--type-display-h2-size);
-  line-height:var(--type-display-h2-leading);
-  margin-bottom:24px;
- }
+/* Scale the title continuously through the phone and tablet type ranges. */
+html[data-case-study="titan"] .hero{--hero-spacing:max(16px,10vw - 16px)}
+html[data-case-study="titan"] .hero h1{
+ font-size:clamp(2.125rem,max(min(14vw - .625rem,3rem),8vw),5rem);
+ line-height:1.1;
+ margin-bottom:min(var(--hero-spacing),30px);
+ text-wrap:balance;
+}
+html[data-case-study="titan"] .hero .project-label{
+ margin-block:min(var(--hero-spacing),64px) min(var(--hero-spacing),48px);
 }
 html[data-case-study="titan"] .contact-footer{background:#111111;color:#FFFFFF}
 
@@ -89,21 +92,37 @@ html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=true]{backg
 html[data-case-study="titan"] .titan-linear [role=tab]:focus-visible{outline:2px solid #111111;outline-offset:-3px}
 html[data-case-study="titan"] .titan-linear .tab-overflow::before{background:linear-gradient(to right,var(--linear-canvas),transparent)}
 html[data-case-study="titan"] .titan-linear .tab-overflow::after{background:linear-gradient(to left,var(--linear-canvas),transparent)}
-/* On a white section the container is #FAFAFA instead of 30% white. Panels share one cell so the tallest sets the height. */
-html[data-case-study="titan"] .titan-linear-panels{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;padding:var(--linear-pad-block) var(--linear-pad-inline);background-color:#FAFAFA;border:1px solid #DEDEDE;border-radius:16px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-html[data-case-study="titan"] .titan-linear-panel{grid-area:1 / 1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;align-content:start;min-width:0}
-html[data-case-study="titan"] .titan-linear-panel[hidden]{display:grid;visibility:hidden;pointer-events:none}
+/* Let the selected panel determine the height of the viewer. */
+html[data-case-study="titan"] .titan-linear-panels{min-width:0;padding:var(--linear-pad-block) var(--linear-pad-inline);background-color:#FAFAFA;border:1px solid #DEDEDE;border-radius:16px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html[data-case-study="titan"] .titan-linear-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;align-content:start;min-width:0}
+html[data-case-study="titan"] .titan-linear-panel[hidden]{display:none}
 html[data-case-study="titan"] .titan-linear-panel:focus-visible{outline:2px solid #111111;outline-offset:4px;border-radius:4px}
 html[data-case-study="titan"] .titan-linear-copy p{margin:0;font:400 17px/1.55 var(--font-sans);color:#2B2A28}
 html[data-case-study="titan"] .titan-linear-copy strong{font-weight:600}
 html[data-case-study="titan"] .titan-linear-media{min-width:0}
-/* Grow in proportion to each image's width at equal height; the 34px basis is the frame's padding and border, so both images render at the same height. */
-html[data-case-study="titan"] .titan-before-after{display:flex;gap:16px;align-items:flex-start}
-html[data-case-study="titan"] .titan-before-after>div{min-width:0}
-html[data-case-study="titan"] .titan-before-after>div:first-child{flex:1008 1 34px}
-html[data-case-study="titan"] .titan-before-after>[data-view="after"]{flex:2060 1 34px}
-html[data-case-study="titan"] .titan-comparison-controls,
-html[data-case-study="titan"] .titan-before-after :is(.type-caption,[data-view="selected"]){display:none}
+/* Share the same annotated views between the wide layout and the phone carousel. */
+html[data-case-study="titan"] .titan-linear-media:only-child{grid-column:1/-1}
+html[data-case-study="titan"] .titan-comparison-controls{display:none}
+html[data-case-study="titan"] .titan-before-after{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)
+}
+html[data-case-study="titan"] .titan-before-after>div{
+ display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;align-items:start
+}
+html[data-case-study="titan"] .titan-before-after .type-caption{margin:0 0 16px}
+html[data-case-study="titan"] .titan-before-after .titan-frame{border:0;padding:0;border-radius:0}
+/* Each original modal is 900px wide. The second PNG contains two adjacent views. */
+html[data-case-study="titan"] .titan-before-after .titan-full-size{
+ position:relative;overflow:hidden;aspect-ratio:900/1078;outline-offset:-3px
+}
+html[data-case-study="titan"] .titan-before-after [data-view="before"] .titan-full-size{aspect-ratio:900/1168}
+html[data-case-study="titan"] .titan-before-after img{
+ position:absolute;max-width:none;width:calc(100% * 2060 / 900);top:calc(-100% * 74 / 1078);left:calc(-100% * 60 / 900)
+}
+html[data-case-study="titan"] .titan-before-after [data-view="before"] img{
+ width:calc(100% * 1008 / 900);top:calc(-100% * 72 / 1168);left:-6%
+}
+html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{left:calc(-100% * 1092 / 900)}
 
 @media(max-width:1023.98px){
  html[data-case-study="titan"] #search-outcome .titan-split-label{border-right:0;padding-right:0;border-bottom:1px solid #555;padding-bottom:24px}
@@ -121,9 +140,6 @@ html[data-case-study="titan"] .titan-before-after :is(.type-caption,[data-view="
  html[data-case-study="titan"] .titan-linear-panel{grid-template-columns:minmax(0,1fr);gap:24px}
 }
 @media(max-width:800px){
- /* On narrow screens the individual captions replace the combined summary. */
- html[data-case-study="titan"] .titan-linear-panel:has(.titan-comparison)[hidden],
- html[data-case-study="titan"] .titan-linear-panel:has(.titan-comparison) .titan-linear-copy{display:none}
  html[data-case-study="titan"] .titan-comparison{max-width:420px;margin-inline:auto}
  html[data-case-study="titan"] .titan-comparison-controls{display:flex;align-items:center;gap:8px;margin-bottom:12px}
  html[data-case-study="titan"] .titan-comparison-controls span{margin-right:auto}
@@ -134,28 +150,14 @@ html[data-case-study="titan"] .titan-before-after :is(.type-caption,[data-view="
  html[data-case-study="titan"] .titan-comparison-controls button[aria-disabled="true"]{color:var(--muted);border-color:var(--project-rule);cursor:default}
  html[data-case-study="titan"] .titan-comparison-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
  html[data-case-study="titan"] .titan-before-after{
-  position:relative;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
   gap:16px;scrollbar-width:none;align-items:stretch
  }
  html[data-case-study="titan"] .titan-before-after::-webkit-scrollbar{display:none}
  html[data-case-study="titan"] .titan-before-after>div[data-view]{
-  display:flex;flex-direction:column;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always
+  display:flex;flex-direction:column;align-items:stretch;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always
  }
- html[data-case-study="titan"] .titan-before-after .type-caption{display:block;margin:0 0 16px}
  html[data-case-study="titan"] .titan-before-after .titan-frame-label{display:none}
- html[data-case-study="titan"] .titan-before-after .titan-frame{border:0;padding:0;border-radius:0}
- /* Each original modal is 900px wide. The second PNG contains two adjacent views. */
- html[data-case-study="titan"] .titan-before-after .titan-full-size{
-  position:relative;overflow:hidden;aspect-ratio:900/1078;outline-offset:-3px
- }
- html[data-case-study="titan"] .titan-before-after [data-view="before"] .titan-full-size{aspect-ratio:900/1168}
- html[data-case-study="titan"] .titan-before-after img{
-  position:absolute;max-width:none;width:calc(100% * 2060 / 900);top:calc(-100% * 74 / 1078);left:calc(-100% * 60 / 900)
- }
- html[data-case-study="titan"] .titan-before-after [data-view="before"] img{
-  width:calc(100% * 1008 / 900);top:calc(-100% * 72 / 1168);left:-6%
- }
- html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{left:calc(-100% * 1092 / 900)}
 }
 @media(max-width:639.98px){
  html[data-case-study="titan"] .titan-band{padding:56px 0}

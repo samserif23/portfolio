@@ -49,9 +49,9 @@ export function TitanSection({id,background,content,labelledby=`${id}-title`,cla
  return `<section id="${id}" class="section titan-band titan-bg-${background}${className?` ${className}`:''}" aria-labelledby="${labelledby}"><div class="flow-container">${content}</div></section>`;
 }
 
-// Linear tabs (Titan copy of the USDR / Tanooki treatment). Panels share one grid cell so the tallest sets the height.
+// Linear tabs (Titan copy of the USDR / Tanooki treatment).
 export function TitanLinearTabs({id,label,tabs}){
- return `<div class="titan-linear" data-titan-tabs><div class="titan-linear-bar"><div class="titan-linear-tabs" role="tablist" aria-label="${label}">${tabs.map((tab,i)=>`<button type="button" role="tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${tab.title}</button>`).join('')}</div></div><div class="titan-linear-panels">${tabs.map((tab,i)=>`<div class="titan-linear-panel" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0"${i?' hidden inert':''}><div class="titan-linear-copy"><p><strong>${tab.lead}</strong> ${tab.body}</p></div><div class="titan-linear-media">${tab.media}</div></div>`).join('')}</div></div>`;
+ return `<div class="titan-linear" data-titan-tabs><div class="titan-linear-bar"><div class="titan-linear-tabs" role="tablist" aria-label="${label}">${tabs.map((tab,i)=>`<button type="button" role="tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${tab.title}</button>`).join('')}</div></div><div class="titan-linear-panels">${tabs.map((tab,i)=>`<div class="titan-linear-panel" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0"${i?' hidden inert':''}>${tab.lead?`<div class="titan-linear-copy"><p><strong>${tab.lead}</strong> ${tab.body}</p></div>`:''}<div class="titan-linear-media">${tab.media}</div></div>`).join('')}</div></div>`;
 }
 
 export function initializeTitanTabs(root=document){

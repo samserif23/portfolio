@@ -1,4 +1,4 @@
-import {TitanFigure,TitanSplit,TitanSection} from './titan-blocks.js?v=v1review';
+import {TitanFigure,TitanSplit,TitanSection} from './titan-blocks.js?v=responsive1';
 
 function exhibit(name,alt,options){
  return TitanFigure(`dashboard/dashboard-${name}.png`,alt,'',{frame:false,...options});

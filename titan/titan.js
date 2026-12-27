@@ -1,10 +1,10 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
-import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=v1review';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=search-review2';
-import {DashboardChapter} from './dashboard.js?v=titan-context1';
+import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=responsive1';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=responsive1';
+import {DashboardChapter} from './dashboard.js?v=responsive1';
 const hero = CaseStudyHero({
-  project: '<span class="copy-review-new">Titan · </span>NNSA',
+  project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
   supporting: `<span class="copy-review-new">At Cadre5, I led the search redesign and dashboard design for Titan, an enterprise database platform used by National Nuclear Security Administration (NNSA) facilities.</span> Average daily searches rose 46% to 2,200 in the month following the search release.`,
   engagements:

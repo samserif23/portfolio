@@ -1,5 +1,5 @@
 // Part 1: Search (sections 1–6 of the V3 design).
-import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=v1review';
+import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=responsive1';
 import {initializeCarousel} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 function SearchIntro(){
@@ -25,11 +25,11 @@ function SearchIntro(){
 
 function SearchComparison(){
  const views=[
-  ['before','Before','All search fields in one scrolling list',
+  ['before','Before','All fields','All search fields in one scrolling list',
    'Users had to scan a list of hundreds of search fields.'],
-  ['after','After','Simple search with a field finder and two checked fields',
+  ['after','After','Simple search','Simple search with a field finder and two checked fields',
    'Users saw common fields first and could find a field by name.'],
-  ['selected','After','Edited search title and only the two selected fields visible',
+  ['selected','After','Selected fields','Edited search title and only the two selected fields visible',
    'Users could show only selected fields and edit the search title.']
  ];
  return `<div class="titan-comparison">
@@ -39,9 +39,10 @@ function SearchComparison(){
    <button type="button" aria-label="Next search view">→</button>
   </div>
   <div class="titan-before-after" aria-label="Search modal comparison">
-   ${views.map(([view,label,alt,note])=>`<div data-view="${view}">
+   ${views.map(([view,stage,detail,alt,note])=>`<div data-view="${view}" data-stage="${stage}">
+    <p class="type-eyebrow titan-frame-label">${stage}<span class="copy-review-new"> · ${detail}</span></p>
     <p class="type-caption copy-review-new">${note}</p>
-    ${TitanFrame(`search/search-modal-${view==='before'?'before':'after'}.png`,alt,{label})}
+    ${TitanFrame(`search/search-modal-${stage.toLowerCase()}.png`,alt)}
    </div>`).join('')}
   </div>
  </div>`;
@@ -64,7 +65,7 @@ export function initializeSearchComparison(){
   current=index;
   setUnavailable(previous,index===0);
   setUnavailable(next,index===slides.length-1);
-  const label=slides[index].querySelector('.titan-frame-label').textContent;
+  const label=slides[index].dataset.stage;
   const text=`${label} · ${index+1} / ${slides.length}`;
   if(status.textContent!==text)status.textContent=text;
   slides.forEach((slide,i)=>{slide.inert=narrow.matches && i!==index;});
@@ -83,7 +84,7 @@ export function initializeSearchComparison(){
 function FocusSearches(){
  const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
   {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle menu provides an option to expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
-  {title:'Before &amp; after',lead:'Before &amp; after.',body:'Updates to the search modal allow users to edit search queries, find search fields easily, and show/hide unselected field values.',media:SearchComparison()},
+  {title:'Before &amp; after',media:SearchComparison()},
   {title:'Filter modals',lead:'Filter modals.',body:'I created new filter modals as part of our expanding design library. Filters provide shortcuts to common search fields such as role, due date, and organization.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
  ]});
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
