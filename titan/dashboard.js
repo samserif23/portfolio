@@ -7,7 +7,7 @@ function exhibit(name,alt,options){
 function DashboardIntro(){
  return TitanSection({id:'dashboard',background:'fafafa',content:TitanSplit(
   `<h2 id="dashboard-title" class="type-display-h2">Dashboard: Giving users a centralized view of their work.</h2>`,
-  `<p>As Titan expanded, users struggled to keep track of their assignments, upcoming deadlines, and team progress. They navigated multiple modules to find relevant information or relied on managers to generate reports through Tableau.</p>
+  `<p>As Titan expanded, users struggled to keep track of their assignments, upcoming deadlines, and team progress. They either searched through multiple modules or relied on managers to generate Tableau reports.</p>
    <p>We spoke with individual contributors, managers, and executive leadership about the information they needed to make decisions. Three questions emerged:</p>
    <ul class="dashboard-questions">
     <li>What needs my attention right now?</li>

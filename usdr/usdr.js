@@ -19,7 +19,7 @@ const metadata=[
 const chapters=[
  {id:'rethinking-grant-discovery',title:'Rethinking Grant Discovery',body:`
 <p>I joined USDR a year after the launch of its Federal Grant Finder, at a time when the product faced a sustainability challenge: government partners had little incentive to pay for a service that competed with free alternatives.</p>
-<p>The Grant Finder helped governments discover and track funding opportunities. Our government partners told us that more grants were requiring organizations to apply together. Finding a grant was only the first step.</p>
+<p>The Grant Finder helped governments discover and track funding opportunities, but our partners told us that more grants were requiring organizations to apply together. Finding a grant was only the first step.</p>
 <p><em>[IMAGE: Original search interface or original grant-detail page. Choose one to establish the existing experience.]</em></p>
 <p>Grant coordinators still had to connect agencies and nonprofits manually. Without a clear view of who was pursuing the same grant, they could miss the chance to bring potential partners together before the deadline.</p>
 <p>Rather than focusing solely on collaboration within established teams, we shifted our attention toward helping new partnerships form.</p>`},
@@ -137,11 +137,11 @@ function OutcomesSection(){return `<section id="outcomes" class="section usdr-bl
 const strategyItems=[
  {category:'Ideal Network',title:'Uncertainty Breeds Inaction',text:'Applicants were often unsure who was available to partner with, what expertise they could offer, or whether they would be a credible collaborator.',heard:[
    {text:"Well connected grant applicants and coordinators report greater success in finding and applying for grants.",isQuote:false},
- ],principle:'Interest over Intention',description:'The first step to successful collaboration is showcasing interest early, long before the commitment stage. The goal isn’t only tracking applications; it’s about opening doors to new connections that could lead to stronger partnerships.'},
+ ],principle:'Interest over Intention',description:'Collaboration starts with showing interest early, long before anyone commits. Beyond tracking applications, we wanted to help applicants make new connections that could lead to stronger partnerships.'},
  {category:'Networking Barriers',title:'An Overwhelming Start',text:'For smaller or newer organizations, navigating the process felt like an uphill battle. They often struggled to find the expertise or support they needed.',heard:[
    {text:"“...have to do with [our focus], if we have questions it will be useful to get help from other departments that know the grants process in general.”",cite:"Lisa, applicant",isQuote:true},
    {text:"“Sometimes the process of applying for grants is a little overwhelming because there are so many moving parts and deadlines that are hard to keep track of. I worry that I’m not doing it right.”",cite:"Abe, Applicant",isQuote:true},
- ],principle:'People over Tools',description:'A tool alone doesn’t create collaboration—people do. To foster meaningful connections, we focused on making the platform feel more human, surfacing partners who could actively support and strengthen applications.'},
+ ],principle:'People over Tools',description:'We focused on making the platform feel more human by helping applicants find partners who could actively support and strengthen their applications.'},
  {category:'Current Network',title:'Blind Spots in the Network',text:'Coordinators had no visibility into who was applying for what, making it impossible to facilitate the right connections at the right time. Without this insight, even the best opportunities could go unnoticed.',heard:[
    {text:"“...just being able to see what grants other parties are interested in isn’t sufficient to keep people in the tool”",cite:"M.S., State of Nevada",isQuote:true},
    {text:"Coordinators would like to know if there is \"traction\" which suggests that otherwise independent parties might be able to work together.",isQuote:false},
@@ -160,7 +160,7 @@ function strategyPanel(item,i){
   </div>
  </article>`;
 }
-function StrategySection(){return `<section id="barriers" class="strategy-shell flow-container"><div class="v3-editorial dish-opening"><h2 class="type-display-h2">Why finding a grant wasn’t enough</h2><div><p>Our team spoke with grant coordinators and applicants across the country to understand how organizations currently collaborate and what gets in their way.</p>
+function StrategySection(){return `<section id="barriers" class="strategy-shell flow-container"><div class="v3-editorial dish-opening"><h2 class="type-display-h2">Why finding a grant wasn’t enough</h2><div><p>Our team spoke with grant coordinators and applicants across the country to understand how organizations collaborated and what got in their way.</p>
 <p>I synthesized the team's research into three barriers that made it harder for organizations to identify, assess and connect with potential partners.</p></div></div></section><section class="strategy-shell strategy-insight-shell flow-container">
  <div class="strategy-exhibit usdr-linear"><div class="strategy-bar"><div class="strategy-tabs" role="tablist" aria-label="Research barriers">
   ${strategyItems.map((item,i)=>`<button type="button" role="tab" id="research-tab-${i}" aria-controls="research-panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}">${item.title}</button>`).join('')}
