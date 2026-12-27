@@ -1,5 +1,5 @@
 import {initializeSegmentedTabs} from '../shared/responsive-viewers.js?v=tanooki1';
-import {prototypeLink} from './onboarding-viewer.js?v=linear5';
+import {prototypeLink} from './onboarding-viewer.js?v=copy-edit1';
 const versions=[
  {id:'original',title:'Original',screens:[['Collapsed contract listing',['Contracts expand within the list, with actions situated below','This layout made content harder to navigate'],'contracts-v3-01.png','contracts'],['Expanded contract details',['Long sequence of nested actions','Separate panel for actions and signatories'],'contracts-v3-02.png','contracts','contracts-original-detail-mobile@2x.png']]},
  {id:'exploration',title:'Exploration',screens:[['Contracts listing',['Simplified page design','Each agreement now opens on a dedicated page'],'contracts-v3-05.png','contracts'],['Contract detail workspace',['Cleaner design for contract details, but actions feel disconnected'],'contracts-v3-06.png','contracts/client-agreement-2026','contracts-exploration-detail-mobile@2x.png']]},

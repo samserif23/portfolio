@@ -1,4 +1,4 @@
-import {PrototypeViewer,prototypeLink} from './onboarding-viewer.js?v=linear5';
+import {PrototypeViewer,prototypeLink} from './onboarding-viewer.js?v=copy-edit1';
 import {initializePathViewer} from './responsive.js?v=linear5';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
