@@ -4,7 +4,7 @@ import {initializeCarousel} from '../shared/responsive-viewers.js?v=tab-overflow
 
 function SearchIntro(){
  const problem=TitanSplit(
-  '<h2 id="search-title" class="type-display-h2">Search: Users were struggling with a central workflow.</h2>',
+  '<h2 id="search-title" class="type-display-h2">Search: Making a central workflow easier to use.</h2>',
   `<p>Although search was central to everyday work in Titan, our client’s product owner told us that users found it difficult to navigate and adoption was low.</p>`+
   `<p>Our team spoke with users regularly, but structured, documented interviews were new to us. I proposed a usability study and shared the goals, interview plan, and draft questions with stakeholders to get their support.</p>`+
   `<p>I ran eight sessions with managers and individual contributors, recruited from what we knew about their search habits and the product owner’s recommendations. Some searched often and others tended to avoid it. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
@@ -80,7 +80,7 @@ function FocusSearches(){
  const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
   {title:'Before &amp; after',media:SearchComparison()},
   {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle lets users expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
-  {title:'Filter modals',lead:'Filter modals.',body:'I designed filter modals that gave users shortcuts to common fields such as role, due date, and organization, and added them to our growing design library.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
+  {title:'Filter modals',lead:'Filter modals.',body:'I designed filter modals that gave users shortcuts to common fields such as role, due date, and organization, and added them to our growing design library.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal, and module')}</div>`}
  ]});
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-focus-title" class="type-h3">Using research and usage data to focus everyday searches</h3>'+
