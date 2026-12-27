@@ -6,7 +6,7 @@ import {DashboardChapter} from './dashboard.js?v=v1review';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `<span class="copy-review-new">Improving how 550+ enterprise users find information and prioritize work.</span>`,
-  supporting: `<span class="copy-review-new">Titan consolidated multiple legacy applications into a single platform for National Nuclear Security Administration facilities. As the platform grew, so did the complexity of its users' day-to-day workflows.</span>`,
+  supporting: `<span class="copy-review-new">I led the search redesign and dashboard design, helping Titan accommodate new teams and increasingly complex workflows. Average daily searches rose 46% to 2,200 in the month following the search release.</span>`,
   engagements:
     '<div><p class="type-eyebrow">Role</p><p class="type-body">Lead UX Designer</p></div>' +
     '<div><p class="type-eyebrow">Contributions</p><p class="type-body">Usability interviews and synthesis<br>Concept development and prototyping<br>Design systems</p></div>' +

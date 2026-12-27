@@ -30,7 +30,7 @@ function FocusSearches(){
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-focus-title" class="type-h3">Using research and usage data to focus everyday searches</h3>'+
   `<p>While interviews revealed that users were overwhelmed by the number of search fields, usage data showed that most searches relied on only a small subset of them.</p>`+
-  `<p>I recommended prioritizing those fields in the default search view while keeping less frequently used fields accessible through an expanded, advanced search view. This would simplify everyday searches and reduce initial load times by loading fewer fields, while preserving access to advanced search options.</p>`+
+  `<p>I recommended prioritizing those fields in the default search view while keeping less frequently used fields accessible through an expanded, advanced search view. <span class="copy-review-new">Our engineering team’s measurements showed that the search view loaded 3× as quickly with fewer fields shown by default.</span></p>`+
   '<p>I also designed filter modals for common fields such as role, due date, and organization, as part of the design system.</p>'
  )+tabs});
 }
@@ -43,14 +43,31 @@ function VisibleValues(){
 }
 
 function ReviewingRecords(){
- const flyouts=[['v1','V1','Flyout version 1'],['v2','V2','Flyout version 2'],['v3','V3','Flyout version 3'],['final','Final','Final flyout']];
+ const flyouts=[
+  ['v1','V1','Record preview with task names and due dates',
+   'The preview showed tasks and due dates but gave little context for each alert.'],
+  ['v2','V2','Expanded alert descriptions and a progress bar',
+   'I added details to alerts and notifications. The progress bar was still hard to interpret and calculate.'],
+  ['v3','V3','Workflow summary with a status icon for each step',
+   'I replaced the bar with a status for each step. Users still couldn’t open alerts from the preview.'],
+  ['final','Final','Record preview with an Open link and navigation arrows',
+   'I added direct links to alerts and arrows to move between records without leaving the results.']
+ ];
  return TitanSection({id:'search-preview',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-preview-title" class="type-h3">Reviewing records without leaving the results</h3>'+
   '<p>Managers needed more than a list of results; they wanted to see each record’s status, next step, due date, and owner.</p>'+
   '<p>Since opening a record took them away from search and required a lengthy load, I developed a preview that surfaced those details alongside the results.</p>'+
   '<p>Through successive iterations, I introduced navigation between records, improved the visual hierarchy of workflow statuses, and added direct links to related alerts and notifications. Users could review multiple records and identify next steps without repeatedly leaving their search results.</p>'
  )+TitanFigure('search/search-preview-panel.png','Record preview panel beside the search results','The preview panel with a sample notification and record workflow summary. Users can quickly navigate search results through the preview panel arrows.',{frame:false})+
- `<figure class="titan-figure titan-figure-full titan-flyouts"><div class="titan-flyout-grid">${flyouts.map(([file,label,alt])=>`<div><p class="type-eyebrow titan-frame-label">${label}</p>${TitanImage(`search/search-flyout-${file}.png`,alt)}</div>`).join('')}</div><figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner. Users responded positively to the usefulness of the preview during testing.</figcaption></figure>`});
+ `<figure id="preview-iterations" class="titan-figure titan-figure-full titan-flyouts">
+   <div class="titan-flyout-grid">${flyouts.map(([file,label,alt,note])=>`
+    <div>
+     <p class="type-eyebrow titan-frame-label">${label}</p>
+     ${TitanImage(`search/search-flyout-${file}.png`,alt)}
+     <p class="type-caption titan-flyout-note copy-review-new">${note}</p>
+    </div>`).join('')}
+   </div>
+   <figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner. Users responded positively to the usefulness of the preview during testing.</figcaption></figure>`});
 }
 
 function SearchOutcome(){

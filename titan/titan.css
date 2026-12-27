@@ -57,10 +57,12 @@ html[data-case-study="titan"] .titan-points article{border-top:1px solid #D4D4D4
 html[data-case-study="titan"] .titan-points h3{margin:0 0 12px;max-width:none}
 html[data-case-study="titan"] .titan-points p{margin:0;color:var(--muted)}
 /* Flyout iterations: one row, 2×2 below 1024. */
-html[data-case-study="titan"] .titan-flyouts{margin-top:64px}
+html[data-case-study="titan"] .titan-flyouts{margin-top:64px;scroll-margin-top:128px}
 html[data-case-study="titan"] .titan-flyout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-/* The first 105px of each 1599 × 2115 source repeat the HTML label. */
-html[data-case-study="titan"] .titan-flyout-grid img{display:block;width:100%;height:auto;aspect-ratio:1599/2010;object-fit:cover;object-position:bottom}
+/* Show the UI between source rows 105 and 1835. Render labels and notes as live text. */
+html[data-case-study="titan"] .titan-flyout-grid img{display:block;width:100%;height:auto;aspect-ratio:1599/1731;object-fit:cover;object-position:center calc(100% * 105 / (2115 - 1731))}
+html[data-case-study="titan"] .titan-flyout-note{margin:12px 0 0}
+html[data-case-study="titan"] .titan-flyouts figcaption{margin-top:24px}
 /* Outcome band: black, light text. */
 html[data-case-study="titan"] .titan-dark{color:#FFFFFF}
 html[data-case-study="titan"] .titan-dark .type-eyebrow{margin:0 0 16px;color:#BDBDBD}
