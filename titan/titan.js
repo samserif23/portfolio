@@ -1,8 +1,8 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=copy-edit1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=responsive1';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=responsive3';
-import {DashboardChapter} from './dashboard.js?v=responsive3';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=copy-edit1';
+import {DashboardChapter} from './dashboard.js?v=copy-edit1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
@@ -15,8 +15,8 @@ const hero = CaseStudyHero({
   reviewSettings: false
 });
 const metadata = [
-  ['Problem', `Users were struggling to navigate a complex search interface and had to look across multiple modules to keep track of their assignments, deadlines, and team progress.`],
-  ['Role', `I led the search usability research and redesign as the sole designer. I later took the lead on the dashboard, building on early explorations with another designer. Throughout both initiatives, I worked closely with product and engineering.`],
+  ['Problem', `Users struggled with a complex search interface and had to check multiple modules to track their assignments, deadlines, and team progress.`],
+  ['Role', `As the sole designer on search, I led the usability research and redesign. I later took the lead on the dashboard, building on early explorations with another designer, and worked closely with product and engineering on both.`],
   ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
   ['Impact', `<span class="copy-review-new">The search view loaded 3× as quickly with fewer fields shown by default, according to measurements from our engineering team.</span> Average daily searches rose 46% to 2,200 in the month after release. <span class="copy-review-new">Users also began sharing and exporting dashboards.</span>`],
 ];
@@ -24,13 +24,13 @@ const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections'
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
 
 const glance = AtAGlance({
-  headline: `I led two initiatives that expanded Titan’s capabilities, from helping users find and review individual records to giving teams a centralized view of their work.`,
+  headline: `I led two projects on Titan: one made individual records easier to find and review, and the other gave teams a central view of their work.`,
   metadata,
   index
 });
 const reflections = CaseStudyReflections([
-  ['Designing for different user needs', `Individual contributors struggled to choose from hundreds of search fields. Managers needed to know who was responsible for the next step. Looking back, I’d plan separate studies for each group. With contributors, I’d test which filters to show by default. With managers, I’d explore which details they needed in the results grid before opening a preview.`],
-  ['Measuring beyond adoption', `Average daily searches rose 46% in the month after release, but I still didn’t know whether managers were finding what they needed any faster. I’d ask them to find an overdue task with and without the preview, then compare how long it took and how often they identified the correct owner. If they found the task faster but missed the owner, I’d test placing the owner’s name next to the due date.`]
+  ['Designing for different user needs', `Individual contributors struggled to choose from hundreds of search fields, while managers needed to know who was responsible for the next step. Looking back, I’d plan a separate study for each group: one testing which filters contributors needed by default, and one exploring which details managers wanted in the results grid before opening a preview.`],
+  ['Measuring beyond adoption', `Search activity rose after release, but that didn’t tell me whether managers were finding what they needed any faster. Next time, I’d ask them to find an overdue task with and without the preview, then compare how long it took and how often they identified the correct owner. If they were faster but missed the owner, I’d test placing the owner’s name next to the due date.`]
 ]);
 const credits = CaseStudySection({
   id: 'credits',

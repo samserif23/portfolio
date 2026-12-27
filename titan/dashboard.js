@@ -8,8 +8,7 @@ function DashboardIntro(){
  return TitanSection({id:'dashboard',background:'fafafa',content:TitanSplit(
   `<h2 id="dashboard-title" class="type-display-h2">Dashboard: Giving users a centralized view of their work.</h2>`,
   `<p>As Titan expanded, users struggled to keep track of their assignments, upcoming deadlines, and team progress. They navigated multiple modules to find relevant information or relied on managers to generate reports through Tableau.</p>
-   <p>We spoke with individual contributors, managers, and executive leadership to understand what information they needed to make informed decisions about their work.</p>
-   <p>Three questions emerged:</p>
+   <p>We spoke with individual contributors, managers, and executive leadership about the information they needed to make decisions. Three questions emerged:</p>
    <ul class="dashboard-questions">
     <li>What needs my attention right now?</li>
     <li>What are my upcoming priorities?</li>
@@ -21,16 +20,16 @@ function DashboardIntro(){
 function Explorations(){
  return TitanSection({id:'dashboard-explorations',background:'ffffff',content:TitanSplit('',
   `<h3 id="dashboard-explorations-title" class="type-h3">Finding the right home for the dashboard</h3>
-   <p>Alongside another designer, I explored two approaches to bringing dashboard functionality into Titan.</p>`
+   <p>Another designer and I explored two ways to bring a dashboard into Titan.</p>`
  )+`<div class="dashboard-comparison">
   <article>
    <h4 class="type-h4">First exploration: Embedded widgets</h4>
-   <p>We initially explored placing widgets within existing module pages, giving users contextual information about their workload. However, users would still have to navigate between modules to get an overview of their work.</p>
+   <p>We first tried placing widgets on existing module pages, close to the related work. But users would still have had to move between modules to see their overall workload.</p>
    ${exhibit('first-pass','Widgets embedded in a Titan module')}
   </article>
   <article>
    <h4 class="type-h4">Second exploration: Standalone dashboard</h4>
-   <p>We moved toward a centralized dashboard with independent widgets. This addressed the navigation problem, but user feedback indicated a preference for a more structured layout with clearer information hierarchy.</p>
+   <p>We then moved to a central dashboard with independent widgets. That solved the navigation problem, but users told us they wanted a clearer, more structured layout.</p>
    ${exhibit('second-pass','Standalone dashboard with independent widgets')}
   </article>
  </div>`});
@@ -39,8 +38,7 @@ function Explorations(){
 function Workshop(){
  return TitanSection({id:'dashboard-workshop',background:'fafafa',content:TitanSplit('',
   `<h3 id="dashboard-workshop-title" class="type-h3">Defining priorities with users</h3>
-   <p>After the initial explorations, I took over as the sole designer on the dashboard initiative.</p>
-   <p>Our team held a workshop with users to better understand what information the dashboard should surface and how users would interact with it. I helped facilitate discussions and prioritization exercises that informed the dashboard's requirements.</p>
+   <p>After those explorations, I took over as the sole designer on the dashboard. Our team held a workshop with users to learn what it should show and how they would use it, and I helped facilitate the discussions and prioritization exercises that shaped its requirements.</p>
    <table class="dashboard-needs type-body">
     <caption>Three needs emerged:</caption>
     <thead><tr><th scope="col">User need</th><th scope="col">Design implication</th></tr></thead>
@@ -56,17 +54,16 @@ function Workshop(){
 function DashboardDesign(){
  return TitanSection({id:'dashboard-design',background:'ffffff',content:TitanSplit('',
   `<h3 id="dashboard-design-title" class="type-h3">Organizing information around users' priorities</h3>
-   <p>Drawing on user feedback, I developed a column-based layout that organized information into distinct, customizable groups. Users could scan multiple categories of information on a single page, with the flexibility to organize their dashboards around their individual responsibilities.</p>`
+   <p>Based on that feedback, I designed a column layout that sorted information into customizable groups. Users could scan several categories on one page and arrange them around their own responsibilities.</p>`
  )+exhibit('final','Final dashboard organized into customizable columns')+
  exhibit('record-preview','Expanded record preview within the dashboard')+
- TitanSplit('',`<p>I also incorporated record previews within widgets, allowing users to move from an overview of their work to the underlying records without navigating away from the dashboard.</p>`,'dashboard-takeaway')});
+ TitanSplit('',`<p>I also added record previews to the widgets, so users could go from the overview to the underlying records without leaving the dashboard.</p>`,'dashboard-takeaway')});
 }
 
 function Widgets(){
  return TitanSection({id:'dashboard-widgets',background:'fafafa',content:TitanSplit('',
   `<h3 id="dashboard-widgets-title" class="type-h3">Making room for new information and visualizations</h3>
-   <p>As Titan continued to expand, we needed a dashboard that could accommodate new datasets without introducing inconsistent interactions.</p>
-   <p>I developed reusable patterns for widget headers, tables, and filtering, giving us a consistent foundation for adding new visualizations.</p>`
+   <p>As Titan expanded, the dashboard had to take on new datasets without each one behaving differently. I developed reusable patterns for widget headers, tables, and filters that we could build on as we added visualizations.</p>`
  )+exhibit('add-widget','Interface for adding a widget to a dashboard')+
  TitanSplit('','<p>Users could add, remove, and configure widgets to tailor the dashboard to their needs.</p>','dashboard-takeaway')});
 }
@@ -75,7 +72,7 @@ function DashboardOutcome(){
  return TitanSection({id:'dashboard-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
   '<p class="type-eyebrow">Outcome</p>',
   `<h3 id="dashboard-outcome-title" class="type-h3">Early adoption of a centralized workspace.</h3>
-   <p>The dashboard launched in October 2023, with early signs of adoption through page views, engagement, sharing, and exporting.</p>
+   <p>The dashboard launched in October 2023, and page views, sharing, and exports showed early signs of adoption.</p>
    <p>Users could now see urgent assignments, upcoming deadlines, and team progress in Titan, then preview the records behind each widget without switching to a separate reporting tool.</p>`,
   'titan-outcome'
  )});
