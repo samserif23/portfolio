@@ -331,3 +331,6 @@
 
 .tanooki-responsive #find .find-search-closing.find-search-tension,
 .tanooki-responsive #find .find-search-closing .search-recommendation:first-child{margin-top:0}
+
+/* Full-width background bands use 100vw, which includes a classic scrollbar. Clip the excess; unlike hidden, clip keeps sticky positioning working. */
+#app{overflow-x:clip}
