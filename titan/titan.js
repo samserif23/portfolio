@@ -1,7 +1,7 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=v1review';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=compare1';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=search-review2';
 import {DashboardChapter} from './dashboard.js?v=titan-context1';
 const hero = CaseStudyHero({
   project: '<span class="copy-review-new">Titan · </span>NNSA',

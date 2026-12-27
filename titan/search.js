@@ -5,7 +5,8 @@ import {initializeCarousel} from '../shared/responsive-viewers.js?v=tab-overflow
 function SearchIntro(){
  const problem=TitanSplit(
   '<h2 id="search-title" class="type-display-h2">Search: Users were struggling with a central workflow.</h2>',
-  `<p>Although search was central to everyday work in Titan, our client’s product owner told us that users found it difficult to navigate and adoption was low. I proposed usability research to understand what was getting in their way.</p>`+
+  `<p>Although search was central to everyday work in Titan, our client’s product owner told us that users found it difficult to navigate and adoption was low.</p>`+
+  `<p class="copy-review-new">Our team spoke with users regularly, but structured, documented interviews were new to us. I proposed a usability study and shared the goals, interview plan, and draft questions with stakeholders to get their support.</p>`+
   `<p>I ran eight sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. We recruited participants based on what we knew about their search habits and the product owner's recommendations. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
  );
  const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
@@ -53,13 +54,24 @@ export function initializeSearchComparison(){
  const status=comparison.querySelector('[aria-live]');
  const narrow=matchMedia('(max-width:800px)');
  const slides=[...track.children];
+ let current=0;
+ // Keep the activated arrow focused at the boundary. Native disabled drops focus.
+ function setUnavailable(button,unavailable){
+  button.setAttribute('aria-disabled',String(unavailable));
+  button.tabIndex=unavailable?-1:0;
+ }
  function update(index){
+  current=index;
+  setUnavailable(previous,index===0);
+  setUnavailable(next,index===slides.length-1);
   const label=slides[index].querySelector('.titan-frame-label').textContent;
   const text=`${label} · ${index+1} / ${slides.length}`;
   if(status.textContent!==text)status.textContent=text;
   slides.forEach((slide,i)=>{slide.inert=narrow.matches && i!==index;});
  }
- const carousel=initializeCarousel(track,{previous,next,onChange:update});
+ const carousel=initializeCarousel(track,{onChange:update});
+ previous.addEventListener('click',()=>{if(current>0)carousel.go(current-1);});
+ next.addEventListener('click',()=>{if(current<slides.length-1)carousel.go(current+1);});
  function syncLayout(){
   track.tabIndex=narrow.matches?0:-1;
   carousel.reset();
@@ -121,7 +133,7 @@ function ReviewingRecords(){
 function SearchOutcome(){
  return TitanSection({id:'search-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
   `<p class="type-eyebrow">Outcome</p><p class="titan-metric">+46%</p><p class="titan-metric-note">Increase in average daily searches in the month following release.</p>`,
-  `<h3 id="search-outcome-title" class="type-h3">Growing engagement with a central workflow.</h3><p>Average daily searches rose to 2,200 following the release of the search improvements, according to internal analytics shared by our engineering team. We also received positive feedback from users.</p>`,
+  `<h3 id="search-outcome-title" class="type-h3 copy-review-new">Average daily searches rose to 2,200.</h3><p><span class="copy-review-new">Our engineering team shared internal analytics showing the increase in search volume.</span> We also received positive feedback from users.</p>`,
   'titan-outcome'
  )});
 }
