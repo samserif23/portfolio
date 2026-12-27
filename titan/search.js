@@ -6,7 +6,7 @@ function SearchIntro(){
  const problem=TitanSplit(
   '<h2 id="search-title" class="type-display-h2">Search: Users were struggling with a central workflow.</h2>',
   `<p>Although search was central to everyday work in Titan, our client’s product owner told us that users found it difficult to navigate and adoption was low.</p>`+
-  `<p class="copy-review-new">Our team spoke with users regularly, but structured, documented interviews were new to us. I proposed a usability study and shared the goals, interview plan, and draft questions with stakeholders to get their support.</p>`+
+  `<p>Our team spoke with users regularly, but structured, documented interviews were new to us. I proposed a usability study and shared the goals, interview plan, and draft questions with stakeholders to get their support.</p>`+
   `<p>I ran eight sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. We recruited participants based on what we knew about their search habits and the product owner's recommendations. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
  );
  const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
@@ -35,8 +35,8 @@ function SearchComparison(){
   </div>
   <div class="titan-before-after" aria-label="Search modal comparison">
    ${views.map(([view,stage,detail,alt,note])=>`<div data-view="${view}" data-stage="${stage}">
-    <p class="type-eyebrow titan-frame-label">${stage}<span class="copy-review-new"> · ${detail}</span></p>
-    <p class="type-caption copy-review-new">${note}</p>
+    <p class="type-eyebrow titan-frame-label">${stage} · ${detail}</p>
+    <p class="type-caption">${note}</p>
     ${TitanFrame(`search/search-modal-${stage.toLowerCase()}.png`,alt)}
    </div>`).join('')}
   </div>
@@ -129,7 +129,7 @@ function ReviewingRecords(){
 function SearchOutcome(){
  return TitanSection({id:'search-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
   `<p class="type-eyebrow">Outcome</p><p class="titan-metric">+46%</p><p class="titan-metric-note">Increase in average daily searches in the month following release.</p>`,
-  `<h3 id="search-outcome-title" class="type-h3 copy-review-new">Average daily searches rose to 2,200.</h3><p><span class="copy-review-new">Our engineering team shared internal analytics showing the increase in search volume.</span> We also received positive feedback from users.</p>`,
+  `<h3 id="search-outcome-title" class="type-h3">Average daily searches rose to 2,200.</h3><p>Internal analytics showed a 46% increase in average daily searches following release. We also received positive feedback from users.</p>`,
   'titan-outcome'
  )});
 }

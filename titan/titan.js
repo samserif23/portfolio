@@ -6,7 +6,7 @@ import {DashboardChapter} from './dashboard.js?v=responsive3';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
-  supporting: `<span class="copy-review-new">At Cadre5, I led the search redesign and dashboard design for Titan, an enterprise database platform used by National Nuclear Security Administration (NNSA) facilities.</span> Average daily searches rose 46% to 2,200 in the month following the search release.`,
+  supporting: `At Cadre5, I led the search redesign and dashboard design for Titan, an enterprise database platform used by National Nuclear Security Administration (NNSA) facilities. Average daily searches rose 46% to 2,200 in the month following the search release.`,
   engagements:
     '<div><p class="type-eyebrow">Role</p><p class="type-body">Lead UX Designer</p></div>' +
     '<div><p class="type-eyebrow">Contributions</p><p class="type-body">Usability interviews and synthesis<br>Concept development and prototyping<br>Design systems</p></div>' +
@@ -18,7 +18,7 @@ const metadata = [
   ['Problem', `Users were struggling to navigate a complex search interface and had to look across multiple modules to keep track of their assignments, deadlines, and team progress.`],
   ['Role', `I led the search usability research and redesign as the sole designer. I later took the lead on the dashboard, building on early explorations with another designer. Throughout both initiatives, I worked closely with product and engineering.`],
   ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
-  ['Impact', `<span class="copy-review-new">Engineering found that the search view loaded 3× as quickly with fewer fields shown by default.</span> Average daily searches rose 46% to 2,200 in the month after release. <span class="copy-review-new">Users also began sharing and exporting dashboards.</span>`],
+  ['Impact', `<span class="copy-review-new">The search view loaded 3× as quickly with fewer fields shown by default, according to measurements from our engineering team.</span> Average daily searches rose 46% to 2,200 in the month after release. <span class="copy-review-new">Users also began sharing and exporting dashboards.</span>`],
 ];
 const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
