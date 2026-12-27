@@ -1,4 +1,4 @@
-import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=review-linear1';
+import {ElevatedContracts,initializeElevatedContracts} from './elevated-contracts.js?v=captions1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 // Brightlines contracts viewer with linear tabs. Same markup and logic as the case study; only the options differ.
