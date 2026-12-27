@@ -1,5 +1,5 @@
 import {grantCaptions} from './grant-viewer.js?v=grant-width1';
-import {initializeUSDRResponsive} from './responsive.js?v=dashboard1';
+import {initializeUSDRResponsive} from './responsive.js?v=captions1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=copy-edit1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
@@ -56,7 +56,7 @@ const chapters=[
 ];
 function MediaSlots(slots=[]){return slots.length?`<div class="draft-slots">${slots.map(label=>`<div class="draft-slot"><span class="type-caption">${label}</span></div>`).join('')}</div>`:'';}
 function GrantCollaborationSection(child,sectionTitle){
- const phones=`<figure class="usdr-mobile-preview" id="grant-mobile-preview"><div class="usdr-phone-grid">${[['grant-main','Grant detail main'],['grant-description','Grant description'],['grant-final','Grant detail final']].map(([file,label])=>`<img class="usdr-phone-image" src="../assets/usdr/${file}.png" alt="${label}" loading="lazy">`).join('')}</div></figure>`;
+ const phones=`<figure class="usdr-mobile-preview" id="grant-mobile-preview"><div class="usdr-phone-grid">${[['grant-main','Follow a grant and leave a note','Mobile grant page with a Follow button, a note field, and notes from other applicants'],['grant-description','Read the grant description','Mobile grant page with the description section expanded'],['grant-final','Share a grant with a team','Mobile grant page with notes, an applied prompt, and a menu for sharing the grant with a team']].map(([file,title,alt])=>`<img class="usdr-phone-image" src="../assets/usdr/${file}.png" alt="${alt}" data-title="${title}" loading="lazy">`).join('')}</div></figure>`;
  return `<section id="${child.id}" class="draft-subsection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening usdr-grant-intro">${sectionTitle?`<h2 id="designs-title" class="type-display-h2">${sectionTitle}</h2>`:""}<div class="usdr-section-copy"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3>${child.intro}</div></div>${GrantIterationViewer([1,2,3,'final'].map(v=>`../assets/usdr/grant-iteration-${v}.png`),{"versions": ["(V1) Mark as Interested", "(V2) Adding Context", "(V3) Dropdown Exploration", "(V4) Leave a Note"], captions:grantCaptions})}<div class="v3-editorial dish-opening"><div class="usdr-section-copy">${child.closing}</div></div>${phones}</section>`;
 }
 function HumanConnectionSection(child){
@@ -65,14 +65,14 @@ function HumanConnectionSection(child){
  return `<section id="${child.id}" class="draft-subsection usdr-human-connection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening"><div class="usdr-section-copy"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3>${intro}</div></div><div class="usdr-component-grid">${captions.map((caption,i)=>`<figure><div class="usdr-component-image"><img src="../assets/usdr/share-v${i}.png" alt="Share grant modal — avatar iteration V${i}" loading="lazy"></div><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>`;
 }
 const directoryScreens = [
- {id:'users', file:'users-tab', alt:'Federal Grant Finder People directory',
+ {id:'users', file:'users-tab', title:'People directory', alt:'Federal Grant Finder People directory',
   profile:['profile','to-profile','Open Gretchen Mango’s profile']},
- {id:'teams', file:'teams-tab', alt:'Federal Grant Finder Teams directory V3',
+ {id:'teams', file:'teams-tab', title:'Teams directory', alt:'Federal Grant Finder Teams directory',
   profile:['team-profile','to-team-profile','Open State of Nevada Administrative Services team profile']},
- {id:'dashboard', file:'dashboard-tab', alt:'Federal Grant Finder Dashboard — active grants, latest activity, and followers'},
- {id:'team-profile', file:'team-profile-v3', alt:'Administration: Administrative Services team profile V3, State of Nevada',
+ {id:'dashboard', file:'dashboard-tab', title:'Network activity dashboard', alt:'Federal Grant Finder Dashboard — active grants, latest activity, and followers'},
+ {id:'team-profile', file:'team-profile-v3', title:'Team profile', alt:'Administration: Administrative Services team profile, State of Nevada',
   back:['teams','team-profile-back','Back to Teams directory']},
- {id:'profile', file:'user-profile-v3', alt:'Gretchen Mango user profile V3',
+ {id:'profile', file:'user-profile-v3', title:'Individual profile', alt:'Gretchen Mango user profile',
   back:['users','profile-back','Back to People directory']}
 ];
 const directoryTabs = [
@@ -80,11 +80,11 @@ const directoryTabs = [
  ['users','to-people','View People'],
  ['teams','to-teams','View Teams']
 ];
-function directoryPage({id,file,alt,profile,back}){
+function directoryPage({id,file,title,alt,profile,back}){
  const links=back ? [back] : directoryTabs.filter(([target])=>target!==id);
  if(profile) links.push(profile);
  return `<div class="usdr-directory-page" data-directory-page="${id}" ${id==='users'?'':'hidden'}>
-   <img class="usdr-network-screen" src="../assets/usdr/${file}.png" alt="${alt}" loading="eager">
+   <img class="usdr-network-screen" src="../assets/usdr/${file}.png" alt="${alt}" data-title="${title}" loading="eager">
    ${links.map(([target,position,label])=>`<button type="button" class="usdr-directory-hotspot ${position}" data-directory-target="${target}" aria-label="${label}"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button>`).join('')}
  </div>`;
 }
