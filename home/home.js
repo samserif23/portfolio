@@ -15,7 +15,7 @@ const entries = [
 ];
 const education = [
   {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid work on Phoenix Magazine and ASAP journals']},
-  {year:'2018–2019', name:'Paris College of Art', details:['Masters of Art, Design for Social Impact']},
+  {year:'2018–2019', name:'Paris College of Art', details:['Master of Arts, Design for Social Impact']},
   {year:'2021', name:'Ask Like A Pro', details:['UX research certification']}
 ];
 
