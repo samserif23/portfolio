@@ -1,6 +1,5 @@
 import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
 
-const ph = (t) => `<span class="copy-placeholder">${t}</span>`;
 const entries = [
   {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', mark:'#E8DFC9', title:'Bringing clarity to products as they take shape and grow.',
    desc:'Led user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
@@ -8,12 +7,11 @@ const entries = [
   {year:'2024', org:'US Digital Response', role:'Product Designer', mark:'#111111', title:'From finding grants to finding partners.',
    desc:'Designed collaboration features and refined UX strategy for a grant platform serving 530+ state and local governments.',
    href:'../usdr/', thumb:['#13294B','#FFFFFF','#2F5BEA']},
-  {year:'2019', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:ph('[Case study title in impact speech]'),
-   desc:ph('[Two lines about what you did here, who it was for and the impact it had.]'),
+  {year:'<span class="copy-review-new">2022–2023</span>', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:'Improving how 550+ enterprise users find information and prioritize work.',
+   desc:'<span class="copy-review-new">Redesigned search and led dashboard design for Titan. The search view loaded 3× as quickly, and average daily searches rose 46% in the month after release.</span>',
    href:'../titan/', thumb:['#C7C0E6','#FFFFFF','#1F1A3A']},
   {year:'2016–2018', org:'Motivate', role:'UX Designer', mark:'#E8501F', title:'',
-   desc:'Design work for clients including Mediacom and Ad Council. ' + ph('[Add what you did and the impact.]'),
-   more:{label:'More visual work in the Index', href:'#'}}
+   desc:'Design work for clients including Mediacom and Ad Council.'}
 ];
 const education = [
   {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid work on Phoenix Magazine and ASAP journals']},
@@ -28,21 +26,20 @@ const entry = (e) => `<li class="home-entry">
 ${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</a>` : e.title}</h3>` : ''}
 <p class="home-desc">${e.desc}</p>
 ${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">READ CASE STUDY →</a>` : ''}</div>` : ''}
-${e.more ? `<a class="home-more" href="${e.more.href}">${e.more.label} <span aria-hidden="true">→</span></a>` : ''}
 </div>
 <div class="home-thumb-cell">${e.thumb ? `<a class="home-thumb" href="${e.href}" aria-label="${e.org} case study" style="background:${e.thumb[0]}"><i class="a" aria-hidden="true" style="background:${e.thumb[1]}"></i><i class="b" aria-hidden="true" style="background:${e.thumb[2]}"></i></a>` : ''}</div>
 </li>`;
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
 <a class="home-wordmark" href="#top"><img src="../assets/profile-picture.png" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
-<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about" class="optional">About</a><a href="#" class="optional">Index</a><a class="home-contact" href="#contact">Contact</a></nav>
+<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about" class="optional">About</a><a class="home-contact" href="#contact">Contact</a></nav>
 </div></header>`;
 
 const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <h1 class="type-display-h3">I’m a senior product designer with a soft spot for complicated problems and a knack for making them simpler.</h1>
 <p class="home-sub">8+ years helping teams work out what matters to their users, then making it come together.</p>
 <img class="home-portrait" src="../assets/profile-picture.png" alt="Samuel Bendriem" width="160" height="160">
-<div class="home-next"><span class="type-eyebrow">Next</span><strong>${ph('[What you’re looking for next]')}</strong><span class="sub">${ph('[Type of work and timing]')}</span><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div><p class="home-note">${ph('[Re-add proof points?]')}</p>
+<div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
 </section>`;
 
 const work = `<section class="home-wrap home-work" id="work" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;

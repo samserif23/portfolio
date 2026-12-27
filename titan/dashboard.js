@@ -74,8 +74,7 @@ function Widgets(){
 function DashboardOutcome(){
  return TitanSection({id:'dashboard-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
   '<p class="type-eyebrow">Outcome</p>',
-  `<p class="type-eyebrow">Part 2 · Dashboard</p>
-   <h3 id="dashboard-outcome-title" class="type-h3">Early adoption of a centralized workspace.</h3>
+  `<h3 id="dashboard-outcome-title" class="type-h3">Early adoption of a centralized workspace.</h3>
    <p>The dashboard launched in October 2023, with early signs of adoption through page views, engagement, sharing, and exporting.</p>
    <p>By bringing reporting capabilities into Titan, we gave users a way to monitor their work without relying on a separate reporting platform.</p>
    <p>For the first time, users could see what needed their immediate attention, what was coming up, and how their organization was progressing, all in one place.</p>`,

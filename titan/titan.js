@@ -1,24 +1,24 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=v1review';
-import {SearchChapter} from './search.js?v=v1review';
-import {DashboardChapter} from './dashboard.js?v=v1review';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=compare1';
+import {DashboardChapter} from './dashboard.js?v=titan-context1';
 const hero = CaseStudyHero({
-  project: 'NNSA',
+  project: '<span class="copy-review-new">Titan · </span>NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
-  supporting: `I led the search redesign and dashboard design, helping Titan accommodate new teams and increasingly complex workflows. Average daily searches rose 46% to 2,200 in the month following the search release.`,
+  supporting: `<span class="copy-review-new">At Cadre5, I led the search redesign and dashboard design for Titan, an enterprise database platform used by National Nuclear Security Administration (NNSA) facilities.</span> Average daily searches rose 46% to 2,200 in the month following the search release.`,
   engagements:
     '<div><p class="type-eyebrow">Role</p><p class="type-body">Lead UX Designer</p></div>' +
     '<div><p class="type-eyebrow">Contributions</p><p class="type-body">Usability interviews and synthesis<br>Concept development and prototyping<br>Design systems</p></div>' +
     '<div><p class="type-eyebrow">Timeline</p><p class="type-body">2022–2023</p></div>',
   portrait: '../assets/profile-picture.png',
-  reviewSettings: 'basic'
+  reviewSettings: false
 });
 const metadata = [
   ['Problem', `Users were struggling to navigate a complex search interface and had to look across multiple modules to keep track of their assignments, deadlines, and team progress.`],
   ['Role', `I led the search usability research and redesign as the sole designer. I later took the lead on the dashboard, building on early explorations with another designer. Throughout both initiatives, I worked closely with product and engineering.`],
   ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
-  ['Impact', `Average daily searches rose 46% to 2,200 in the month after release. The new dashboard saw early adoption, with users sharing and exporting dashboards.`],
+  ['Impact', `<span class="copy-review-new">Engineering found that the search view loaded 3× as quickly with fewer fields shown by default.</span> Average daily searches rose 46% to 2,200 in the month after release. <span class="copy-review-new">Users also began sharing and exporting dashboards.</span>`],
 ];
 const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
@@ -52,12 +52,12 @@ function mountHeroImage(){
  document.querySelector('.hero').classList.add('has-hero-gallery');
  glance.classList.add('after-hero-gallery');
 }
-document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study draft">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ContactFooter({project:'titan'});
+document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ContactFooter({project:'titan'});
 mountHeroImage();
 initializeTitanTabs();
+initializeSearchComparison();
 initializeTabOverflow(document.querySelector('main'));
 initializePatternReveal();
-initializeReviewSettings();
 const header=document.querySelector('.site-header');
 function updateHeader(){header.classList.toggle('over-content',document.querySelector('.hero').getBoundingClientRect().bottom<=header.getBoundingClientRect().height/2);}
 window.addEventListener('scroll',updateHeader,{passive:true});window.addEventListener('resize',updateHeader);updateHeader();

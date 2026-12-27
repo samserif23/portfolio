@@ -1,5 +1,6 @@
 // Part 1: Search (sections 1–6 of the V3 design).
 import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=v1review';
+import {initializeCarousel} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 function SearchIntro(){
  const problem=TitanSplit(
@@ -21,10 +22,56 @@ function SearchIntro(){
  return TitanSection({id:'search',background:'fafafa',content:problem+sitemap+findings});
 }
 
+function SearchComparison(){
+ const views=[
+  ['before','Before','All search fields in one scrolling list',
+   'Users had to scan a list of hundreds of search fields.'],
+  ['after','After','Simple search with a field finder and two checked fields',
+   'Users saw common fields first and could find a field by name.'],
+  ['selected','After','Edited search title and only the two selected fields visible',
+   'Users could show only selected fields and edit the search title.']
+ ];
+ return `<div class="titan-comparison">
+  <div class="titan-comparison-controls">
+   <span class="type-eyebrow" aria-live="polite" aria-atomic="true"></span>
+   <button type="button" aria-label="Previous search view">←</button>
+   <button type="button" aria-label="Next search view">→</button>
+  </div>
+  <div class="titan-before-after" aria-label="Search modal comparison">
+   ${views.map(([view,label,alt,note])=>`<div data-view="${view}">
+    <p class="type-caption copy-review-new">${note}</p>
+    ${TitanFrame(`search/search-modal-${view==='before'?'before':'after'}.png`,alt,{label})}
+   </div>`).join('')}
+  </div>
+ </div>`;
+}
+
+export function initializeSearchComparison(){
+ const comparison=document.querySelector('.titan-comparison');
+ const track=comparison.querySelector('.titan-before-after');
+ const [previous,next]=comparison.querySelectorAll('button');
+ const status=comparison.querySelector('[aria-live]');
+ const narrow=matchMedia('(max-width:800px)');
+ const slides=[...track.children];
+ function update(index){
+  const label=slides[index].querySelector('.titan-frame-label').textContent;
+  const text=`${label} · ${index+1} / ${slides.length}`;
+  if(status.textContent!==text)status.textContent=text;
+  slides.forEach((slide,i)=>{slide.inert=narrow.matches && i!==index;});
+ }
+ const carousel=initializeCarousel(track,{previous,next,onChange:update});
+ function syncLayout(){
+  track.tabIndex=narrow.matches?0:-1;
+  carousel.reset();
+ }
+ narrow.addEventListener('change',syncLayout);
+ syncLayout();
+}
+
 function FocusSearches(){
  const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
   {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle menu provides an option to expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
-  {title:'Before &amp; after',lead:'Before &amp; after.',body:'Updates to the search modal allow users to edit search queries, find search fields easily, and show/hide unselected field values.',media:`<div class="titan-before-after"><div>${TitanFrame('search/search-modal-before.png','Search modal before the redesign',{label:'Before'})}</div><div>${TitanFrame('search/search-modal-after.png','Search modal after the redesign',{label:'After'})}</div></div>`},
+  {title:'Before &amp; after',lead:'Before &amp; after.',body:'Updates to the search modal allow users to edit search queries, find search fields easily, and show/hide unselected field values.',media:SearchComparison()},
   {title:'Filter modals',lead:'Filter modals.',body:'I created new filter modals as part of our expanding design library. Filters provide shortcuts to common search fields such as role, due date, and organization.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
  ]});
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
