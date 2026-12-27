@@ -1,6 +1,6 @@
 import {grantCaptions} from './grant-viewer.js?v=grant-width1';
 import {initializeUSDRResponsive} from './responsive.js?v=dashboard1';
-import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=about-trim1';
+import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=copy-edit1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
 const hero = CaseStudyHero({

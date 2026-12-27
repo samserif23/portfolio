@@ -1,4 +1,4 @@
-import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
+import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=copy-edit1';
 
 const entries = [
   {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', mark:'#E8DFC9', title:'Bringing clarity to products as they take shape and grow.',
@@ -7,15 +7,15 @@ const entries = [
   {year:'2024', org:'US Digital Response', role:'Product Designer', mark:'#111111', title:'From finding grants to finding partners.',
    desc:'Designed collaboration features and refined UX strategy for a grant platform serving 530+ state and local governments.',
    href:'../usdr/', thumb:['#13294B','#FFFFFF','#2F5BEA']},
-  {year:'<span class="copy-review-new">2022–2023</span>', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:'Improving how 550+ enterprise users find information and prioritize work.',
-   desc:'<span class="copy-review-new">Redesigned search and led dashboard design for Titan. The search view loaded 3× as quickly, and average daily searches rose 46% in the month after release.</span>',
+  {year:'2022–2023', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:'Improving how 550+ enterprise users find information and prioritize work.',
+   desc:'Redesigned search and led dashboard design for Titan, an enterprise database platform. The new search view loaded 3× as quickly, and average daily searches rose 46% in the month after release.',
    href:'../titan/', thumb:['#C7C0E6','#FFFFFF','#1F1A3A']},
   {year:'2016–2018', org:'Motivate', role:'UX Designer', mark:'#E8501F', title:'',
-   desc:'Design work for clients including Mediacom and Ad Council.'}
+   desc:'Designed for clients including Mediacom and the Ad Council.'}
 ];
 const education = [
-  {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid work on Phoenix Magazine and ASAP journals']},
-  {year:'2018–2019', name:'Paris College of Art', details:['Masters of Art, Design for Social Impact']},
+  {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid design work on Phoenix Magazine and ASAP journals']},
+  {year:'2018–2019', name:'Paris College of Art', details:['Master of Arts, Design for Social Impact']},
   {year:'2021', name:'Ask Like A Pro', details:['UX research certification']}
 ];
 

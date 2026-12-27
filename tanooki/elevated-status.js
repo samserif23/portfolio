@@ -1,5 +1,5 @@
 import {initializeSegmentedTabs} from '../shared/responsive-viewers.js?v=tanooki1';
-import {prototypeLink} from './onboarding-viewer.js?v=linear5';
+import {prototypeLink} from './onboarding-viewer.js?v=copy-edit1';
 const problems=[
  ['Every badge looked the same',['All badges used the same shape and color intensity'],['Mix of rounded and square badges, fills and outlines, and color lightness to create hierarchical patterns']],
  ['Orange meant two things',['Orange used for both interactive elements and statuses'],['Orange remained associated with actions','“Sent” moved to a lighter treatment to distinguish a completed state']],

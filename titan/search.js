@@ -7,14 +7,14 @@ function SearchIntro(){
   '<h2 id="search-title" class="type-display-h2">Search: Users were struggling with a central workflow.</h2>',
   `<p>Although search was central to everyday work in Titan, our client’s product owner told us that users found it difficult to navigate and adoption was low.</p>`+
   `<p>Our team spoke with users regularly, but structured, documented interviews were new to us. I proposed a usability study and shared the goals, interview plan, and draft questions with stakeholders to get their support.</p>`+
-  `<p>I ran eight sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. We recruited participants based on what we knew about their search habits and the product owner's recommendations. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
+  `<p>I ran eight sessions with managers and individual contributors, recruited from what we knew about their search habits and the product owner’s recommendations. Some searched often and others tended to avoid it. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
  );
- const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
+ const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','Simplified sitemap of Titan, showing how much of users’ work runs through search.',{width:'ten-center',frame:false});
  const findings=`<div class="titan-subsection">${TitanSplit('',
-  '<h3 class="type-h3">The problems showed up after users entered a query, too.</h3>'+
+  '<h3 class="type-h3">The problems continued after users entered a query.</h3>'+
   '<p>Across the eight sessions, I saw users struggle at three points: choosing search fields, checking whether results were relevant, and opening records to understand their details.</p>'+
-  '<p>Those findings shaped three changes I worked on with product and engineering. We reduced the fields shown at first, made searched values easier to verify in the results, and added record previews so users could review details without leaving the page.</p>'
- )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotating discovered pain points and opportunities.',{frame:false})}</div>`;
+  '<p>Those findings shaped three changes I worked on with product and engineering: showing fewer fields up front, making searched values easier to verify in the results, and adding record previews so users could review details without leaving the page.</p>'
+ )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotated with the pain points and opportunities we found.',{frame:false})}</div>`;
  return TitanSection({id:'search',background:'fafafa',content:problem+sitemap+findings});
 }
 
@@ -79,22 +79,21 @@ export function initializeSearchComparison(){
 function FocusSearches(){
  const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
   {title:'Before &amp; after',media:SearchComparison()},
-  {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle menu provides an option to expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
-  {title:'Filter modals',lead:'Filter modals.',body:'I created new filter modals as part of our expanding design library. Filters provide shortcuts to common search fields such as role, due date, and organization.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
+  {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle lets users expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
+  {title:'Filter modals',lead:'Filter modals.',body:'I designed filter modals that gave users shortcuts to common fields such as role, due date, and organization, and added them to our growing design library.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
  ]});
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-focus-title" class="type-h3">Using research and usage data to focus everyday searches</h3>'+
   `<p>While interviews revealed that users were overwhelmed by the number of search fields, usage data showed that most searches relied on only a small subset of them.</p>`+
-  `<p>I recommended prioritizing those fields in the default search view while keeping less frequently used fields accessible through an expanded, advanced search view. Our engineering team’s measurements showed that the search view loaded 3× as quickly with fewer fields shown by default.</p>`+
-  '<p>I also designed filter modals for common fields such as role, due date, and organization, as part of the design system.</p>'
+  `<p>I recommended showing those fields by default and moving the rest into an expanded, advanced view. With fewer fields to load up front, the search view loaded 3× as quickly, as measured by our engineering team.</p>`
  )+tabs});
 }
 
 function VisibleValues(){
  return TitanSection({id:'search-verify',background:'fafafa',content:TitanSplit('',
   '<h3 id="search-verify-title" class="type-h3">Making searched values visible in the results</h3>'+
-  `<p>During usability sessions, I found that users had difficulty verifying their search results when the fields they searched against weren't visible in the results grid. Without that information, it was difficult to understand why a particular record had been returned.</p>`+
-  '<p>I designed a customizable grid that allowed users to add, remove, and reorder columns based on their needs. By bringing the relevant search fields directly into the results grid, users could verify records at a glance without having to open each one individually.</p>'
+  `<p>In the usability sessions, users had trouble verifying results when the fields they’d searched weren’t visible in the grid. They couldn’t tell why a particular record had been returned.</p>`+
+  '<p>I designed a customizable grid where users could add, remove, and reorder columns. With the searched fields in view, they could verify records at a glance instead of opening each one.</p>'
  )+TitanFigure('search/search-edit-columns.png','Edit Grid Columns panel open over the search results','Edit Grid Columns lets users add the searched field to the results grid and check returned records against it.',{width:'split',frame:false})});
 }
 
@@ -103,7 +102,7 @@ function ReviewingRecords(){
   ['v1','V1','Record preview with task names and due dates',
    'The preview showed tasks and due dates but gave little context for each alert.'],
   ['v2','V2','Expanded alert descriptions and a progress bar',
-   'I added details to alerts and notifications. The progress bar was still hard to interpret and calculate.'],
+   'I added details to alerts and notifications, but the progress bar was hard to interpret.'],
   ['v3','V3','Workflow summary with a status icon for each step',
    'I replaced the bar with a status for each step. Users still couldn’t open alerts from the preview.'],
   ['final','Final','Record preview with an Open link and navigation arrows',
@@ -111,9 +110,8 @@ function ReviewingRecords(){
  ];
  return TitanSection({id:'search-preview',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-preview-title" class="type-h3">Reviewing records without leaving the results</h3>'+
-  '<p>Managers needed more than a list of results; they wanted to see each record’s status, next step, due date, and owner.</p>'+
-  '<p>Since opening a record took them away from search and required a lengthy load, I developed a preview that surfaced those details alongside the results.</p>'+
-  '<p>Through successive iterations, I introduced navigation between records, improved the visual hierarchy of workflow statuses, and added direct links to related alerts and notifications. Users could review multiple records and identify next steps without repeatedly leaving their search results.</p>'
+  '<p>Managers also wanted to see each record’s status, next step, due date, and owner. Opening a record meant leaving search and waiting through a long load, so I developed a preview that showed those details alongside the results.</p>'+
+  '<p>Over several iterations, I added navigation between records, made workflow statuses easier to read, and linked directly to related alerts and notifications. Users could then review multiple records and identify next steps without leaving their search results.</p>'
  )+TitanFigure('search/search-preview-panel.png','Record preview panel beside the search results','The preview panel with a sample notification and record workflow summary. Users can quickly navigate search results through the preview panel arrows.',{frame:false})+
  `<figure id="preview-iterations" class="titan-figure titan-figure-full titan-flyouts">
    <div class="titan-flyout-grid">${flyouts.map(([file,label,alt,note])=>`
@@ -123,7 +121,7 @@ function ReviewingRecords(){
      <p class="type-caption titan-flyout-note">${note}</p>
     </div>`).join('')}
    </div>
-   <figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner. Users responded positively to the usefulness of the preview during testing.</figcaption></figure>`});
+   <figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner. In testing, users responded well to the preview.</figcaption></figure>`});
 }
 
 function SearchOutcome(){

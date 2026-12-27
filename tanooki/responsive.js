@@ -1,5 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=mobile-phones1';
-import {prototypeLink} from './onboarding-viewer.js?v=linear5';
+import {prototypeLink} from './onboarding-viewer.js?v=copy-edit1';
 import {initializeBadgeExhibit} from './elevated-status.js?v=badges-linear3';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=review-linear1';
 import {initializeScrollLag} from '../shared/scroll-lag.js?v=1';
