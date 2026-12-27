@@ -4,7 +4,7 @@ import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTab
 function SearchIntro(){
  const problem=TitanSplit(
   '<h2 id="search-title" class="type-display-h2">Search: Users were struggling with a central workflow.</h2>',
-  `<p class="copy-review-new">Although search was central to everyday work in Titan, our client’s product owner told us that users struggled to use it and adoption was low. To learn more, I proposed usability research to find out what was getting in their way.</p>`+
+  `<p>Although search was central to everyday work in Titan, our client’s product owner told us that users found it difficult to navigate and adoption was low. I proposed usability research to understand what was getting in their way.</p>`+
   `<p>I ran eight sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. We recruited participants based on what we knew about their search habits and the product owner's recommendations. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
  );
  const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
@@ -30,7 +30,7 @@ function FocusSearches(){
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-focus-title" class="type-h3">Using research and usage data to focus everyday searches</h3>'+
   `<p>While interviews revealed that users were overwhelmed by the number of search fields, usage data showed that most searches relied on only a small subset of them.</p>`+
-  `<p>I recommended prioritizing those fields in the default search view while keeping less frequently used fields accessible through an expanded, advanced search view. <span class="copy-review-new">Our engineering team’s measurements showed that the search view loaded 3× as quickly with fewer fields shown by default.</span></p>`+
+  `<p>I recommended prioritizing those fields in the default search view while keeping less frequently used fields accessible through an expanded, advanced search view. Our engineering team’s measurements showed that the search view loaded 3× as quickly with fewer fields shown by default.</p>`+
   '<p>I also designed filter modals for common fields such as role, due date, and organization, as part of the design system.</p>'
  )+tabs});
 }
@@ -38,7 +38,8 @@ function FocusSearches(){
 function VisibleValues(){
  return TitanSection({id:'search-verify',background:'fafafa',content:TitanSplit('',
   '<h3 id="search-verify-title" class="type-h3">Making searched values visible in the results</h3>'+
-  '<p class="copy-review-new">To address the difficulty in verifying results, I designed a customizable grid feature that let users add a column for the field they searched and check each record against it.</p>'
+  `<p>During usability sessions, I found that users had difficulty verifying their search results when the fields they searched against weren't visible in the results grid. Without that information, it was difficult to understand why a particular record had been returned.</p>`+
+  '<p>I designed a customizable grid that allowed users to add, remove, and reorder columns based on their needs. By bringing the relevant search fields directly into the results grid, users could verify records at a glance without having to open each one individually.</p>'
  )+TitanFigure('search/search-edit-columns.png','Edit Grid Columns panel open over the search results','Edit Grid Columns lets users add the searched field to the results grid and check returned records against it.',{width:'split',frame:false})});
 }
 
@@ -64,7 +65,7 @@ function ReviewingRecords(){
     <div>
      <p class="type-eyebrow titan-frame-label">${label}</p>
      ${TitanImage(`search/search-flyout-${file}.png`,alt)}
-     <p class="type-caption titan-flyout-note copy-review-new">${note}</p>
+     <p class="type-caption titan-flyout-note">${note}</p>
     </div>`).join('')}
    </div>
    <figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner. Users responded positively to the usefulness of the preview during testing.</figcaption></figure>`});

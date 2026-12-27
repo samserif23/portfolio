@@ -169,7 +169,3 @@ html[data-case-study="titan"] .titan-credits p{margin:0}
  html[data-case-study="titan"] .titan-credits{padding-bottom:64px}
  html[data-case-study="titan"] .titan-credits .case-study-closing-layout{padding-top:32px}
 }
-
-/* Temporary V1 editorial review */
-html[data-case-study="titan"] .copy-review-new{color:#1D4ED8}
-html[data-case-study="titan"] :is(.hero,.titan-dark) .copy-review-new{color:#93C5FD}

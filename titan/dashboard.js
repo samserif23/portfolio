@@ -20,16 +20,16 @@ function DashboardIntro(){
 
 function Explorations(){
  return TitanSection({id:'dashboard-explorations',background:'ffffff',content:TitanSplit('',
-  `<h3 id="dashboard-explorations-title" class="copy-review-new type-h3">Finding the right home for the dashboard</h3>
-   <p class="copy-review-new">Alongside another designer, I explored two approaches to bringing dashboard functionality into Titan.</p>`
+  `<h3 id="dashboard-explorations-title" class="type-h3">Finding the right home for the dashboard</h3>
+   <p>Alongside another designer, I explored two approaches to bringing dashboard functionality into Titan.</p>`
  )+`<div class="dashboard-comparison">
   <article>
-   <h4 class="copy-review-new type-h4">First exploration: Embedded widgets</h4>
-   <p class="copy-review-new">We initially explored placing widgets within existing module pages, giving users contextual information about their workload. However, users would still have to navigate between modules to get an overview of their work.</p>
+   <h4 class="type-h4">First exploration: Embedded widgets</h4>
+   <p>We initially explored placing widgets within existing module pages, giving users contextual information about their workload. However, users would still have to navigate between modules to get an overview of their work.</p>
    ${exhibit('first-pass','Widgets embedded in a Titan module')}
   </article>
   <article>
-   <h4 class="copy-review-new type-h4">Second exploration: Standalone dashboard</h4>
+   <h4 class="type-h4">Second exploration: Standalone dashboard</h4>
    <p>We moved toward a centralized dashboard with independent widgets. This addressed the navigation problem, but user feedback indicated a preference for a more structured layout with clearer information hierarchy.</p>
    ${exhibit('second-pass','Standalone dashboard with independent widgets')}
   </article>
@@ -55,11 +55,11 @@ function Workshop(){
 
 function DashboardDesign(){
  return TitanSection({id:'dashboard-design',background:'ffffff',content:TitanSplit('',
-  `<h3 id="dashboard-design-title" class="copy-review-new type-h3">Organizing information around users' priorities</h3>
-   <p class="copy-review-new">Drawing on user feedback, I developed a column-based layout that organized information into distinct, customizable groups. Users could scan multiple categories of information on a single page, with the flexibility to organize their dashboards around their individual responsibilities.</p>`
+  `<h3 id="dashboard-design-title" class="type-h3">Organizing information around users' priorities</h3>
+   <p>Drawing on user feedback, I developed a column-based layout that organized information into distinct, customizable groups. Users could scan multiple categories of information on a single page, with the flexibility to organize their dashboards around their individual responsibilities.</p>`
  )+exhibit('final','Final dashboard organized into customizable columns')+
  exhibit('record-preview','Expanded record preview within the dashboard')+
- TitanSplit('',`<p class="copy-review-new">I also incorporated record previews within widgets, allowing users to move from an overview of their work to the underlying records without navigating away from the dashboard.</p>`,'dashboard-takeaway')});
+ TitanSplit('',`<p>I also incorporated record previews within widgets, allowing users to move from an overview of their work to the underlying records without navigating away from the dashboard.</p>`,'dashboard-takeaway')});
 }
 
 function Widgets(){
@@ -73,11 +73,12 @@ function Widgets(){
 
 function DashboardOutcome(){
  return TitanSection({id:'dashboard-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
-  '<p class="type-eyebrow copy-review-new">Outcome</p>',
-  `<p class="type-eyebrow copy-review-new">Part 2 · Dashboard</p>
-   <h3 id="dashboard-outcome-title" class="copy-review-new type-h3">Early adoption of a centralized workspace.</h3>
-   <p class="copy-review-new">The dashboard launched in October 2023, with early signs of adoption through page views, engagement, sharing, and exporting.</p>
-   <p class="copy-review-new">By bringing reporting capabilities into Titan, we gave users a way to monitor their work without relying on a separate reporting platform. I left Cadre5 shortly after launch, before longer-term usability and efficiency could be evaluated.</p>`,
+  '<p class="type-eyebrow">Outcome</p>',
+  `<p class="type-eyebrow">Part 2 · Dashboard</p>
+   <h3 id="dashboard-outcome-title" class="type-h3">Early adoption of a centralized workspace.</h3>
+   <p>The dashboard launched in October 2023, with early signs of adoption through page views, engagement, sharing, and exporting.</p>
+   <p>By bringing reporting capabilities into Titan, we gave users a way to monitor their work without relying on a separate reporting platform.</p>
+   <p>For the first time, users could see what needed their immediate attention, what was coming up, and how their organization was progressing, all in one place.</p>`,
   'titan-outcome'
  )});
 }

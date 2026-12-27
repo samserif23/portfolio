@@ -5,8 +5,8 @@ import {SearchChapter} from './search.js?v=v1review';
 import {DashboardChapter} from './dashboard.js?v=v1review';
 const hero = CaseStudyHero({
   project: 'NNSA',
-  title: `<span class="copy-review-new">Improving how 550+ enterprise users find information and prioritize work.</span>`,
-  supporting: `<span class="copy-review-new">I led the search redesign and dashboard design, helping Titan accommodate new teams and increasingly complex workflows. Average daily searches rose 46% to 2,200 in the month following the search release.</span>`,
+  title: `Improving how 550+ enterprise users find information and prioritize work.`,
+  supporting: `I led the search redesign and dashboard design, helping Titan accommodate new teams and increasingly complex workflows. Average daily searches rose 46% to 2,200 in the month following the search release.`,
   engagements:
     '<div><p class="type-eyebrow">Role</p><p class="type-body">Lead UX Designer</p></div>' +
     '<div><p class="type-eyebrow">Contributions</p><p class="type-body">Usability interviews and synthesis<br>Concept development and prototyping<br>Design systems</p></div>' +
@@ -24,21 +24,21 @@ const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections'
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
 
 const glance = AtAGlance({
-  headline: `<span class="copy-review-new">I led two initiatives to improve how users find, understand, and act on information across Titan.</span>`,
+  headline: `I led two initiatives that expanded Titan’s capabilities, from helping users find and review individual records to giving teams a centralized view of their work.`,
   metadata,
   index
 });
 const reflections = CaseStudyReflections([
-  ['<span class="copy-review-new">Designing for different user needs</span>', '<span class="copy-review-new">Through the search research, I learned how differently managers and individual contributors approached the same feature. In hindsight, I would have organized separate research efforts around these user groups to better understand their respective needs and workflows.</span>'],
-  ['<span class="copy-review-new">Measuring beyond adoption</span>', `<span class="copy-review-new">While product analytics helped us understand changes in usage, establishing usability metrics earlier in the process would have allowed us to better evaluate how the improvements affected users' efficiency and confidence.</span>`]
+  ['Designing for different user needs', 'Through the search research, I learned how differently managers and individual contributors approached the same feature. In hindsight, I would have organized separate research efforts around these user groups to better understand their respective needs and workflows.'],
+  ['Measuring beyond adoption', `While product analytics helped us understand changes in usage, establishing usability metrics earlier in the process would have allowed us to better evaluate how the improvements affected users' efficiency and confidence.`]
 ]);
 const credits = CaseStudySection({
   id: 'credits',
   theme: 'titan-credits',
   content: `<div class="flow-container">
     <div class="case-study-closing-layout">
-      <h2 id="credits-title" class="type-display-h2 copy-review-new">Credits</h2>
-      <div><p class="type-body copy-review-new">Samuel Bendriem, Lead UX Designer at Cadre5<br>
+      <h2 id="credits-title" class="type-display-h2">Credits</h2>
+      <div><p class="type-body">Samuel Bendriem, Lead UX Designer at Cadre5<br>
         Shawn Ashmore, Engineering Manager<br>
         Ken Lowery, Project Director<br>
         Darla Self, Product Owner<br>
