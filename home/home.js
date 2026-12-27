@@ -8,7 +8,7 @@ const entries = [
    desc:'Designed collaboration features and refined UX strategy for a grant platform serving 530+ state and local governments.',
    href:'../usdr/', thumb:['#13294B','#FFFFFF','#2F5BEA']},
   {year:'<span class="copy-review-new">2022–2023</span>', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:'Improving how 550+ enterprise users find information and prioritize work.',
-   desc:'<span class="copy-review-new">Redesigned search and led dashboard design for Titan. The search view loaded 3× as quickly, and average daily searches rose 46% in the month after release.</span>',
+   desc:'<span class="copy-review-new">Redesigned search and led dashboard design for Titan, an enterprise database platform. The new search view loaded 3× as quickly, and average daily searches rose 46% in the month after release.</span>',
    href:'../titan/', thumb:['#C7C0E6','#FFFFFF','#1F1A3A']},
   {year:'2016–2018', org:'Motivate', role:'UX Designer', mark:'#E8501F', title:'',
    desc:'Designed for clients including Mediacom and the Ad Council.'}

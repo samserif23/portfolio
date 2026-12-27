@@ -18,7 +18,7 @@ const metadata = [
   ['Problem', `Users struggled with a complex search interface and had to check multiple modules to track their assignments, deadlines, and team progress.`],
   ['Role', `As the sole designer on search, I led the usability research and redesign. I later took the lead on the dashboard, building on early explorations with another designer, and worked closely with product and engineering on both.`],
   ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
-  ['Impact', `<span class="copy-review-new">The search view loaded 3× as quickly with fewer fields shown by default, according to measurements from our engineering team.</span> Average daily searches rose 46% to 2,200 in the month after release. <span class="copy-review-new">Users also began sharing and exporting dashboards.</span>`],
+  ['Impact', `<span class="copy-review-new">With fewer fields shown by default, the search view loaded 3× as quickly, as measured by our engineering team, and average daily searches rose 46% to 2,200 in the month after release. Users also began sharing and exporting dashboards.</span>`],
 ];
 const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
