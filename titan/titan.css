@@ -62,11 +62,6 @@ html[data-case-study="titan"] .titan-frame-label{margin:0 0 12px;color:var(--mut
 html[data-case-study="titan"] .titan-figure-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 html[data-case-study="titan"] .titan-figure-split figcaption{grid-column:1 / 6;grid-row:1;align-self:end;margin:0}
 html[data-case-study="titan"] .titan-figure-split > .titan-full-size{min-width:0;grid-column:6 / -1;grid-row:1}
-/* Pain points: three columns, top rule. */
-html[data-case-study="titan"] .titan-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
-html[data-case-study="titan"] .titan-points article{border-top:1px solid #D4D4D4;padding-top:24px}
-html[data-case-study="titan"] .titan-points h3{margin:0 0 12px;max-width:none}
-html[data-case-study="titan"] .titan-points p{margin:0;color:var(--muted)}
 /* Flyout iterations: one row, 2×2 below 1024. */
 html[data-case-study="titan"] .titan-flyouts{margin-top:64px;scroll-margin-top:128px}
 html[data-case-study="titan"] .titan-flyout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -163,7 +158,7 @@ html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{lef
  html[data-case-study="titan"] .titan-band{padding:56px 0}
  html[data-case-study="titan"] .titan-subsection{margin-top:56px}
  html[data-case-study="titan"] :is(.titan-figure,.dashboard-takeaway){margin-top:32px}
- html[data-case-study="titan"] .titan-points{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}
+ html[data-case-study="titan"] #search-verify .titan-full-size img{aspect-ratio:5/6;object-fit:cover}
  html[data-case-study="titan"] .titan-flyouts{margin-top:48px}
  html[data-case-study="titan"] .titan-flyout-grid{gap:16px}
  html[data-case-study="titan"] .titan-linear{--linear-pad-block:20px;--linear-pad-inline:20px;display:flex;flex-direction:column}

@@ -1,8 +1,8 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=about-trim1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=responsive1';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=responsive1';
-import {DashboardChapter} from './dashboard.js?v=responsive1';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=responsive3';
+import {DashboardChapter} from './dashboard.js?v=responsive3';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
@@ -29,8 +29,8 @@ const glance = AtAGlance({
   index
 });
 const reflections = CaseStudyReflections([
-  ['Designing for different user needs', 'Through the search research, I learned how differently managers and individual contributors approached the same feature. In hindsight, I would have organized separate research efforts around these user groups to better understand their respective needs and workflows.'],
-  ['Measuring beyond adoption', `While product analytics helped us understand changes in usage, establishing usability metrics earlier in the process would have allowed us to better evaluate how the improvements affected users' efficiency and confidence.`]
+  ['Designing for different user needs', `Individual contributors struggled to choose from hundreds of search fields. Managers needed to know who was responsible for the next step. Looking back, I’d plan separate studies for each group. With contributors, I’d test which filters to show by default. With managers, I’d explore which details they needed in the results grid before opening a preview.`],
+  ['Measuring beyond adoption', `Average daily searches rose 46% in the month after release, but I still didn’t know whether managers were finding what they needed any faster. I’d ask them to find an overdue task with and without the preview, then compare how long it took and how often they identified the correct owner. If they found the task faster but missed the owner, I’d test placing the owner’s name next to the due date.`]
 ]);
 const credits = CaseStudySection({
   id: 'credits',

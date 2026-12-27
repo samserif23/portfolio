@@ -10,16 +10,11 @@ function SearchIntro(){
   `<p>I ran eight sessions with managers and individual contributors, including people who searched often and people who tended to avoid it. We recruited participants based on what we knew about their search habits and the product owner's recommendations. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
  );
  const sitemap=TitanFigure('search/search-sitemap.png','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','A simplified sitemap of the Titan platform shows how the search feature is central to work outputs.',{width:'ten-center',frame:false});
- const points=[
-  ['Too many choices for everyday searches','Individual contributors needed simple queries, but the number of available fields made it hard to get started.'],
-  ['Results were hard to verify.','Users couldn’t confidently check a search when the field they searched wasn’t visible in the results grid.'],
-  ['Understanding results required leaving them','Users had to open individual records to see more detail, interrupting their review of the results.']
- ];
  const findings=`<div class="titan-subsection">${TitanSplit('',
   '<h3 class="type-h3">The problems showed up after users entered a query, too.</h3>'+
   '<p>Across the eight sessions, I saw users struggle at three points: choosing search fields, checking whether results were relevant, and opening records to understand their details.</p>'+
   '<p>Those findings shaped three changes I worked on with product and engineering. We reduced the fields shown at first, made searched values easier to verify in the results, and added record previews so users could review details without leaving the page.</p>'
- )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotating discovered pain points and opportunities.',{frame:false})}<div class="titan-points">${points.map(([title,body])=>`<article><h3 class="type-h5">${title}</h3><p>${body}</p></article>`).join('')}</div></div>`;
+ )}${TitanFigure('search/search-journey-map.png','Annotated journey map of the Titan search process','The Titan search process, annotating discovered pain points and opportunities.',{frame:false})}</div>`;
  return TitanSection({id:'search',background:'fafafa',content:problem+sitemap+findings});
 }
 
@@ -83,8 +78,8 @@ export function initializeSearchComparison(){
 
 function FocusSearches(){
  const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
-  {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle menu provides an option to expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
   {title:'Before &amp; after',media:SearchComparison()},
+  {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle menu provides an option to expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
   {title:'Filter modals',lead:'Filter modals.',body:'I created new filter modals as part of our expanding design library. Filters provide shortcuts to common search fields such as role, due date, and organization.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
  ]});
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',

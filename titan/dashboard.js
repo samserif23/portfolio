@@ -76,8 +76,7 @@ function DashboardOutcome(){
   '<p class="type-eyebrow">Outcome</p>',
   `<h3 id="dashboard-outcome-title" class="type-h3">Early adoption of a centralized workspace.</h3>
    <p>The dashboard launched in October 2023, with early signs of adoption through page views, engagement, sharing, and exporting.</p>
-   <p>By bringing reporting capabilities into Titan, we gave users a way to monitor their work without relying on a separate reporting platform.</p>
-   <p>For the first time, users could see what needed their immediate attention, what was coming up, and how their organization was progressing, all in one place.</p>`,
+   <p>Users could now see urgent assignments, upcoming deadlines, and team progress in Titan, then preview the records behind each widget without switching to a separate reporting tool.</p>`,
   'titan-outcome'
  )});
 }
