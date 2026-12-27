@@ -80,7 +80,7 @@ function FocusSearches(){
  const tabs=TitanLinearTabs({id:'search-focus',label:'Search refinements',tabs:[
   {title:'Before &amp; after',media:SearchComparison()},
   {title:'Expand toggle',lead:'Expand toggle.',body:'A toggle lets users expand the search to include all fields.',media:`<div class="titan-frame">${TitanImage('search/search-expand-toggle.png','Simplified search diagram with the expand-search toggle')}</div>`},
-  {title:'Filter modals',lead:'Filter modals.',body:'I designed filter modals that gave users shortcuts to common fields such as role, due date, and organization, and added them to our growing design library.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal and module')}</div>`}
+  {title:'Filter modals',lead:'Filter modals.',body:'I designed filter modals that gave users shortcuts to common fields such as role, due date, and organization, and added them to our growing design library.',media:`<div class="titan-frame">${TitanImage('search/search-filter-modals.png','Filter modals for role, due date, organization, signal, and module')}</div>`}
  ]});
  return TitanSection({id:'search-focus',background:'ffffff',content:TitanSplit('',
   '<h3 id="search-focus-title" class="type-h3">Using research and usage data to focus everyday searches</h3>'+

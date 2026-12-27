@@ -12,7 +12,7 @@ function DashboardIntro(){
    <ul class="dashboard-questions">
     <li>What needs my attention right now?</li>
     <li>What are my upcoming priorities?</li>
-    <li>What are my organization's priorities?</li>
+    <li>What are my organization’s priorities?</li>
    </ul>`
  )+exhibit('task-radar','Task radar showing the work users need to track',{width:'ten-center'})});
 }
@@ -53,7 +53,7 @@ function Workshop(){
 
 function DashboardDesign(){
  return TitanSection({id:'dashboard-design',background:'ffffff',content:TitanSplit('',
-  `<h3 id="dashboard-design-title" class="type-h3">Organizing information around users' priorities</h3>
+  `<h3 id="dashboard-design-title" class="type-h3">Organizing information around users’ priorities</h3>
    <p>Based on that feedback, I designed a column layout that sorted information into customizable groups. Users could scan several categories on one page and arrange them around their own responsibilities.</p>`
  )+exhibit('final','Final dashboard organized into customizable columns')+
  exhibit('record-preview','Expanded record preview within the dashboard')+
