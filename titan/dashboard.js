@@ -48,7 +48,7 @@ function Workshop(){
      <tr><td>Ability to share information with colleagues</td><td>Dashboard sharing and CSV exports</td></tr>
     </tbody>
    </table>`
- )+exhibit('workshop','Dashboard workshop notes and prioritization exercise')});
+ )});
 }
 
 function DashboardDesign(){

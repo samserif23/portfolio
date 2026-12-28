@@ -2,7 +2,7 @@ import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, Contac
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=responsive1';
 import {SearchChapter, initializeSearchComparison} from './search.js?v=forest1';
-import {DashboardChapter} from './dashboard.js?v=launch-date1';
+import {DashboardChapter} from './dashboard.js?v=no-workshop1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,

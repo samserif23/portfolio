@@ -16,7 +16,6 @@ export const IMAGE_SIZES = {
  'dashboard/dashboard-task-radar.png':[2502,2421],
  'dashboard/dashboard-first-pass.png':[1800,970],
  'dashboard/dashboard-second-pass.png':[1800,1012],
- 'dashboard/dashboard-workshop.png':[2864,990],
  'dashboard/dashboard-final.png':[2880,1806],
  'dashboard/dashboard-record-preview.png':[2914,2010],
  'dashboard/dashboard-add-widget.png':[4536,2946]
