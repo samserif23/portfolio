@@ -14,7 +14,7 @@
 @media(max-width:600px){.hero .site-header{min-height:72px;align-items:center}}
 .section{scroll-margin-top:88px}
 
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/source-sans-3-bold.ttf') format('truetype')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/source-sans-3-bold.woff2') format('woff2')}
 .hero .site-header .wordmark{font-family:'Source Sans 3',Arial,sans-serif;font-weight:700;color:#fff}
 
 .hero .site-header .wordmark{display:flex;align-items:center;gap:12px;max-width:none;flex-shrink:0}
