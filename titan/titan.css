@@ -7,7 +7,6 @@ html[data-case-study="titan"] .hero .site-header .wordmark{color:var(--cream)}
 html[data-case-study="titan"] .hero .site-header{background:var(--red)}
 html[data-case-study="titan"] .hero .site-header.over-content{background:var(--paper);color:var(--ink)}
 html[data-case-study="titan"] .hero .site-header.over-content .wordmark{color:var(--ink)}
-html[data-case-study="titan"] .hero-support{border-color:#777}
 html[data-case-study="titan"] .hero::before{filter:grayscale(1)}
 html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:calc(48px + var(--gallery-overlap))}
 html[data-case-study="titan"] .hero-gallery-desktop{border-color:#D4D4D4;box-shadow:0 16px 48px #0002}
@@ -201,3 +200,6 @@ html[data-case-study="titan"] .titan-credits p{margin:0}
  html[data-case-study="titan"] .titan-credits{padding-bottom:64px}
  html[data-case-study="titan"] .titan-credits .case-study-closing-layout{padding-top:32px}
 }
+
+/* Line page sections up with the navigation and hero, as on the other case studies. */
+html[data-case-study="titan"] .flow-container{width:calc(100% - 2 * var(--case-gutter));max-width:1312px}

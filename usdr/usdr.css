@@ -1,6 +1,5 @@
 /* USDR theme only. Geometry and typography come directly from the Tanooki template. */
 :root{--red:#0d2840;--cream:#fff7dc;--project-accent:#0d2840;--project-rule:#cbd3d9;--dish-paper:#f2f5f7}
-.hero-support{border-color:color-mix(in srgb,var(--cream) 35%,transparent)}
 .hero .site-header{background:var(--red)}
 .hero .site-header.over-content{background:#fff;color:var(--ink)}
 .hero .site-header.over-contact,.hero .site-header.over-content.over-contact{background:var(--red);color:var(--cream)}
@@ -213,7 +212,7 @@
 .strategy-panel[inert]{visibility:hidden}
 .strategy-row{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:40px;align-items:baseline}
 .strategy-exhibit.usdr-linear .strategy-row+.strategy-row{padding-top:var(--row-space);border-top:1px solid #DEDEDE}
-.strategy-row>span{font:500 12px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#5C5D59}
+.strategy-row>span{font:600 12px/1.5 var(--font-mono);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:#5C5D59}
 .strategy-row p{margin:0;max-width:760px;font:400 17px/1.55 var(--font-sans);color:inherit}
 .strategy-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .strategy-card{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:12px;background:#FBE7A1;color:#1C1C1A;overflow-wrap:anywhere}

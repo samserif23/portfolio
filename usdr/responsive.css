@@ -173,7 +173,7 @@
 #profiles.usdr-human-connection{margin-top:0}
 #profile-pages{border-top:0}
 @media(min-width:640px){
- /* grant-main.png includes the device frame. */
+ /* grant-main.webp includes the device frame. */
  .usdr-responsive .hero-gallery-phone{border:0;background:transparent;aspect-ratio:auto;border-radius:17% / 8%}
  .usdr-responsive .hero-gallery-phone>img{height:auto}
 }

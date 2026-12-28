@@ -1,12 +1,12 @@
-import {initializeTanookiResponsive} from './responsive.js?v=captions1';
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation,initializeReviewSettings} from '../shared/case-study-blocks.js?v=hero-meta1';
+import {initializeTanookiResponsive} from './responsive.js?v=tidy1';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=webp1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
-import {ElevatedContracts} from './elevated-contracts.js?v=captions1';
-import {ElevatedSearch} from './elevated-search.js?v=search-audit1';
-import {ElevatedFeed} from './elevated-feed.js?v=copy-edit1';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=copy-edit1';
-import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=copy-edit1';
-import {FeedComparison,FeedLayout,DesktopContractViewer} from '../shared-viewers.js?v=fond1';
+import {ElevatedContracts} from './elevated-contracts.js?v=tidy1';
+import {ElevatedSearch} from './elevated-search.js?v=webp1';
+import {ElevatedFeed} from './elevated-feed.js?v=webp1';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=tidy1';
+import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=webp1';
+import {FeedComparison,FeedLayout} from '../shared-viewers.js?v=webp1';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',
  supporting: 'At Tanooki Labs, I led user experience and visual direction across consumer apps and enterprise software.',
@@ -27,7 +27,7 @@ function SectionHeading({eyebrow,title,level=2}) { return `<div class="section-h
 function EditorialSplit({left,right,variant=''}) {return `<div class="editorial-split ${variant}"><div>${left}</div><div class="copy">${right}</div></div>`;}
 function PhoneGroup({labels,arrangement=''}) {return `<div class="phone-group ${arrangement}">${labels.map(label=>`<div class="phone"><span class="phone-mark" aria-hidden="true">＋</span><span>${label}</span><small>Screen placeholder</small></div>`).join('')}</div>`;}
 function FlowScreens({count,prefix='',offset=0,original=false}) {
- return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} onboarding flow">${Array.from({length:count},(_,i)=>`<div class="flow-phone ${original&&i<12?'has-screen-asset':''}" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===1?-1:i===10?1:0}">${original&&i<12?`<img src="../assets/fond-onboarding/${String(i+1).padStart(2,'0')}-screen.png?v=1" alt="Fond original onboarding, step ${i+1}" width="1218" height="2580">`:`<span>[${prefix}${i+1}]</span>`}</div>`).join('')}</div>`;
+ return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} onboarding flow">${Array.from({length:count},(_,i)=>`<div class="flow-phone ${original&&i<12?'has-screen-asset':''}" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===1?-1:i===10?1:0}">${original&&i<12?`<img src="../assets/fond-onboarding/${String(i+1).padStart(2,'0')}-screen.webp?v=1" alt="Fond original onboarding, step ${i+1}" width="1218" height="2580">`:`<span>[${prefix}${i+1}]</span>`}</div>`).join('')}</div>`;
 }
 
 function Onboarding() {
@@ -35,7 +35,7 @@ function Onboarding() {
 }
 function Feed() {
  const formats=[['Photos','A single image gives the dish room to lead.'],['Videos','Information and actions stay in the same place over video.'],['Reels','Compact position indicators leave more room for content.'],['Lists','A collection brings several dishes into one post.']];
- return CaseStudySection({id:'feed',content:`<div class="flow-container"><section class="feed-duplicate" aria-labelledby="feed-duplicate-title"><div class="feed-duplicate-intro"><h3 id="feed-duplicate-title" class="type-display-h3">A feed that shows the food first.</h3><p>Central to Fond is the feed: a place to discover food through imagery, videos, reels, and lists, then move toward a restaurant visit or delivery.</p><p>The wireframes I inherited included the poster’s handle, dish information and rating, and buttons for supporting actions across every format. I questioned whether people needed all of it to explore or move on. The main tradeoff was conversion: visible reservation and delivery buttons gave quick access, but took up space in an experience guided by food imagery.</p></div>${ElevatedFeed()}</section><div class="feed-formats"><p>I used one information hierarchy across all four feed formats, so dish information, poster details, and supporting actions stayed in the same place as the layout adapted to photos, videos, reels, and lists.</p><div class="feed-format-grid">${formats.map(([name,caption],i)=>`<figure><div class="feed-format-crop"><img class="feed-format-image" src="../assets/feed/${['feed-01-image@2x.png','feed-02-video@2x.png','feed-03-reel@2x.png','feed-04-list@2x.png'][i]}?v=2" alt="Fond feed — ${name.toLowerCase()} format" width="940" height="1848" loading="lazy"></div><figcaption><strong>${name}</strong><p>${caption}</p></figcaption></figure>`).join('')}</div></div></div><dialog class="feed-dialog" aria-labelledby="feed-dialog-title"><div class="feed-dialog-header"><h3 id="feed-dialog-title" class="type-display-h3">Explore the feed directions</h3><button type="button" class="feed-close type-caption" autofocus>Close ✕</button></div>${FeedComparison({id:'feed-modal'})}</dialog>`});
+ return CaseStudySection({id:'feed',content:`<div class="flow-container"><section class="feed-duplicate" aria-labelledby="feed-duplicate-title"><div class="feed-duplicate-intro"><h3 id="feed-duplicate-title" class="type-display-h3">A feed that shows the food first.</h3><p>Central to Fond is the feed: a place to discover food through imagery, videos, reels, and lists, then move toward a restaurant visit or delivery.</p><p>The wireframes I inherited included the poster’s handle, dish information and rating, and buttons for supporting actions across every format. I questioned whether people needed all of it to explore or move on. The main tradeoff was conversion: visible reservation and delivery buttons gave quick access, but took up space in an experience guided by food imagery.</p></div>${ElevatedFeed()}</section><div class="feed-formats"><p>I used one information hierarchy across all four feed formats, so dish information, poster details, and supporting actions stayed in the same place as the layout adapted to photos, videos, reels, and lists.</p><div class="feed-format-grid">${formats.map(([name,caption],i)=>`<figure><div class="feed-format-crop"><img class="feed-format-image" src="../assets/feed/${['feed-01-image@2x.webp','feed-02-video@2x.webp','feed-03-reel@2x.webp','feed-04-list@2x.webp'][i]}?v=2" alt="Fond feed — ${name.toLowerCase()} format" width="940" height="1848" loading="lazy"></div><figcaption><strong>${name}</strong><p>${caption}</p></figcaption></figure>`).join('')}</div></div></div><dialog class="feed-dialog" aria-labelledby="feed-dialog-title"><div class="feed-dialog-header"><h3 id="feed-dialog-title" class="type-display-h3">Explore the feed directions</h3><button type="button" class="feed-close type-caption" autofocus>Close ✕</button></div>${FeedComparison({id:'feed-modal'})}</dialog>`});
 }
 function SearchGallery() {
  const screens=[
@@ -46,7 +46,7 @@ function SearchGallery() {
  ];
  return `<div class="feed-format-grid search-gallery" aria-label="Find and Search screens">
    ${screens.map(([file,caption,alt])=>`<figure>
-     <img src="../assets/find/fond-find-${file}@2x.png" alt="${alt}" width="812" height="1720" loading="lazy">
+     <img src="../assets/find/fond-find-${file}@2x.webp" alt="${alt}" width="812" height="1720" loading="lazy">
      <figcaption><strong>${caption}</strong></figcaption>
    </figure>`).join('')}
  </div>`;
@@ -65,7 +65,7 @@ function CaseStudyHero(){
   timeline: 'Oct 2025 – Oct 2026'
  });
 }
-function AtAGlance(){return SharedGlance({headline:"Across four client engagements, I helped teams turn evolving requirements, competing priorities, and disconnected features into products ready to build.",metadata:[["Team", "Product managers, engineers, and client stakeholders."], ["Responsibilities", "User flows, interaction details, visual direction, prototypes, and design systems."], ["Challenge", "Keeping clients, product managers, and engineers aligned as requirements changed, on 8–10 week timelines and with limited access to user testing."], ["Outcomes", "I helped build three new products, including Fond, where I led design across 13 feature areas and saw the app through to App Store review. For Brightlines, an established platform, I designed a new page layout for contracts that was adopted across the administrative side and carried into four more areas."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Fond App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
+function AtAGlance(){return SharedGlance({headline:"Across four client engagements, I helped teams turn evolving requirements, competing priorities, and disconnected features into products ready to build.",metadata:[["Team", "Product managers, engineers, and client stakeholders."], ["Responsibilities", "User flows, interaction details, visual direction, prototypes, and design systems."], ["Challenge", "Keeping clients, product managers, and engineers aligned as requirements changed, on 8–10 week timelines and with limited access to user testing."], ["Outcomes", "I helped build three new products, including Fond, where I led design across 13 feature areas and saw the app through to App Store review. For Brightlines, an established platform, I designed a new page layout for contracts that was adopted across the administrative side and carried into four more areas."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Fond App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><a href="#reflections"><span class="type-eyebrow">03</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
 function DishIntro() {
  return CaseStudySection({id:'dish',content:`<div class="flow-container"><p class="type-eyebrow v3-label">The Fond App</p><div class="v3-editorial dish-opening"><h2 id="dish-title" class="type-display-h2">Discovering food, one dish at a time.</h2><p>${copy.dish}</p></div><div class="v3-editorial contribution-row"><div class="paragraph-heading-group"><h3 class="type-h3">My contribution</h3><p>${copy.contribution}</p></div></div></div>`});
 }
@@ -98,7 +98,7 @@ function Brightlines() {
  'I recommended giving each contract its own workspace, bringing the agreement, supporting information, and actions together.',
  'Opening a contract now took an extra step, but it gave users room to review the document and track signatories’ progress. The redesign was originally scoped to the client experience, and the team went on to adopt it for administrators too.',
  'I carried this layout into four more areas: the dashboard, user management, seats, and invoices. Each uses cards, consistent placement of primary actions, and a separate column for secondary information.'
- ],extra:mobile,inset:`<div class="contracts-review-module">${ElevatedContracts({modifier:'review-linear',defaultIndex:0})}</div>`,media:`<div class="feed-format-grid brightlines-mobile-gallery" aria-label="Mobile contract screens"><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-01-contracts-v2@2x.png?v=1" alt="Brightlines mobile — contracts listing" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-02-signatories-v2@2x.png?v=1" alt="Brightlines mobile — contract signatories" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.png?v=1" alt="Brightlines mobile — contract detail" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-04-recent-activity-v2@2x.png?v=1" alt="Brightlines mobile — recent activity" width="812" height="1720" loading="lazy"></figure></div>`})}${StatusSection()}
+ ],extra:mobile,inset:`<div class="contracts-review-module">${ElevatedContracts({modifier:'review-linear',defaultIndex:0})}</div>`,media:`<div class="feed-format-grid brightlines-mobile-gallery" aria-label="Mobile contract screens"><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-01-contracts-v2@2x.webp?v=1" alt="Brightlines mobile — contracts listing" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-02-signatories-v2@2x.webp?v=1" alt="Brightlines mobile — contract signatories" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-03-contract-detail-v2@2x.webp?v=1" alt="Brightlines mobile — contract detail" width="812" height="1720" loading="lazy"></figure><figure><img class="feed-format-image" src="../assets/brightlines/mobile/contracts-mobile-04-recent-activity-v2@2x.webp?v=1" alt="Brightlines mobile — recent activity" width="812" height="1720" loading="lazy"></figure></div>`})}${StatusSection()}
   ${Outcomes({summary:'The client-facing features I designed were released, along with improvements to the administrator experience. The new layout conventions are used across five areas of the product, and the updated status badges were implemented throughout the platform.'})}</div></article>`;
 }
 
@@ -139,7 +139,7 @@ function updateFeedComparison(comparison,state) {
  comparison.dataset.feedState=state;
  const reel=comparison.querySelector('.feed-reel-companion img');
  if(reel){
-  const reels={wireframe:['feed-07-reelWireframe@2x.png?v=1','Fond reel wireframe'],conversion:['08-feed-reelConversion@2x.png?v=1','Fond conversion-first reel'],visual:['feed-03-reel@2x.png?v=2','Fond visual-first reel']};
+  const reels={wireframe:['feed-07-reelWireframe@2x.webp?v=1','Fond reel wireframe'],conversion:['08-feed-reelConversion@2x.webp?v=1','Fond conversion-first reel'],visual:['feed-03-reel@2x.webp?v=2','Fond visual-first reel']};
   reel.src=`../assets/feed/${reels[state][0]}`;reel.alt=reels[state][1];
  }
  comparison.querySelectorAll('[data-feed-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.feedChoice===state)));
@@ -156,17 +156,16 @@ document.querySelectorAll('.feed-explore').forEach(button=>button.addEventListen
 document.querySelector('.feed-close').addEventListener('click',()=>feedDialog.close());
 feedDialog.addEventListener('close',()=>{document.body.classList.remove('feed-modal-open');feedExplore?.focus();});
 
-const review = initializeReviewSettings();
-initializeCaseNavigation(review);
+initializeCaseNavigation();
 document.querySelector('#feed').setAttribute('aria-labelledby','feed-duplicate-title');
 
-// Keep navigation available on upward scroll, focus, and while settings are open.
+// Keep navigation available on upward scroll and focus.
 let navLastY=window.scrollY;
 let navTravel=0;
 window.addEventListener('scroll',()=>{
  const y=Math.max(0,window.scrollY),delta=y-navLastY;
  navTravel=Math.sign(delta)===Math.sign(navTravel)?navTravel+delta:delta;
- if(y<80||header.contains(document.activeElement)||!review.settingsPanel.hidden){header.classList.remove('nav-hidden');navTravel=0;}
+ if(y<80||header.contains(document.activeElement)){header.classList.remove('nav-hidden');navTravel=0;}
  else if(Math.abs(navTravel)>12){header.classList.toggle('nav-hidden',navTravel>0);navTravel=0;}
  navLastY=y;
 },{passive:true});
@@ -179,16 +178,4 @@ document.querySelector('.copy-email').addEventListener('click',async event=>{
  setTimeout(()=>{button.textContent='Copy';},2500);
 });
 
-// Show the thank-you section by default, remembering the viewer's setting.
-const thanksToggle=document.querySelector('.thanks-toggle');
-const thanksSection=document.querySelector('#thanks-reading');
-function setThanksVisible(visible){
- thanksSection.hidden=!visible;
- thanksToggle.setAttribute('aria-pressed',String(visible));
- try {localStorage.setItem('tanooki-thanks-visible',String(visible));} catch {}
- if(visible) initializeThanksSection();
-}
-let thanksVisible=true;
-try {thanksVisible=localStorage.getItem('tanooki-thanks-visible')!=='false';} catch {}
-setThanksVisible(thanksVisible);
-thanksToggle.addEventListener('click',()=>setThanksVisible(thanksSection.hidden));
+initializeThanksSection();

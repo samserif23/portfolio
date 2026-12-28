@@ -1,8 +1,8 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=hero-meta1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=webp1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
-import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=workshop-blank1';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=workshop-blank1';
-import {DashboardChapter} from './dashboard.js?v=workshop-blank1';
+import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=webp1';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=webp1';
+import {DashboardChapter} from './dashboard.js?v=webp1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
@@ -10,8 +10,7 @@ const hero = CaseStudyHero({
   role: 'Lead UX Designer',
   contributions: ['Usability interviews and synthesis', 'Concept development and prototyping', 'Design systems'],
   timeline: 'Aug 2022 – Sep 2023',
-  portrait: '../assets/profile-picture.png',
-  reviewSettings: false
+  portrait: '../assets/profile-picture.webp'
 });
 const metadata = [
   ['Problem', `Users struggled with a complex search interface and had to check multiple modules to track their assignments, deadlines, and team progress.`],
@@ -47,7 +46,7 @@ const credits = CaseStudySection({
 });
 function mountHeroImage(){
  const glance=document.querySelector('#at-a-glance');
- glance.insertAdjacentHTML('beforebegin',`<figure class="hero-gallery titan-hero-image"><div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div>${TitanImage('hero-dashboard.png','The final Titan dashboard: columns for my to-dos, items coming due and overdue, and my organization at a glance',{lazy:false})}</div></div></figure>`);
+ glance.insertAdjacentHTML('beforebegin',`<figure class="hero-gallery titan-hero-image"><div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div>${TitanImage('hero-dashboard.webp','The final Titan dashboard: columns for my to-dos, items coming due and overdue, and my organization at a glance',{lazy:false})}</div></div></figure>`);
  document.querySelector('.hero').classList.add('has-hero-gallery');
  glance.classList.add('after-hero-gallery');
 }
