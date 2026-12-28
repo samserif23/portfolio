@@ -103,7 +103,7 @@ function CollaborationPreview(){
 }
 const outcomeMetrics=[
  {value:'3×',label:'grant detail page views over six weeks',explanation:'Increased activity where grant seekers could assess opportunities and discover potential partners.',x:24,y:30,offset:-20},
- {value:'70%',label:'Click-through rate from shared grant emails',explanation:'People followed shared opportunities into the product, connecting email sharing with further exploration.',x:82,y:85,offset:-150},
+ {value:'70%',label:'conversion from shared grant emails to grant detail pages',explanation:'People followed shared opportunities into the product, connecting email sharing with further exploration.',x:82,y:85,offset:-150},
  {value:'82',label:'notes across 27 grants in six weeks',explanation:'Early adoption of the feature designed to give potential partners context about one another’s interests and needs.',x:82,y:26,offset:-260}
 ];
 
