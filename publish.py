@@ -14,12 +14,10 @@ public.mkdir(parents=True)
 for pattern in ('*.css', '*.js'):
     for path in source.glob(pattern):
         shutil.copy2(path, public / path.name)
-for name in ('index.html', 'brightlines.html'):
-    shutil.copy2(source / name, public / name)
-for name in ('assets', 'fonts', 'shared', 'tanooki', 'usdr', 'tanooki-sandbox'):
-    shutil.copytree(source / name, public / name,
-                    ignore=shutil.ignore_patterns('README.md', '*.mjs', 'preview.html', 'review.html'))
-# Keep the review archive and local blue highlighting out of the assembled pages.
+shutil.copy2(source / 'index.html', public / 'index.html')
+for name in ('assets', 'fonts', 'shared', 'tanooki', 'usdr'):
+    shutil.copytree(source / name, public / name)
+# Keep local blue highlighting out of the assembled pages.
 for page, files in {
     'home': ('home.css', 'home.js'),
     'titan': ('titan.css', 'titan.js', 'titan-blocks.js', 'search.js', 'dashboard.js'),

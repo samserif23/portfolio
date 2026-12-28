@@ -1,5 +1,0 @@
-/* Sandbox: page background behind the linear-tabs onboarding example.
-   The viewer styles themselves live in onboarding-viewer.css, shared with the case study. */
-body:has(#sandbox-onboarding-linear){overflow-x:clip}
-#sandbox-onboarding-linear{position:relative;isolation:isolate}
-#sandbox-onboarding-linear::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#F3F1EE;z-index:-1}

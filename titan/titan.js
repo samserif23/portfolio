@@ -1,4 +1,4 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=hero-meta1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=no-settings1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=workshop-blank1';
 import {SearchChapter, initializeSearchComparison} from './search.js?v=workshop-blank1';
@@ -10,8 +10,7 @@ const hero = CaseStudyHero({
   role: 'Lead UX Designer',
   contributions: ['Usability interviews and synthesis', 'Concept development and prototyping', 'Design systems'],
   timeline: 'Aug 2022 – Sep 2023',
-  portrait: '../assets/profile-picture.png',
-  reviewSettings: false
+  portrait: '../assets/profile-picture.png'
 });
 const metadata = [
   ['Problem', `Users struggled with a complex search interface and had to check multiple modules to track their assignments, deadlines, and team progress.`],

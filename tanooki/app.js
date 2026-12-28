@@ -1,12 +1,12 @@
 import {initializeTanookiResponsive} from './responsive.js?v=captions1';
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation,initializeReviewSettings} from '../shared/case-study-blocks.js?v=hero-meta1';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=no-settings1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts} from './elevated-contracts.js?v=captions1';
 import {ElevatedSearch} from './elevated-search.js?v=search-audit1';
 import {ElevatedFeed} from './elevated-feed.js?v=copy-edit1';
 import {StatusSection,initializeStatusComparison} from './status-section.js?v=copy-edit1';
 import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=copy-edit1';
-import {FeedComparison,FeedLayout,DesktopContractViewer} from '../shared-viewers.js?v=fond1';
+import {FeedComparison,FeedLayout} from '../shared-viewers.js?v=no-settings1';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',
  supporting: 'At Tanooki Labs, I led user experience and visual direction across consumer apps and enterprise software.',
@@ -156,17 +156,16 @@ document.querySelectorAll('.feed-explore').forEach(button=>button.addEventListen
 document.querySelector('.feed-close').addEventListener('click',()=>feedDialog.close());
 feedDialog.addEventListener('close',()=>{document.body.classList.remove('feed-modal-open');feedExplore?.focus();});
 
-const review = initializeReviewSettings();
-initializeCaseNavigation(review);
+initializeCaseNavigation();
 document.querySelector('#feed').setAttribute('aria-labelledby','feed-duplicate-title');
 
-// Keep navigation available on upward scroll, focus, and while settings are open.
+// Keep navigation available on upward scroll and focus.
 let navLastY=window.scrollY;
 let navTravel=0;
 window.addEventListener('scroll',()=>{
  const y=Math.max(0,window.scrollY),delta=y-navLastY;
  navTravel=Math.sign(delta)===Math.sign(navTravel)?navTravel+delta:delta;
- if(y<80||header.contains(document.activeElement)||!review.settingsPanel.hidden){header.classList.remove('nav-hidden');navTravel=0;}
+ if(y<80||header.contains(document.activeElement)){header.classList.remove('nav-hidden');navTravel=0;}
  else if(Math.abs(navTravel)>12){header.classList.toggle('nav-hidden',navTravel>0);navTravel=0;}
  navLastY=y;
 },{passive:true});
@@ -179,16 +178,4 @@ document.querySelector('.copy-email').addEventListener('click',async event=>{
  setTimeout(()=>{button.textContent='Copy';},2500);
 });
 
-// Show the thank-you section by default, remembering the viewer's setting.
-const thanksToggle=document.querySelector('.thanks-toggle');
-const thanksSection=document.querySelector('#thanks-reading');
-function setThanksVisible(visible){
- thanksSection.hidden=!visible;
- thanksToggle.setAttribute('aria-pressed',String(visible));
- try {localStorage.setItem('tanooki-thanks-visible',String(visible));} catch {}
- if(visible) initializeThanksSection();
-}
-let thanksVisible=true;
-try {thanksVisible=localStorage.getItem('tanooki-thanks-visible')!=='false';} catch {}
-setThanksVisible(thanksVisible);
-thanksToggle.addEventListener('click',()=>setThanksVisible(thanksSection.hidden));
+initializeThanksSection();

@@ -1,6 +1,6 @@
 import {grantCaptions} from './grant-viewer.js?v=grant-width1';
 import {initializeUSDRResponsive} from './responsive.js?v=hero-meta1';
-import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation,initializeReviewSettings} from '../shared/case-study-blocks.js?v=hero-meta1';
+import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=no-settings1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
 const hero = CaseStudyHero({
@@ -10,7 +10,7 @@ const hero = CaseStudyHero({
   role: 'Product Designer (Volunteer)',
   contributions: ['UX strategy', 'Product design &amp; prototyping', 'Research synthesis', 'Design system management'],
   timeline: 'Jan 2024 – Nov 2024',
-  portrait:'../assets/profile-picture.png',reviewSettings:'basic',settingsLinks:[{href:'strategy-sandbox/index.html',label:'Product strategy sandbox'}]
+  portrait:'../assets/profile-picture.png'
 });
 const metadata=[
  ['Role','Product Designer (Volunteer), collaborating with UX research, product management, and engineering.'],
@@ -199,7 +199,7 @@ document.querySelector('#app').innerHTML=hero+AtAGlance({headline:'I translated 
 initializeStrategy();
 initializeUSDRResponsive();
 initializePatternReveal();
-initializeCaseNavigation(initializeReviewSettings());
+initializeCaseNavigation();
 initializeGrantIterationViewer();
 initializeThanksSection();
 const header=document.querySelector('.site-header');
