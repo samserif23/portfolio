@@ -1,16 +1,16 @@
 import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=webp1';
 
 const entries = [
-  {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', mark:'#E8DFC9', title:'Bringing clarity to products as they take shape and grow.',
+  {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
    desc:'Led user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
-   href:'../tanooki/', thumb:['#C23D1E','#FAF5EE','#2A1A14']},
-  {year:'2024', org:'US Digital Response', role:'Product Designer', mark:'#111111', title:'Breaking down barriers to federal grant collaboration.',
+   href:'../tanooki/', art:{name:'tanooki', layers:['fond-find','brightlines-contract','fond-feed']}},
+  {year:'2024', org:'US Digital Response', role:'Product Designer', title:'Breaking down barriers to federal grant collaboration.',
    desc:'Developed the UX strategy and designed collaboration features for a grant platform serving 530+ state and local governments.',
-   href:'../usdr/', thumb:['#13294B','#FFFFFF','#2F5BEA']},
-  {year:'2022–2023', org:'Cadre5', role:'Lead UX Designer', mark:'#F4EFE2', title:'Improving how 550+ enterprise users find information and prioritize work.',
+   href:'../usdr/', art:{name:'usdr', layers:['usdr-grant','usdr-notes']}},
+  {year:'2022–2023', org:'Cadre5', role:'Lead UX Designer', title:'Improving how 550+ enterprise users find information and prioritize work.',
    desc:'Redesigned search and led dashboard design for Titan, an enterprise database platform. The new search view loaded 3× as quickly, and average daily searches rose 46% in the month after release.',
-   href:'../titan/', thumb:['#123F2D','#FFFFFF','#C9E2DA']},
-  {year:'2016–2018', org:'Motivate', role:'UX Designer', mark:'#E8501F', title:'',
+   href:'../titan/', art:{name:'titan', layers:['titan-dashboard']}},
+  {year:'2016–2018', org:'Motivate', role:'UX Designer', title:'',
    desc:'Designed for clients including Mediacom and the Ad Council.'}
 ];
 const education = [
@@ -19,15 +19,15 @@ const education = [
   {year:'2021', name:'Ask Like A Pro', details:['UX research certification']}
 ];
 
-const entry = (e) => `<li class="home-entry">
+const entry = (e) => `<li class="home-entry${e.art ? ' has-art' : ''}">
 <div class="home-year type-eyebrow">${e.year}</div><div class="home-node" aria-hidden="true"></div>
 <div class="home-body">
-<div class="home-org"><span class="mark" aria-hidden="true" style="background:${e.mark}"></span><span class="name">${e.org}</span><span class="role">· ${e.role}</span></div>
+<div class="home-org"><span class="name">${e.org}</span><span class="role">· ${e.role}</span></div>
 ${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</a>` : e.title}</h3>` : ''}
 <p class="home-desc">${e.desc}</p>
 ${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">Read case study →</a>` : ''}</div>` : ''}
 </div>
-<div class="home-thumb-cell">${e.thumb ? `<a class="home-thumb" href="${e.href}" aria-label="${e.org} case study" style="background:${e.thumb[0]}"><i class="a" aria-hidden="true" style="background:${e.thumb[1]}"></i><i class="b" aria-hidden="true" style="background:${e.thumb[2]}"></i></a>` : ''}</div>
+${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art.name}" href="${e.href}" aria-label="${e.org} case study">${e.art.layers.map(layer => `<img src="../assets/home/${layer}.webp?v=cards4" alt="">`).join('')}</a></div>` : ''}
 </li>`;
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
