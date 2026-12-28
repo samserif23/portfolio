@@ -1,10 +1,10 @@
-import {initializeTanookiResponsive} from './responsive.js?v=webp1';
+import {initializeTanookiResponsive} from './responsive.js?v=tidy1';
 import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=webp1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
-import {ElevatedContracts} from './elevated-contracts.js?v=webp1';
+import {ElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {ElevatedSearch} from './elevated-search.js?v=webp1';
 import {ElevatedFeed} from './elevated-feed.js?v=webp1';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=webp1';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=tidy1';
 import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=webp1';
 import {FeedComparison,FeedLayout} from '../shared-viewers.js?v=webp1';
 const copy = {
@@ -65,7 +65,7 @@ function CaseStudyHero(){
   timeline: 'Oct 2025 – Oct 2026'
  });
 }
-function AtAGlance(){return SharedGlance({headline:"Across four client engagements, I helped teams turn evolving requirements, competing priorities, and disconnected features into products ready to build.",metadata:[["Team", "Product managers, engineers, and client stakeholders."], ["Responsibilities", "User flows, interaction details, visual direction, prototypes, and design systems."], ["Challenge", "Keeping clients, product managers, and engineers aligned as requirements changed, on 8–10 week timelines and with limited access to user testing."], ["Outcomes", "I helped build three new products, including Fond, where I led design across 13 feature areas and saw the app through to App Store review. For Brightlines, an established platform, I designed a new page layout for contracts that was adopted across the administrative side and carried into four more areas."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Fond App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
+function AtAGlance(){return SharedGlance({headline:"Across four client engagements, I helped teams turn evolving requirements, competing priorities, and disconnected features into products ready to build.",metadata:[["Team", "Product managers, engineers, and client stakeholders."], ["Responsibilities", "User flows, interaction details, visual direction, prototypes, and design systems."], ["Challenge", "Keeping clients, product managers, and engineers aligned as requirements changed, on 8–10 week timelines and with limited access to user testing."], ["Outcomes", "I helped build three new products, including Fond, where I led design across 13 feature areas and saw the app through to App Store review. For Brightlines, an established platform, I designed a new page layout for contracts that was adopted across the administrative side and carried into four more areas."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Fond App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><a href="#reflections"><span class="type-eyebrow">03</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
 function DishIntro() {
  return CaseStudySection({id:'dish',content:`<div class="flow-container"><p class="type-eyebrow v3-label">The Fond App</p><div class="v3-editorial dish-opening"><h2 id="dish-title" class="type-display-h2">Discovering food, one dish at a time.</h2><p>${copy.dish}</p></div><div class="v3-editorial contribution-row"><div class="paragraph-heading-group"><h3 class="type-h3">My contribution</h3><p>${copy.contribution}</p></div></div></div>`});
 }
