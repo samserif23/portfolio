@@ -1,31 +1,31 @@
 // Titan presentation helpers. Images live untouched in ../cadre5/; sizes are the files' real pixel dimensions.
 export const IMAGE_SIZES = {
- 'hero-dashboard.png':[2914,2010],
- 'search/search-sitemap.png':[3650,1926],
- 'search/search-journey-map.png':[4731,1368],
- 'search/search-expand-toggle.png':[1846,1444],
- 'search/search-modal-before.png':[1008,1458],
- 'search/search-modal-after.png':[2060,1458],
- 'search/search-filter-modals.png':[2584,2400],
- 'search/search-edit-columns.png':[4320,2340],
- 'search/search-preview-panel.png':[2808,1526],
- 'search/search-flyout-v1.png':[1599,2115],
- 'search/search-flyout-v2.png':[1599,2115],
- 'search/search-flyout-v3.png':[1599,2115],
- 'search/search-flyout-final.png':[1599,2115],
- 'dashboard/dashboard-workshop-blank.png':[2864,990],
- 'dashboard/dashboard-task-radar.png':[2502,2421],
- 'dashboard/dashboard-first-pass.png':[1800,970],
- 'dashboard/dashboard-second-pass.png':[1800,1012],
- 'dashboard/dashboard-final.png':[2880,1806],
- 'dashboard/dashboard-record-preview.png':[2914,2010],
- 'dashboard/dashboard-add-widget.png':[4536,2946]
+ 'hero-dashboard.webp':[2914,2010],
+ 'search/search-sitemap.webp':[3650,1926],
+ 'search/search-journey-map.webp':[4731,1368],
+ 'search/search-expand-toggle.webp':[1846,1444],
+ 'search/search-modal-before.webp':[1008,1458],
+ 'search/search-modal-after.webp':[2060,1458],
+ 'search/search-filter-modals.webp':[2584,2400],
+ 'search/search-edit-columns.webp':[4320,2340],
+ 'search/search-preview-panel.webp':[2808,1526],
+ 'search/search-flyout-v1.webp':[1599,2115],
+ 'search/search-flyout-v2.webp':[1599,2115],
+ 'search/search-flyout-v3.webp':[1599,2115],
+ 'search/search-flyout-final.webp':[1599,2115],
+ 'dashboard/dashboard-workshop-blank.webp':[2864,990],
+ 'dashboard/dashboard-task-radar.webp':[2502,2421],
+ 'dashboard/dashboard-first-pass.webp':[1800,970],
+ 'dashboard/dashboard-second-pass.webp':[1800,1012],
+ 'dashboard/dashboard-final.webp':[2880,1806],
+ 'dashboard/dashboard-record-preview.webp':[2914,2010],
+ 'dashboard/dashboard-add-widget.webp':[4536,2946]
 };
 
 export function TitanImage(path,alt,{lazy=true,className=''}={}){
  const [width,height]=IMAGE_SIZES[path];
  const image=`<img${className?` class="${className}"`:''} src="../cadre5/${path}" alt="${alt}" width="${width}" height="${height}"${lazy?' loading="lazy"':''} decoding="async">`;
- if(path==='hero-dashboard.png')return image;
+ if(path==='hero-dashboard.webp')return image;
  return `<a class="titan-full-size" href="../cadre5/${path}" target="_blank" rel="noopener" aria-label="Open full-size image in a new tab: ${alt}">${image}</a>`;
 }
 
