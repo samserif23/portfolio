@@ -7,8 +7,6 @@ html[data-case-study="titan"] .hero .site-header .wordmark{color:var(--cream)}
 html[data-case-study="titan"] .hero .site-header{background:var(--red)}
 html[data-case-study="titan"] .hero .site-header.over-content{background:var(--paper);color:var(--ink)}
 html[data-case-study="titan"] .hero .site-header.over-content .wordmark{color:var(--ink)}
-/* One tint for every hero line. The navigation keeps its own edge once it moves over the page. */
-html[data-case-study="titan"] :is(.hero-support,.hero-engagement>div,.hero .site-header:not(.over-content)){border-color:color-mix(in srgb,var(--cream) 35%,transparent)}
 html[data-case-study="titan"] .hero::before{filter:grayscale(1)}
 html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:calc(48px + var(--gallery-overlap))}
 html[data-case-study="titan"] .hero-gallery-desktop{border-color:#D4D4D4;box-shadow:0 16px 48px #0002}
