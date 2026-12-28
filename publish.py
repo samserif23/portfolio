@@ -38,6 +38,7 @@ for image in (
     'cadre5/dashboard/dashboard-record-preview.png',
     'cadre5/dashboard/dashboard-second-pass.png',
     'cadre5/dashboard/dashboard-task-radar.png',
+    'cadre5/dashboard/dashboard-workshop-blank.png',
     'cadre5/hero-dashboard.png',
     'cadre5/search/search-edit-columns.png',
     'cadre5/search/search-expand-toggle.png',

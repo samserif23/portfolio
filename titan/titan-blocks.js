@@ -13,6 +13,7 @@ export const IMAGE_SIZES = {
  'search/search-flyout-v2.png':[1599,2115],
  'search/search-flyout-v3.png':[1599,2115],
  'search/search-flyout-final.png':[1599,2115],
+ 'dashboard/dashboard-workshop-blank.png':[2864,990],
  'dashboard/dashboard-task-radar.png':[2502,2421],
  'dashboard/dashboard-first-pass.png':[1800,970],
  'dashboard/dashboard-second-pass.png':[1800,1012],

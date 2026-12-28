@@ -1,4 +1,4 @@
-import {TitanFigure,TitanSplit,TitanSection} from './titan-blocks.js?v=responsive1';
+import {TitanFigure,TitanSplit,TitanSection} from './titan-blocks.js?v=workshop-blank1';
 
 function exhibit(name,alt,options){
  return TitanFigure(`dashboard/dashboard-${name}.png`,alt,'',{frame:false,...options});
@@ -48,7 +48,7 @@ function Workshop(){
      <tr><td>Ability to share information with colleagues</td><td>Dashboard sharing and CSV exports</td></tr>
     </tbody>
    </table>`
- )});
+ )+TitanFigure('dashboard/dashboard-workshop-blank.png','Workshop board with prompts on data and visualization, the current Tableau setup, and usage and workflow; sticky notes are blank','Workshop structure; responses removed.',{frame:false})});
 }
 
 function DashboardDesign(){
