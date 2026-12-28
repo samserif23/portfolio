@@ -200,3 +200,6 @@ html[data-case-study="titan"] .titan-credits p{margin:0}
  html[data-case-study="titan"] .titan-credits{padding-bottom:64px}
  html[data-case-study="titan"] .titan-credits .case-study-closing-layout{padding-top:32px}
 }
+
+/* Line page sections up with the navigation and hero, as on the other case studies. */
+html[data-case-study="titan"] .flow-container{width:calc(100% - 2 * var(--case-gutter));max-width:1312px}
