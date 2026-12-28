@@ -8,7 +8,7 @@
 .review-caption-top{display:flex;flex-direction:column;gap:12px}
 .review-caption p{margin:0;font:var(--type-body-small-weight) var(--type-body-small-size)/var(--type-body-small-leading) var(--type-body-small-font);color:#3D3B37}
 .review-caption .review-points{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:1.2em;color:#3D3B37}
-.review-caption .review-eyebrow{font:600 14px/1.4 var(--font-sans);color:#A8361B}
+.review-caption .review-eyebrow{font:600 13px/1.4 var(--font-sans);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:#A8361B}
 .review-caption h4{margin:0;font:600 var(--type-h4-size)/1.3 var(--type-h4-font);color:#1C1C1A}
 .review-caption-bottom{display:flex;flex-direction:column;gap:20px}
 .review-screen-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #DDDAD4;padding-top:20px;font:600 var(--type-body-small-size)/var(--type-body-small-leading) var(--type-body-small-font);color:#5C5852}

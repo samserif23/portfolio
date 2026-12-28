@@ -6,7 +6,7 @@
 #badge-problem-exhibit{margin-block:56px}
 .badge-problem-panel{align-items:start;align-content:start;row-gap:48px;min-height:710px}
 .review-caption.badge-problem-caption{justify-content:flex-start;gap:12px}
-.review-caption .badge-eyebrow{margin:0;font:600 14px/1.4 var(--font-sans);color:#6B665E}
+.review-caption .badge-eyebrow{margin:0;font:600 13px/1.4 var(--font-sans);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:#6B665E}
 .review-caption .badge-eyebrow.is-after{color:#A8361B}
 .badge-comparison-figure{margin:0;min-width:0}
 .badge-table-card{overflow:auto;background:#FFF;border:1px solid #E2E0DB;border-radius:12px;box-shadow:0 8px 24px rgba(40,30,20,.06);font-family:'Poppins',var(--font-sans)}
