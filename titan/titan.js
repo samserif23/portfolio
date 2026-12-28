@@ -1,4 +1,4 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=webp1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=webp1';
 import {SearchChapter, initializeSearchComparison} from './search.js?v=webp1';
@@ -18,13 +18,12 @@ const metadata = [
   ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
   ['Impact', `The search view loaded 3× as quickly with fewer fields shown by default, as measured by our engineering team. In the month after release, average daily searches rose 46% to 2,200. Users also began sharing and exporting dashboards.`],
 ];
-const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
-const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
+const chapterLinks = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
 
 const glance = AtAGlance({
   headline: `I led two projects on Titan: one made individual records easier to find and review, and the other gave teams a central view of their work.`,
   metadata,
-  index
+  chapterLinks
 });
 const reflections = CaseStudyReflections([
   ['Designing for different user needs', `Individual contributors struggled to choose from hundreds of search fields, while managers needed to know who was responsible for the next step. Looking back, I’d plan a separate study for each group: one testing which filters contributors needed by default, and one exploring which details managers wanted in the results grid before opening a preview.`],

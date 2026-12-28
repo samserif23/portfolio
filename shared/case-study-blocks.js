@@ -14,7 +14,29 @@ export function CaseStudyHero({project,title,supporting,role,contributions,timel
  return `<header class="hero" id="top"><div class="container"><div class="site-header"><a href="../home/" class="wordmark"><img class="nav-portrait" src="${portrait}" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button><nav aria-label="Portfolio"><a href="#at-a-glance">Work</a><a href="#about">About</a></nav></div><p class="project-label">${project}</p><h1 class="type-display">${title}</h1><p class="hero-support type-body">${supporting}</p><div class="hero-engagement">${engagements}</div></div><div class="container hero-scroll"><a class="hero-scroll-button" href="#at-a-glance" aria-label="Scroll to At a glance"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>`;}
 
 
-// Phone menu that reuses the visible header's destinations.
+// Ignore small reversals while reading and keep the header available to keyboard users.
+function initializeHeaderScroll(header, menu) {
+ let lastY = Math.max(0, window.scrollY);
+ let travel = 0;
+ function reveal() {
+  header.classList.remove('nav-hidden');
+  travel = 0;
+ }
+ header.addEventListener('focusin', reveal);
+ window.addEventListener('scroll', () => {
+  const y = Math.max(0, window.scrollY);
+  const delta = y - lastY;
+  lastY = y;
+  if (y < 80 || menu.open || header.querySelector(':focus-visible')) return reveal();
+  if (!delta) return;
+  travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+  if (Math.abs(travel) > 12) {
+   header.classList.toggle('nav-hidden', travel > 0);
+   travel = 0;
+  }
+ }, {passive:true});
+}
+
 export function initializeCaseNavigation() {
  const header = document.querySelector('.site-header');
  const trigger = header.querySelector('.mobile-menu-trigger');
@@ -37,6 +59,7 @@ export function initializeCaseNavigation() {
   links.append(item);
  });
  document.body.append(menu);
+ initializeHeaderScroll(header, menu);
 
  const phone = matchMedia('(max-width:639.98px)');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,7 +94,10 @@ export function initializeCaseNavigation() {
  });
 }
 
-export function AtAGlance({headline,metadata,index=""}) {
+export function AtAGlance({headline,metadata,chapterLinks}) {
+ const index = `<nav class="project-index" aria-label="Case study sections">${chapterLinks.map(([id,label]) =>
+  `<a href="#${id}">${label}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M5 16h11V5"/></svg></a>`
+ ).join('')}</nav>`;
  return CaseStudySection({id:'at-a-glance',theme:'glance-white',content:`<div class="flow-container"><p class="type-eyebrow v3-label">At a glance</p><div class="v3-overview"><h2 id="at-a-glance-title" class="type-display-h2">${headline}</h2><dl class="v3-meta">${metadata.map(([label,text])=>`<div><dt class="type-eyebrow v3-label">${label}</dt><dd class="type-body">${text}</dd></div>`).join('')}</dl></div>${index}</div>`});
 }
 
