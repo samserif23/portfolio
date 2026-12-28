@@ -1,16 +1,15 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=copy-edit1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=hero-meta1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=responsive1';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=mobile-tabs1';
-import {DashboardChapter} from './dashboard.js?v=dashboard-columns2';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=forest1';
+import {DashboardChapter} from './dashboard.js?v=forest1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
   supporting: `At Cadre5, I led the search redesign and dashboard design for Titan, an enterprise database platform used by National Nuclear Security Administration (NNSA) facilities. Average daily searches rose 46% to 2,200 in the month following the search release.`,
-  engagements:
-    '<div><p class="type-eyebrow">Role</p><p class="type-body">Lead UX Designer</p></div>' +
-    '<div><p class="type-eyebrow">Contributions</p><p class="type-body">Usability interviews and synthesis<br>Concept development and prototyping<br>Design systems</p></div>' +
-    '<div><p class="type-eyebrow">Timeline</p><p class="type-body">2022–2023</p></div>',
+  role: 'Lead UX Designer',
+  contributions: ['Usability interviews and synthesis', 'Concept development and prototyping', 'Design systems'],
+  timeline: 'Aug 2022 – Sep 2023',
   portrait: '../assets/profile-picture.png',
   reviewSettings: false
 });
@@ -54,6 +53,7 @@ function mountHeroImage(){
 }
 document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ContactFooter({project:'titan'});
 mountHeroImage();
+initializeCaseNavigation();
 initializeTitanTabs();
 initializeSearchComparison();
 initializeTabOverflow(document.querySelector('main'));

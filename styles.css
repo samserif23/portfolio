@@ -143,9 +143,26 @@
 .glance-image-placeholder p{margin:12px 0 4px}.glance-visual figcaption{padding-left:max(32px,calc((100vw - 1312px)/2))}
 .glance-narrative{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:16px 0 36px}.glance-narrative p{margin:0 0 20px}.glance-narrative p:last-child{margin-bottom:0}
 .glance-placeholder-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}.glance-placeholder-row>div{height:110px;border-radius:8px;background:#b5b0a7}
-.hero-engagement{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:48px;margin-top:32px}.hero-engagement p{margin:0 0 8px}.hero-engagement .type-eyebrow{opacity:.8}
-@media(max-width:800px){.glance-editorial{grid-template-columns:1fr}.glance-image-placeholder{min-height:340px}.glance-narrative{padding-bottom:0}.hero-engagement{gap:24px}}
-@media(max-width:600px){.glance-visual{margin-left:-24px}.glance-visual figcaption{padding-left:24px}.glance-placeholder-row{gap:16px}.glance-placeholder-row>div{height:90px}.hero-engagement{grid-template-columns:1fr;gap:16px}#at-a-glance .summary{margin-bottom:32px}}
+/* Scale the title continuously through the phone and tablet type ranges. */
+.hero.has-hero-gallery h1{
+ font-size:clamp(2.125rem,max(min(14vw - .625rem,3rem),8vw),5rem);
+ line-height:1.1;
+ text-wrap:balance;
+}
+
+/* Shared Role, Contributions and Timeline rows. */
+.hero-engagement{display:grid;grid-template-columns:1fr 2fr 1fr;gap:24px;margin-top:32px}
+.hero-engagement p{margin:0 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+.hero-engagement .type-eyebrow{opacity:.8}
+@media(min-width:640px) and (max-width:1023.98px){
+ .hero-engagement{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 10.5em;gap:16px}
+}
+@media(max-width:639.98px){
+ .hero-engagement{grid-template-columns:minmax(0,1fr);gap:16px}
+ .hero-engagement>div{border-top:1px solid currentColor;padding-top:16px}
+}
+@media(max-width:800px){.glance-editorial{grid-template-columns:1fr}.glance-image-placeholder{min-height:340px}.glance-narrative{padding-bottom:0}}
+@media(max-width:600px){.glance-visual{margin-left:-24px}.glance-visual figcaption{padding-left:24px}.glance-placeholder-row{gap:16px}.glance-placeholder-row>div{height:90px}#at-a-glance .summary{margin-bottom:32px}}
 
 /* Full-bleed overview imagery on tablet and mobile. */
 @media(max-width:1100px){
@@ -637,14 +654,6 @@
  .status-lifecycle .status-bracket{text-align:left}
 }
 
-/* Hero details follow the twelve-column layout. */
-@media(min-width:601px){
- .hero-engagement{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
- .hero-engagement>div:first-child{grid-column:1 / 5}
- .hero-engagement>div:nth-child(2){grid-column:5 / 9}
- .hero-engagement>div:last-child{grid-column:9 / 13}
-}
-
 /* At-a-glance project links keep their arrows at the trailing edge. */
 .project-index>a{text-decoration:none}
 .project-index>a>span[aria-hidden="true"]{margin-left:auto;flex-shrink:0}
@@ -749,19 +758,29 @@
 
 .mobile-menu-trigger{display:none}
 body.mobile-menu-open{overflow:hidden}
-.mobile-menu{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0 24px 32px;border:0;background:var(--dish-paper);color:var(--ink)}
+.mobile-menu{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0 var(--case-gutter) 32px;border:0;background:var(--dish-paper);color:var(--ink)}
 .mobile-menu::backdrop{background:var(--dish-paper)}
 .mobile-menu-header{min-height:97px;height:auto;padding-block:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .mobile-menu-name{font:700 13px/1.3 var(--font-sans);text-decoration:none}
-.mobile-menu-close,.mobile-menu-trigger{padding:8px 0;border:0;background:transparent;color:inherit;cursor:pointer}
+.mobile-menu-close,.mobile-menu-trigger{min-width:44px;min-height:44px;text-align:right;padding:8px 0;border:0;background:transparent;color:inherit;cursor:pointer}
 .mobile-menu-links{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-top:56px}
 .mobile-menu-links a{text-decoration:none}
 .mobile-menu-settings{margin-top:56px}
 .mobile-menu .settings-trigger{font:400 14px/1.5 var(--font-sans);padding:8px 0}
 .mobile-menu .settings-panel{position:static;margin-top:12px;width:100%;max-width:none;box-shadow:none}
-@media(max-width:600px){
+/* Keep the portrait, client label and headline on the same edge. */
+:root{--case-gutter:40px}
+@media(min-width:1024px){
+ :root{--case-gutter:max(clamp(56px,5.5vw,80px),calc((100% - 1312px)/2))}
+}
+.hero.has-hero-gallery>.container{width:calc(100% - 2 * var(--case-gutter))}
+.hero .site-header{padding-inline:var(--case-gutter)}
+@media(max-width:639.98px){
+ :root{--case-gutter:20px}
  .hero .site-header>nav{display:none}
+ .hero .site-header .wordmark{gap:8px}
  .mobile-menu-trigger{display:block}
+ .hero .project-label{--type-project-mark-size:min(8.5vw,32px)}
 }
 
 /* Surface the smaller settings controls within the mobile navigation. */

@@ -1,8 +1,89 @@
-// Shared presentation blocks used by Tanooki and USDR. Project wording stays in each page.
+// Shared case study presentation blocks. Project wording stays in each page.
 
 export function CaseStudySection({id,theme='',content,bleed=false}) {return `<section id="${id}" class="section ${theme} ${bleed?'bleed':''}" aria-labelledby="${id}-title">${content}</section>`;}
 
-export function CaseStudyHero({project,title,supporting,engagements,portrait="../assets/profile-picture.png",reviewSettings=true,settingsLinks=[]}) {return `<header class="hero" id="top"><div class="container"><div class="site-header"><a href="../home/" class="wordmark"><img class="nav-portrait" src="${portrait}" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a>${reviewSettings === true ? `<button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button>` : ""}<nav aria-label="Portfolio"><a href="#at-a-glance">Work</a><a href="#about">About</a>${reviewSettings ? `<div class="review-settings"><button class="settings-trigger grid-toggle type-caption" type="button" aria-expanded="false" aria-controls="review-settings-panel">Settings ▾</button><div id="review-settings-panel" class="settings-panel" hidden><button class="grid-toggle setting-toggle type-caption" type="button" aria-pressed="false" aria-label="Show layout grid">Grid</button><button class="type-label-toggle setting-toggle type-caption" type="button" aria-pressed="false">Type Labels</button>${reviewSettings === true ? `<button class="thanks-toggle setting-toggle type-caption" type="button" aria-pressed="true" aria-controls="thanks-reading">Thank-you animation</button><a class="setting-toggle sandbox-link type-caption" href="sandbox/"><span>Open Sandbox</span><span aria-hidden="true">↗</span></a><a class="setting-toggle type-caption" href="brightlines.html"><span>Open Brightlines</span><span aria-hidden="true">↗</span></a>` : ""}${settingsLinks.map(link=>`<a class="setting-toggle sandbox-link type-caption" href="${link.href}"><span>${link.label}</span><span aria-hidden="true">↗</span></a>`).join('')}</div></div>` : ""}</nav></div><p class="project-label">${project}</p><h1 class="type-display">${title}</h1><p class="hero-support type-body">${supporting}</p><div class="hero-engagement">${engagements}</div></div><div class="container hero-scroll"><a class="hero-scroll-button" href="#at-a-glance" aria-label="Scroll to At a glance"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>`;}
+export function CaseStudyHero({project,title,supporting,role,contributions,timeline,portrait="../assets/profile-picture.png",reviewSettings=true,settingsLinks=[]}) {
+ const details = [
+  ['Role', role],
+  ['Contributions', contributions.join('&nbsp;<span aria-hidden="true">•</span>&nbsp;')],
+  ['Timeline', timeline]
+ ];
+ const engagements = details.map(([label, text]) =>
+  `<div><p class="type-eyebrow">${label}</p><p class="type-body">${text}</p></div>`
+ ).join('');
+ return `<header class="hero" id="top"><div class="container"><div class="site-header"><a href="../home/" class="wordmark"><img class="nav-portrait" src="${portrait}" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button><nav aria-label="Portfolio"><a href="#at-a-glance">Work</a><a href="#about">About</a>${reviewSettings ? `<div class="review-settings"><button class="settings-trigger grid-toggle type-caption" type="button" aria-expanded="false" aria-controls="review-settings-panel">Settings ▾</button><div id="review-settings-panel" class="settings-panel" hidden><button class="grid-toggle setting-toggle type-caption" type="button" aria-pressed="false" aria-label="Show layout grid">Grid</button><button class="type-label-toggle setting-toggle type-caption" type="button" aria-pressed="false">Type Labels</button>${reviewSettings === true ? `<button class="thanks-toggle setting-toggle type-caption" type="button" aria-pressed="true" aria-controls="thanks-reading">Thank-you animation</button><a class="setting-toggle sandbox-link type-caption" href="sandbox/"><span>Open Sandbox</span><span aria-hidden="true">↗</span></a><a class="setting-toggle type-caption" href="brightlines.html"><span>Open Brightlines</span><span aria-hidden="true">↗</span></a>` : ""}${settingsLinks.map(link=>`<a class="setting-toggle sandbox-link type-caption" href="${link.href}"><span>${link.label}</span><span aria-hidden="true">↗</span></a>`).join('')}</div></div>` : ""}</nav></div><p class="project-label">${project}</p><h1 class="type-display">${title}</h1><p class="hero-support type-body">${supporting}</p><div class="hero-engagement">${engagements}</div></div><div class="container hero-scroll"><a class="hero-scroll-button" href="#at-a-glance" aria-label="Scroll to At a glance"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>`;}
+
+
+// Reuse the visible header's destinations. Review tools are optional on every viewport.
+export function initializeCaseNavigation({settings, setSettingsOpen} = {}) {
+ const header = document.querySelector('.site-header');
+ const trigger = header.querySelector('.mobile-menu-trigger');
+ const desktopNav = header.querySelector('nav');
+ const menu = document.createElement('dialog');
+ menu.id = trigger.getAttribute('aria-controls');
+ menu.className = 'mobile-menu';
+ menu.setAttribute('aria-label', 'Navigation');
+ menu.innerHTML = `<div class="mobile-menu-header">
+   <button type="button" class="mobile-menu-close type-caption" autofocus>Close</button>
+  </div>
+  <nav class="mobile-menu-links" aria-label="Mobile portfolio"></nav>`;
+ const home = header.querySelector('.wordmark').cloneNode(true);
+ home.className = 'mobile-menu-name';
+ menu.querySelector('.mobile-menu-header').prepend(home);
+ const links = menu.querySelector('.mobile-menu-links');
+ desktopNav.querySelectorAll(':scope > a').forEach(link => {
+  const item = link.cloneNode(true);
+  item.classList.add('type-display-h2');
+  links.append(item);
+ });
+ const tools = document.createElement('section');
+ if (settings) {
+  tools.className = 'mobile-menu-settings';
+  tools.setAttribute('aria-labelledby', 'mobile-settings-title');
+  tools.innerHTML = '<h3 id="mobile-settings-title" class="type-eyebrow">Settings</h3>';
+  menu.append(tools);
+ }
+ document.body.append(menu);
+
+ const phone = matchMedia('(max-width:639.98px)');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ let transition;
+ function closeMenu() {
+  transition?.cancel();
+  menu.close();
+  document.body.classList.remove('mobile-menu-open');
+  trigger.setAttribute('aria-expanded', 'false');
+ }
+ function syncMenu() {
+  closeMenu();
+  if (settings) {
+   (phone.matches ? tools : desktopNav).append(settings);
+   setSettingsOpen(false);
+  }
+ }
+ syncMenu();
+ phone.addEventListener('change', syncMenu);
+ trigger.addEventListener('click', () => {
+  menu.showModal();
+  trigger.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('mobile-menu-open');
+  if (!reduced.matches) {
+   transition = menu.animate([{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)'});
+  }
+ });
+ function dismiss() {
+  if (reduced.matches) return closeMenu();
+  const opacity = getComputedStyle(menu).opacity;
+  transition?.cancel();
+  transition = menu.animate([{opacity},{opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,.2,1)'});
+  transition.onfinish = closeMenu;
+ }
+ menu.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+ menu.querySelector('.mobile-menu-close').addEventListener('click', dismiss);
+ links.addEventListener('click', event => {
+  if (event.target.closest('a')) closeMenu();
+ });
+}
 
 export function AtAGlance({headline,metadata,index=""}) {
  return CaseStudySection({id:'at-a-glance',theme:'glance-white',content:`<div class="flow-container"><p class="type-eyebrow v3-label">At a glance</p><div class="v3-overview"><h2 id="at-a-glance-title" class="type-display-h2">${headline}</h2><dl class="v3-meta">${metadata.map(([label,text])=>`<div><dt class="type-eyebrow v3-label">${label}</dt><dd class="type-body">${text}</dd></div>`).join('')}</dl></div>${index}</div>`});
