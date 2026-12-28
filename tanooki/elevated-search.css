@@ -10,7 +10,7 @@
 .tanooki-responsive #find .find-search-tension p+p{margin-top:16px}
 .find-search-comparison{display:grid;grid-template-columns:minmax(0,1fr) var(--find-copy-width);gap:48px;padding-top:8px}
 .find-search-option{min-width:0;margin:0}
-.find-search-label>span{display:block;font:600 13px/1.4 var(--font-sans);text-transform:uppercase;letter-spacing:.06em;color:#6B665E}
+.find-search-label>span{display:block;font:600 14px/1.4 var(--font-sans);color:#6B665E}
 .find-search-option.shipped .find-search-label>span{color:#C4402B}
 .find-search-label strong{display:block;margin-top:6px;font:600 var(--type-body-size)/1.4 var(--type-body-font);color:#1C1C1A}
 .find-search-option img{display:block;width:300px;max-width:100%;height:auto;margin-top:20px;border-radius:30px}

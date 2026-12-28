@@ -25,7 +25,7 @@ const entry = (e) => `<li class="home-entry">
 <div class="home-org"><span class="mark" aria-hidden="true" style="background:${e.mark}"></span><span class="name">${e.org}</span><span class="role">· ${e.role}</span></div>
 ${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</a>` : e.title}</h3>` : ''}
 <p class="home-desc">${e.desc}</p>
-${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">READ CASE STUDY →</a>` : ''}</div>` : ''}
+${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">Read case study →</a>` : ''}</div>` : ''}
 </div>
 <div class="home-thumb-cell">${e.thumb ? `<a class="home-thumb" href="${e.href}" aria-label="${e.org} case study" style="background:${e.thumb[0]}"><i class="a" aria-hidden="true" style="background:${e.thumb[1]}"></i><i class="b" aria-hidden="true" style="background:${e.thumb[2]}"></i></a>` : ''}</div>
 </li>`;

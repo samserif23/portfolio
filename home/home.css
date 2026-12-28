@@ -60,7 +60,7 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 .home-proof{display:inline-flex;align-items:baseline;gap:8px;padding:6px 12px;border:1px solid var(--home-chip);border-radius:999px}
 .home-proof b{font:500 18px/24px var(--font-editorial);letter-spacing:-.02em}
 .home-proof span{font-size:13px;color:var(--muted)}
-.home-case{font:500 12px/18px var(--font-mono);letter-spacing:.08em;color:var(--home-link);text-decoration:none}
+.home-case{font:400 14px/20px var(--font-mono);color:var(--home-link);text-decoration:none}
 /* Editorial link underline: animate the line rather than shifting the text. */
 .home-case{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left bottom;background-size:0 1.5px;padding-bottom:4px;margin-bottom:-4px;transition:background-size .3s ease}
 .home-case:hover,.home-case:focus-visible{background-size:100% 1.5px;text-decoration:none}
