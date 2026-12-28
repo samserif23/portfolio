@@ -1,4 +1,4 @@
-import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=no-settings1';
+import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=webp1';
 
 const entries = [
   {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', mark:'#E8DFC9', title:'Bringing clarity to products as they take shape and grow.',
@@ -31,14 +31,14 @@ ${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="h
 </li>`;
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
-<a class="home-wordmark" href="#top"><img src="../assets/profile-picture.png" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
+<a class="home-wordmark" href="#top"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
 <nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about" class="optional">About</a><a class="home-contact" href="#contact">Contact</a></nav>
 </div></header>`;
 
 const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <h1 class="type-display-h3">I’m a senior product designer with a soft spot for complicated problems and a knack for making them simpler.</h1>
 <p class="home-sub">8+ years helping teams work out what matters to their users, then making it come together.</p>
-<img class="home-portrait" src="../assets/profile-picture.png" alt="Samuel Bendriem" width="160" height="160">
+<img class="home-portrait" src="../assets/profile-picture.webp" alt="Samuel Bendriem" width="160" height="160">
 <div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
 </section>`;
 

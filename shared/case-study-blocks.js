@@ -2,7 +2,7 @@
 
 export function CaseStudySection({id,theme='',content,bleed=false}) {return `<section id="${id}" class="section ${theme} ${bleed?'bleed':''}" aria-labelledby="${id}-title">${content}</section>`;}
 
-export function CaseStudyHero({project,title,supporting,role,contributions,timeline,portrait="../assets/profile-picture.png"}) {
+export function CaseStudyHero({project,title,supporting,role,contributions,timeline,portrait="../assets/profile-picture.webp"}) {
  const details = [
   ['Role', role],
   ['Contributions', contributions.join('&nbsp;<span aria-hidden="true">•</span>&nbsp;')],
