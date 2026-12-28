@@ -25,13 +25,5 @@ export function initializeUSDRResponsive(){
  function selectMetric(index){activeMetric=index;metricCards.forEach((card,i)=>{card.hidden=i!==index;metricButtons[i].setAttribute('aria-expanded',String(i===index));metricButtons[i].parentElement.style.zIndex=i===index?'3':'2';});}
  metricButtons.forEach((button,i)=>{button.addEventListener('click',()=>selectMetric(metricCards[i].hidden?i:-1));metricCards[i].querySelector('.strategy-metric-close').addEventListener('click',()=>{selectMetric(-1);button.focus({preventScroll:true});});});
  document.querySelector('.strategy-outcomes-visual').addEventListener('keydown',e=>{if(e.key==='Escape'&&activeMetric>=0){e.preventDefault();const pin=metricButtons[activeMetric];selectMetric(-1);pin.focus({preventScroll:true});}});selectMetric(0);
- // Use the shared header links and settings, moved into a native dialog on phones.
- const nav=document.querySelector('.site-header nav');const anchor=document.createComment('navigation');nav.before(anchor);
- const menu=document.createElement('dialog');menu.className='usdr-menu';menu.id='usdr-menu';menu.setAttribute('aria-label','Site navigation');menu.innerHTML='<button type="button" class="menu-close">Close ×</button>';document.body.append(menu);
- const button=document.createElement('button');button.type='button';button.className='usdr-menu-trigger';button.textContent='Menu';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',menu.id);button.setAttribute('aria-expanded','false');anchor.parentNode.append(button);
- button.onclick=()=>{menu.showModal();button.setAttribute('aria-expanded','true');};menu.querySelector('button').onclick=()=>menu.close();menu.addEventListener('close',()=>{button.setAttribute('aria-expanded','false');button.focus();});menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close();});
- const narrow=matchMedia('(max-width:639.98px)');function syncMenu(){if(narrow.matches)menu.append(nav);else{if(menu.open)menu.close();anchor.after(nav);}}syncMenu();narrow.addEventListener('change',syncMenu);
- const contributions=document.querySelectorAll('.hero-engagement>div')[1]?.querySelector('.type-body');
- contributions?.querySelectorAll('br').forEach(br=>{const separator=document.createElement('span');separator.className='contribution-separator';separator.textContent=' · ';br.before(separator);});
  initializeResponsiveViewers();
 }

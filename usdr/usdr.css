@@ -16,10 +16,8 @@
 .draft-subsection .v3-editorial{margin-bottom:24px}
 .project-index{grid-template-columns:repeat(4,minmax(0,1fr))}.project-index>a{border:0}
 .thanks-section,.thanks-section .thanks-grid{background:var(--red);color:var(--cream)}
-@media(max-width:600px){.hero .site-header nav{display:flex;gap:16px}.project-index{grid-template-columns:1fr 1fr}.draft-slots{grid-template-columns:1fr}}
+@media(max-width:600px){.project-index{grid-template-columns:1fr 1fr}.draft-slots{grid-template-columns:1fr}}
 
-/* Keep the shared review dropdown available in the compact USDR header. */
-@media(max-width:800px){.hero .site-header nav{display:flex;gap:12px}.hero .site-header .wordmark span{display:none}}
 
 .usdr-section-copy p+p{margin-top:24px}
 

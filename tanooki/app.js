@@ -1,5 +1,5 @@
 import {initializeTanookiResponsive} from './responsive.js?v=captions1';
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=copy-edit1';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation,initializeReviewSettings} from '../shared/case-study-blocks.js?v=hero-meta1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts} from './elevated-contracts.js?v=captions1';
 import {ElevatedSearch} from './elevated-search.js?v=search-audit1';
@@ -55,8 +55,17 @@ function Find() {
  return CaseStudySection({id:'find',content:`<div class="find-search-section"><div class="find-search-intro"><h3 id="find-title" class="type-display-h3">Giving search a distinct purpose.</h3><div class="find-search-copy"><p>Fond’s Find tab is built for open-ended browsing, with carousels and recommendations shaped by location and taste. Search had the opposite job: a natural-language query across posts, dishes, and restaurants.</p><div class="find-search-tension"><p>Tension came up around search’s empty state. Stakeholders were committed to a visually rich experience, populated with discovery content such as cuisine imagery and trending posts.</p><p>I pushed back because Find already did that job. Early attempts at a visual library of cuisines also ran into a problem: a single dish had to stand in for each cuisine.</p><p>User testing wasn’t available yet, so I checked my instinct to keep search focused against three comparable products: Instagram, Spotify, and DoorDash. Before a search, all three showed only recent searches and simple text shortcuts, and left visual browsing to a separate tab. Some suggested queries before or during typing, but always as plain text.</p></div></div></div>${ElevatedSearch()}<div class="find-search-closing find-search-tension"><p class="search-recommendation">I recommended keeping search for finding something specific, and leaving browsing to Find.</p><p>I walked stakeholders through the audit and prototyped an alternative, and we agreed to keep the empty state light: recent searches, text-only cuisine suggestions, and a dedicated location field. Visual discovery stayed in Find, so we no longer needed to generate cuisine imagery for search.</p><p>I also designed the switch between list and map results, keeping search and filter controls consistent while adapting the layout and interactions to each view.</p></div>${SearchGallery()}</div>`});
 }
 function MediaStage({label,caption,phones=null,variant=''}) {return `<figure class="media-stage ${variant}"><div class="media-surface" role="img" aria-label="${label}. Placeholder: product assets not supplied."><span class="media-label">${label}</span>${phones ? PhoneGroup({labels:phones}) : '<div class="empty-media"><span aria-hidden="true">＋</span><p class="type-h3">Project imagery</p><small>Asset to be supplied</small></div>'}</div><figcaption class="type-caption">${caption}</figcaption></figure>`;}
-function CaseStudyHero(){return SharedHero({project:"Tanooki Labs",title:copy.hero,supporting:copy.supporting,engagements:`<div><p class="type-eyebrow">Role</p><p class="type-body">Senior Product Designer</p></div><div><p class="type-eyebrow">Products</p><p class="type-body">Fond · Brightlines · Northstar</p><p class="type-caption">iOS · Enterprise web · Early-stage</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Oct 2025 – Oct 2026</p></div>`});}
-function AtAGlance(){return SharedGlance({headline:"Across four client engagements, I helped teams turn evolving requirements, competing priorities, and disconnected features into products ready to build.",metadata:[["Team", "Product managers, engineers, and client stakeholders."], ["Responsibilities", "User flows, interaction details, visual direction, prototypes, and design systems."], ["Challenge", "Keeping clients, product managers, and engineers aligned as requirements changed, on 8–10 week timelines and with limited access to user testing."], ["Outcomes", "Three new products built, alongside expanded capabilities in an established platform. Prototypes helped clients and delivery teams align on what to build, while cohesive flows and a shared design foundation supported more consistent experiences and faster development."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Fond App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
+function CaseStudyHero(){
+ return SharedHero({
+  project: 'Tanooki Labs',
+  title: copy.hero,
+  supporting: copy.supporting,
+  role: 'Senior Product Designer',
+  contributions: ['User flows', 'Interaction design', 'Visual direction', 'Design systems', 'Prototyping'],
+  timeline: 'Oct 2025 – Oct 2026'
+ });
+}
+function AtAGlance(){return SharedGlance({headline:"Across four client engagements, I helped teams turn evolving requirements, competing priorities, and disconnected features into products ready to build.",metadata:[["Team", "Product managers, engineers, and client stakeholders."], ["Responsibilities", "User flows, interaction details, visual direction, prototypes, and design systems."], ["Challenge", "Keeping clients, product managers, and engineers aligned as requirements changed, on 8–10 week timelines and with limited access to user testing."], ["Outcomes", "We built three new products. I led design across 13 feature areas for Fond, which reached App Store review. At Brightlines, the team adopted my client-facing contract layout for administrators too, and I extended it to four other areas of the platform."]],index:`<nav class="project-index" aria-label="Projects"><a href="#dish"><span class="type-eyebrow">01</span>The Fond App <span aria-hidden="true">↘</span></a><a href="#brightlines"><span class="type-eyebrow">02</span>Brightlines <span aria-hidden="true">↘</span></a><span><span class="type-eyebrow">03</span>Northstar <small>Coming soon</small></span><a href="#reflections"><span class="type-eyebrow">04</span>Reflections <span aria-hidden="true">↘</span></a></nav>`});}
 function DishIntro() {
  return CaseStudySection({id:'dish',content:`<div class="flow-container"><p class="type-eyebrow v3-label">The Fond App</p><div class="v3-editorial dish-opening"><h2 id="dish-title" class="type-display-h2">Discovering food, one dish at a time.</h2><p>${copy.dish}</p></div><div class="v3-editorial contribution-row"><div class="paragraph-heading-group"><h3 class="type-h3">My contribution</h3><p>${copy.contribution}</p></div></div></div>`});
 }
@@ -83,7 +92,7 @@ function ProjectChapter({id,title,paragraphs,extra='',media='',inset='',insetAft
 }
 function Brightlines() {
  const mobile=`<p class="contract-mobile-copy">On mobile, I prioritized the contract summary and document preview, moving supporting information into tabs to keep the agreement in focus.</p>`;
- return `<article id="brightlines" class="brightlines-project" aria-labelledby="brightlines-title"><div class="flow-container"><div class="brightlines-intro"><p class="type-eyebrow v3-label">Brightlines</p><div class="v3-editorial dish-opening"><h2 id="brightlines-title" class="type-display-h2">Clearer workflows for a privacy-protection platform.</h2><div><p>Brightlines is a privacy platform that helps universities, organizations, and individuals protect themselves from doxxing. It regularly scans for exposed personal information, then provides reports and guidance to help clients understand the risks and remove their data.</p><p>I joined after the product was live and worked alongside a product manager, designing new client-facing features and adapting existing workflows for desktop, tablet, and mobile.</p></div></div></div>${ProjectChapter({id:'brightlines-contracts',title:'Giving contract review its own workspace',paragraphs:[
+ return `<article id="brightlines" class="brightlines-project" aria-labelledby="brightlines-title"><div class="flow-container"><div class="brightlines-intro"><p class="type-eyebrow v3-label">Brightlines</p><div class="v3-editorial dish-opening"><h2 id="brightlines-title" class="type-display-h2">From a client-facing redesign to a shared design framework.</h2><div><p>Brightlines is a privacy platform that helps universities, organizations, and individuals protect themselves from doxxing. It regularly scans for exposed personal information, then provides reports and guidance to help clients understand the risks and remove their data.</p><p>I joined after the product was live to design new client-facing features. What began as an effort to adapt existing workflows for clients grew into a broader redesign of how information, actions, and statuses were organized across the platform.</p></div></div></div>${ProjectChapter({id:'brightlines-contracts',title:'Giving contract review its own workspace',paragraphs:[
  'One of my first assignments was to adapt Brightlines’ existing contract-management workflow for clients. The goal was to give them a central place to create, review, manage, and approve contracts.',
  'While learning the existing workflow, I found the layout difficult to follow. Contracts expanded within a list to reveal their details, while actions appeared in a separate panel on the right. The information felt cramped, and it wasn’t immediately clear which actions belonged to which contract.',
  'I recommended giving each contract its own workspace, bringing the agreement, supporting information, and actions together.',
@@ -147,7 +156,8 @@ document.querySelectorAll('.feed-explore').forEach(button=>button.addEventListen
 document.querySelector('.feed-close').addEventListener('click',()=>feedDialog.close());
 feedDialog.addEventListener('close',()=>{document.body.classList.remove('feed-modal-open');feedExplore?.focus();});
 
-const {settings,settingsPanel,setSettingsOpen}=initializeReviewSettings();
+const review = initializeReviewSettings();
+initializeCaseNavigation(review);
 document.querySelector('#feed').setAttribute('aria-labelledby','feed-duplicate-title');
 
 // Keep navigation available on upward scroll, focus, and while settings are open.
@@ -156,7 +166,7 @@ let navTravel=0;
 window.addEventListener('scroll',()=>{
  const y=Math.max(0,window.scrollY),delta=y-navLastY;
  navTravel=Math.sign(delta)===Math.sign(navTravel)?navTravel+delta:delta;
- if(y<80||header.contains(document.activeElement)||!settingsPanel.hidden){header.classList.remove('nav-hidden');navTravel=0;}
+ if(y<80||header.contains(document.activeElement)||!review.settingsPanel.hidden){header.classList.remove('nav-hidden');navTravel=0;}
  else if(Math.abs(navTravel)>12){header.classList.toggle('nav-hidden',navTravel>0);navTravel=0;}
  navLastY=y;
 },{passive:true});
@@ -182,55 +192,3 @@ let thanksVisible=true;
 try {thanksVisible=localStorage.getItem('tanooki-thanks-visible')!=='false';} catch {}
 setThanksVisible(thanksVisible);
 thanksToggle.addEventListener('click',()=>setThanksVisible(thanksSection.hidden));
-
-// Native modal navigation provides keyboard focus containment on mobile.
-const mobileMenu=document.createElement('dialog');
-mobileMenu.id='mobile-menu';
-mobileMenu.className='mobile-menu';
-mobileMenu.setAttribute('aria-label','Navigation');
-mobileMenu.innerHTML=`<div class="mobile-menu-header"><a class="mobile-menu-name" href="../home/"><img class="nav-portrait" src="../assets/profile-picture.png" alt="" width="48" height="48"><span>SAMUEL BENDRIEM</span></a><button type="button" class="mobile-menu-close type-caption" autofocus>Close</button></div><nav class="mobile-menu-links" aria-label="Mobile portfolio"><a class="type-display-h2" href="#at-a-glance">Work</a><a class="type-display-h2" href="#about">About</a></nav><section class="mobile-menu-settings" aria-labelledby="mobile-settings-title"><h3 id="mobile-settings-title" class="type-eyebrow">Settings</h3></section>`;
-document.body.append(mobileMenu);
-const mobileMenuTrigger=document.querySelector('.mobile-menu-trigger');
-const desktopNav=settings.parentElement;
-const mobileNavMedia=matchMedia('(max-width:639.98px)');
-let menuTransition=null;
-let menuClosing=false;
-const menuMotion=matchMedia('(prefers-reduced-motion: reduce)');
-async function closeMobileMenu({immediate=false}={}){
- if(!mobileMenu.open || (menuClosing&&!immediate)) return;
- menuClosing=true;
- const opacity=getComputedStyle(mobileMenu).opacity;
- menuTransition?.cancel();
- if(!immediate&&!menuMotion.matches){
-  menuTransition=mobileMenu.animate([{opacity},{opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  try {await menuTransition.finished;} catch {return;}
- }
- mobileMenu.close();
-}
-mobileMenu.addEventListener('cancel',event=>{event.preventDefault();closeMobileMenu();});
-function syncMobileNavigation(){
- closeMobileMenu({immediate:true});
- (mobileNavMedia.matches?mobileMenu.querySelector('.mobile-menu-settings'):desktopNav).append(settings);
- setSettingsOpen(false);
-}
-syncMobileNavigation();
-mobileNavMedia.addEventListener('change',syncMobileNavigation);
-mobileMenuTrigger.addEventListener('click',()=>{
- setSettingsOpen(false);
- mobileMenu.showModal();
- if(!menuMotion.matches) menuTransition=mobileMenu.animate([{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)'});
- mobileMenuTrigger.textContent='Close';
- mobileMenuTrigger.setAttribute('aria-expanded','true');
- document.body.classList.add('mobile-menu-open');
-});
-mobileMenu.querySelector('.mobile-menu-close').addEventListener('click',closeMobileMenu);
-mobileMenu.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',closeMobileMenu));
-mobileMenu.addEventListener('close',()=>{
- menuTransition?.cancel();
- menuTransition=null;
- menuClosing=false;
- document.body.classList.remove('mobile-menu-open');
- mobileMenuTrigger.textContent='Menu';
- mobileMenuTrigger.setAttribute('aria-expanded','false');
- setSettingsOpen(false);
-});

@@ -126,7 +126,7 @@ function ReviewingRecords(){
 }
 
 function SearchOutcome(){
- return TitanSection({id:'search-outcome',background:'000000',className:'titan-dark',content:TitanSplit(
+ return TitanSection({id:'search-outcome',background:'accent',className:'titan-dark',content:TitanSplit(
   `<p class="type-eyebrow">Outcome</p><p class="titan-metric">+46%</p><p class="titan-metric-note">Increase in average daily searches in the month following release.</p>`,
   `<h3 id="search-outcome-title" class="type-h3">Average daily searches rose to 2,200.</h3><p>Internal analytics showed a 46% increase in average daily searches following release. We also received positive feedback from users.</p>`,
   'titan-outcome'

@@ -1,13 +1,15 @@
 import {grantCaptions} from './grant-viewer.js?v=grant-width1';
-import {initializeUSDRResponsive} from './responsive.js?v=captions1';
-import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeReviewSettings} from '../shared/case-study-blocks.js?v=copy-edit1';
+import {initializeUSDRResponsive} from './responsive.js?v=hero-meta1';
+import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation,initializeReviewSettings} from '../shared/case-study-blocks.js?v=hero-meta1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
 const hero = CaseStudyHero({
   project:'US Digital Response',
   title:`Breaking down barriers to federal grant collaboration.`,
   supporting:`I developed a UX strategy and designed new collaboration features for USDR’s Federal Grant Finder, which saw a threefold increase in grant detail views following launch.`,
-  engagements:'<div><p class="type-eyebrow">Client</p><p class="type-body">US Digital Response</p></div><div><p class="type-eyebrow">Role and Contributions</p><p class="type-body">UX strategy<br>Product design &amp; prototyping<br>Research synthesis<br>Design system management</p></div><div><p class="type-eyebrow">Timeline</p><p class="type-body">Jan — Nov 2024</p></div>',
+  role: 'Product Designer (Volunteer)',
+  contributions: ['UX strategy', 'Product design &amp; prototyping', 'Research synthesis', 'Design system management'],
+  timeline: 'Jan 2024 – Nov 2024',
   portrait:'../assets/profile-picture.png',reviewSettings:'basic',settingsLinks:[{href:'strategy-sandbox/index.html',label:'Product strategy sandbox'}]
 });
 const metadata=[
@@ -197,7 +199,7 @@ document.querySelector('#app').innerHTML=hero+AtAGlance({headline:'I translated 
 initializeStrategy();
 initializeUSDRResponsive();
 initializePatternReveal();
-initializeReviewSettings();
+initializeCaseNavigation(initializeReviewSettings());
 initializeGrantIterationViewer();
 initializeThanksSection();
 const header=document.querySelector('.site-header');

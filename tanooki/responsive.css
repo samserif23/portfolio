@@ -9,8 +9,6 @@
 .tanooki-responsive #at-a-glance .v3-overview>h2{max-width:none}
 .tanooki-responsive .project-index{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tanooki-responsive .v3-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.tanooki-responsive .hero-engagement{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.tanooki-responsive .hero-engagement>div{grid-column:auto}
 .tanooki-responsive .hero,.tanooki-responsive .contact-footer{background:var(--project-accent)}
 .tanooki-responsive :is(button,a,[tabindex]):focus-visible{outline:3px solid var(--project-accent);outline-offset:3px}
 .tanooki-responsive .hero :is(button,a):focus-visible,.tanooki-responsive .contact-footer :is(button,a):focus-visible{outline-color:currentColor}
@@ -106,10 +104,8 @@
 }
 @media(max-width:639.98px){
  .tanooki-responsive :is(.container,.flow-container){width:calc(100% - 40px)}
- .tanooki-responsive .hero-engagement,.tanooki-responsive .v3-meta{grid-template-columns:minmax(0,1fr)}
- .tanooki-responsive .hero-engagement>div{border-top:1px solid currentColor;padding-top:16px}
+ .tanooki-responsive .v3-meta{grid-template-columns:minmax(0,1fr)}
  .tanooki-responsive .v3-meta>div{border-left:0;border-bottom:0}
- .tanooki-responsive .site-header nav{display:none}.tanooki-responsive .mobile-menu-trigger{display:block}
  .victory-placeholders{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 170px 170px;gap:12px;padding:0}
  .gallery-desktop{grid-column:1/-1;margin:0;height:auto}.gallery-phone{position:static;grid-row:2/4;width:auto;height:auto;border-radius:12px}
  .gallery-detail{display:block;border:1px solid var(--project-rule);background:var(--prototype-paper);border-radius:12px}
