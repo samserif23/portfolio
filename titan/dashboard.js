@@ -72,7 +72,7 @@ function DashboardOutcome(){
  return TitanSection({id:'dashboard-outcome',background:'accent',className:'titan-dark',content:TitanSplit(
   '<p class="type-eyebrow">Outcome</p>',
   `<h3 id="dashboard-outcome-title" class="type-h3">Early adoption of a centralized workspace.</h3>
-   <p>The dashboard launched in October 2023, and page views, sharing, and exports showed early signs of adoption.</p>
+   <p>The dashboard launched in September 2023, and page views, sharing, and exports showed early signs of adoption.</p>
    <p>Users could now see urgent assignments, upcoming deadlines, and team progress in Titan, then preview the records behind each widget without switching to a separate reporting tool.</p>`,
   'titan-outcome'
  )});
