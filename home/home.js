@@ -1,4 +1,4 @@
-import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=webp1';
+import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=chapters1';
 
 const entries = [
   {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',

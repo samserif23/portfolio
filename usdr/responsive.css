@@ -8,7 +8,6 @@
 .usdr-responsive .v3-meta{display:grid;grid-template-columns:1fr 1fr}
 .usdr-responsive #at-a-glance .v3-overview{grid-template-columns:minmax(0,1fr)}
 .usdr-responsive #at-a-glance .v3-overview>*{grid-column:1/-1;max-width:none}
-.usdr-responsive .project-index{grid-template-columns:repeat(4,minmax(0,1fr))}
 .usdr-responsive .usdr-component-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .usdr-responsive .strategy-northstar-grid{grid-template-columns:1fr}
 .usdr-responsive .strategy-northstar-grid>span,.usdr-responsive .strategy-northstar-grid>div{grid-column:auto}
@@ -50,7 +49,7 @@
 @media(max-width:1023.98px){
  .usdr-responsive :is(.v3-editorial,.strategy-shell .dish-opening,.strategy-outcomes-intro,.v3-overview){grid-template-columns:1fr;gap:24px}
  .usdr-responsive :is(.v3-editorial,.strategy-shell .dish-opening,.strategy-outcomes-intro,.v3-overview)>*{grid-column:1!important;max-width:640px}
- .usdr-responsive .project-index,.usdr-responsive .hero-scroll{display:none}
+ .usdr-responsive .hero-scroll{display:none}
  .usdr-responsive .usdr-component-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .usdr-responsive .strategy-northstar-grid{grid-template-columns:1fr}
  .usdr-responsive .strategy-transition{display:flex;flex-direction:column;gap:24px;max-width:640px}
@@ -127,7 +126,6 @@
 
 .usdr-responsive #grant-collaboration>.responsive-viewer .segmented-tabs{background:#E9EBED}
 
-.usdr-responsive #at-a-glance .project-index>a:not(:last-child){border-right:1px solid var(--project-rule)}
 
 @media(max-width:768px){
  .usdr-responsive :is(#barriers,#grant-collaboration,#profiles)>.v3-editorial>div{width:100%;max-width:none}

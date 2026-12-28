@@ -1,6 +1,6 @@
 import {grantCaptions} from './grant-viewer.js?v=webp1';
 import {initializeUSDRResponsive} from './responsive.js?v=webp1';
-import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=webp1';
+import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
 const hero = CaseStudyHero({
@@ -193,9 +193,8 @@ function initializeStrategy(){
  }));
 }
 function SectionBlock(chapter){if(chapter.id==='outcomes')return OutcomesSection();if(chapter.id==='rethinking-grant-discovery')return GrantDiscoverySection(chapter);if(chapter.id==='barriers')return StrategySection();if(chapter.id==='northstar')return '';if(chapter.reflections)return CaseStudyReflections(chapter.reflections);return CaseStudySection({id:chapter.id,theme:'usdr-block',content:`<div class="flow-container">${chapter.id==='designs'?'':`<div class="${chapter.id==='credits'?'case-study-closing-layout':'v3-editorial dish-opening'}"><h2 id="${chapter.id}-title" class="type-display-h2">${chapter.title}</h2>${chapter.blank?'':chapter.body?`<div class="usdr-section-copy">${chapter.body}</div>`:`<div><span class="draft-label type-eyebrow">Section placeholder</span><p>${chapter.note}</p></div>`}</div>`}${MediaSlots(chapter.slots)}${chapter.children?.map(child=>child.id==='grant-collaboration'?GrantCollaborationSection(child,chapter.title):child.id==='profiles'?HumanConnectionSection(child):child.id==='profile-pages'?NetworkActivitySection(child):`<section id="${child.id}" class="draft-subsection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3><div class="usdr-section-copy">${child.body||`<p>${child.note}</p>`}</div></div>${MediaSlots(child.slots)}</section>`).join('')||''}</div>`});}
-const navigation=[['barriers','Why finding a grant wasn’t enough'],['northstar','Turning research into a focused direction'],['designs','Making interest visible and useful'],['outcomes','Early signs of engagement']];
-const index=`<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title])=>`<a href="#${id}">${title}</a>`).join('')}</nav>`;
-document.querySelector('#app').innerHTML=hero+AtAGlance({headline:'I translated research into a UX strategy and a set of shipped tools that made it easier for grant seekers to identify potential partners.',metadata,index})+'<main aria-label="USDR case study">'+CollaborationPreview()+chapters.map(SectionBlock).join('')+'</main>'+ThanksSection()+ContactFooter({project:"usdr"}).replace('href="../tanooki/"', 'href="../titan/"').replace('Tanooki <span', 'NNSA <span');
+const chapterLinks = [['barriers','Research'],['designs','Design'],['outcomes','Outcomes']];
+document.querySelector('#app').innerHTML=hero+AtAGlance({headline:'I translated research into a UX strategy and a set of shipped tools that made it easier for grant seekers to identify potential partners.',metadata,chapterLinks})+'<main aria-label="USDR case study">'+CollaborationPreview()+chapters.map(SectionBlock).join('')+'</main>'+ThanksSection()+ContactFooter({project:"usdr"}).replace('href="../tanooki/"', 'href="../titan/"').replace('Tanooki <span', 'NNSA <span');
 initializeStrategy();
 initializeUSDRResponsive();
 initializePatternReveal();

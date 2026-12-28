@@ -7,7 +7,6 @@
 .tanooki-responsive #at-a-glance .v3-overview{grid-template-columns:minmax(0,1fr)}
 .tanooki-responsive #at-a-glance .v3-overview>*{grid-column:1/-1}
 .tanooki-responsive #at-a-glance .v3-overview>h2{max-width:none}
-.tanooki-responsive .project-index{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tanooki-responsive .v3-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .tanooki-responsive .hero,.tanooki-responsive .contact-footer{background:var(--project-accent)}
 .tanooki-responsive :is(button,a,[tabindex]):focus-visible{outline:3px solid var(--project-accent);outline-offset:3px}
@@ -79,7 +78,7 @@
  .tanooki-responsive :is(.v3-editorial,.v3-overview,.status-editorial){grid-template-columns:minmax(0,1fr);gap:24px}
  .tanooki-responsive :is(.v3-editorial,.v3-overview,.status-editorial)>*{grid-column:1}
  .tanooki-responsive :is(.contribution-row,.feed-outcome,.decision-after-viewer)>div:only-child{grid-column:1}
- .tanooki-responsive .project-index,.tanooki-responsive .hero-scroll{display:none}
+ .tanooki-responsive .hero-scroll{display:none}
  .tanooki-responsive .project-copy>p,.tanooki-responsive .project-subsection{margin-left:0}
  .tanooki-responsive .project-copy>h3{max-width:none}
 
