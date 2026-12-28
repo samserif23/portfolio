@@ -1,5 +1,3 @@
-html[data-case-study="titan"][data-copy-review] .copy-review-new{color:#1D4ED8}
-html[data-case-study="titan"][data-copy-review] :is(.hero,.titan-dark) .copy-review-new{color:#93C5FD}
 html[data-case-study="titan"] {
  --red:#1C2733;--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-accent:#111111;--project-rule:#D4D4D4;
 }
@@ -82,6 +80,7 @@ html[data-case-study="titan"] .titan-linear{--linear-pad-block:32px;--linear-pad
 html[data-case-study="titan"] .titan-linear-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding:0 var(--linear-inset);margin-bottom:-1px;position:relative;z-index:1}
 html[data-case-study="titan"] .titan-linear-tabs{display:flex;flex-wrap:nowrap;gap:0;padding:0;margin:0;background:none;width:auto;max-width:100%;overflow-x:auto}
 html[data-case-study="titan"] .titan-linear [role=tab]{display:flex;align-items:center;flex:none;min-height:48px;padding:0 16px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#5C5C5C;font:500 17px/1.55 var(--font-sans);white-space:nowrap;box-shadow:none;cursor:pointer}
+html[data-case-study="titan"] .titan-tab-short{display:none}
 html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=false]:hover{background:rgba(17,17,17,.03)}
 html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=true]{background:rgba(17,17,17,.05);border-bottom-color:#111111;color:#111111;font-weight:600}
 html[data-case-study="titan"] .titan-linear [role=tab]:focus-visible{outline:2px solid #111111;outline-offset:-3px}
@@ -163,7 +162,10 @@ html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{lef
  html[data-case-study="titan"] .titan-flyout-grid{gap:16px}
  html[data-case-study="titan"] .titan-linear{--linear-pad-block:20px;--linear-pad-inline:20px;display:flex;flex-direction:column}
  html[data-case-study="titan"] .titan-linear-bar{display:contents}
- html[data-case-study="titan"] .titan-linear .tab-overflow{position:relative;z-index:1;margin:0 var(--linear-inset) -1px!important;max-width:calc(100% - 2 * var(--linear-inset));align-self:flex-start}
+ html[data-case-study="titan"] .titan-linear .tab-overflow{position:relative;z-index:1;margin:0 0 -1px!important;align-self:flex-start}
+ html[data-case-study="titan"] .titan-linear [role=tab]{padding-inline:clamp(8px,5vw - 8px,16px);font-size:clamp(15px,4.25vw,17px)}
+ html[data-case-study="titan"] .titan-tab-full{display:none}
+ html[data-case-study="titan"] .titan-tab-short{display:inline}
  html[data-case-study="titan"] .titan-linear-panels{border-radius:12px}
  html[data-case-study="titan"] .titan-before-after{margin-inline:-8px}
  html[data-case-study="titan"] .titan-before-after .type-caption{margin-inline:8px}
