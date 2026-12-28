@@ -54,7 +54,7 @@ function Workshop(){
 function DashboardDesign(){
  return TitanSection({id:'dashboard-design',background:'ffffff',content:TitanSplit('',
   `<h3 id="dashboard-design-title" class="type-h3">Organizing information around users’ priorities</h3>
-   <p>Based on that feedback, I designed a column layout that sorted information into customizable groups. Users could scan several categories on one page and arrange them around their own responsibilities.</p>`
+   <p>I organized the dashboard around the three questions users raised during discovery. Each became a dedicated column, helping users distinguish between immediate responsibilities, upcoming deadlines, and organizational priorities. Within each column, users could customize widgets around their individual needs.</p>`
  )+exhibit('final','Final dashboard organized into customizable columns')+
  exhibit('record-preview','Expanded record preview within the dashboard')+
  TitanSplit('',`<p>I also added record previews to the widgets, so users could go from the overview to the underlying records without leaving the dashboard.</p>`,'dashboard-takeaway')});

@@ -1,8 +1,8 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=copy-edit1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=responsive1';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=copy-edit3';
-import {DashboardChapter} from './dashboard.js?v=copy-edit3';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=mobile-tabs1';
+import {DashboardChapter} from './dashboard.js?v=dashboard-columns2';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,
@@ -18,7 +18,7 @@ const metadata = [
   ['Problem', `Users struggled with a complex search interface and had to check multiple modules to track their assignments, deadlines, and team progress.`],
   ['Role', `As the sole designer on search, I led the usability research and redesign. I later took the lead on the dashboard, building on early explorations with another designer, and worked closely with product and engineering on both.`],
   ['Approach', `I combined usability research, product analytics, and iterative prototyping to inform search improvements, and helped translate dashboard discovery findings into a customizable, centralized experience.`],
-  ['Impact', `With fewer fields shown by default, the search view loaded 3× as quickly, as measured by our engineering team, and average daily searches rose 46% to 2,200 in the month after release. Users also began sharing and exporting dashboards.`],
+  ['Impact', `The search view loaded 3× as quickly with fewer fields shown by default, as measured by our engineering team. In the month after release, average daily searches rose 46% to 2,200. Users also began sharing and exporting dashboards.`],
 ];
 const navigation = [['search','Search'],['dashboard','Dashboard'],['reflections','Reflections']];
 const index = `<nav class="project-index" aria-label="Case study sections">${navigation.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}</nav>`;
