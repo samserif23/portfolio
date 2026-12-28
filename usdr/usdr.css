@@ -1,6 +1,7 @@
 /* USDR theme only. Geometry and typography come directly from the Tanooki template. */
 :root{--red:#0d2840;--cream:#fff7dc;--project-accent:#0d2840;--project-rule:#cbd3d9;--dish-paper:#f2f5f7}
-.hero-support{border-color:color-mix(in srgb,var(--cream) 35%,transparent)}
+/* One tint for every hero line. The navigation keeps its own edge once it moves over the page. */
+html[data-case-study="usdr"] :is(.hero-support,.hero-engagement>div,.hero .site-header:not(.over-content)){border-color:color-mix(in srgb,var(--cream) 35%,transparent)}
 .hero .site-header{background:var(--red)}
 .hero .site-header.over-content{background:#fff;color:var(--ink)}
 .hero .site-header.over-contact,.hero .site-header.over-content.over-contact{background:var(--red);color:var(--cream)}
