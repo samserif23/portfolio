@@ -1,5 +1,5 @@
 // Part 1: Search (sections 1–6 of the V3 design).
-import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=webp1';
+import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=qa1';
 import {initializeCarousel} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 function SearchIntro(){

@@ -1,6 +1,6 @@
 // Titan presentation helpers. Images live untouched in ../cadre5/; sizes are the files' real pixel dimensions.
 export const IMAGE_SIZES = {
- 'hero-dashboard.webp':[2914,2010],
+ 'hero-dashboard.webp':[3024,1964],
  'search/search-sitemap.webp':[3650,1926],
  'search/search-journey-map.webp':[4731,1368],
  'search/search-expand-toggle.webp':[1846,1444],
@@ -17,7 +17,7 @@ export const IMAGE_SIZES = {
  'dashboard/dashboard-task-radar.webp':[2502,2421],
  'dashboard/dashboard-first-pass.webp':[1800,970],
  'dashboard/dashboard-second-pass.webp':[1800,1012],
- 'dashboard/dashboard-final.webp':[2880,1806],
+ 'dashboard/dashboard-final.webp':[3024,1964],
  'dashboard/dashboard-record-preview.webp':[2914,2010],
  'dashboard/dashboard-add-widget.webp':[4536,2946]
 };
