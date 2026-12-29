@@ -41,7 +41,9 @@
 .image-expand-dialog{width:calc(100% - 32px);max-width:1400px;max-height:94dvh;padding:20px;background:#101923;color:white;border:0;border-radius:12px}
 .image-expand-dialog::backdrop{background:#000b}
 .image-expand-dialog header{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.image-expand-dialog button{min-width:44px;min-height:44px;font:inherit;padding:8px 16px;cursor:pointer}
+.image-expand-dialog button{flex:none;min-width:44px;min-height:44px;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+.image-expand-dialog button:hover{background:rgba(255,255,255,.12)}
+.image-expand-dialog button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .expanded-image-scroll{overflow:auto;max-height:70dvh}.expanded-image-scroll img{display:block;max-width:none;width:max(100%,1100px);height:auto}
 .image-expanded{overflow:hidden}
 .usdr-responsive :is(button,a,[tabindex]):focus-visible{outline:3px solid #315ce7;outline-offset:3px}
@@ -140,6 +142,8 @@
 #outcomes .strategy-metric-trigger{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:44px;height:44px;border:3px solid #fff;border-radius:50%;background:#2C4A7A;color:white;font:700 16px/1 var(--font-sans);box-shadow:0 0 0 6px rgba(44,74,122,.22),0 2px 8px #0003;cursor:pointer}
 #outcomes .strategy-metric-trigger[aria-expanded=true]{background:#13294B}
 #outcomes .strategy-metric-card{position:absolute;left:var(--card-left);top:56px;width:300px;padding:20px 20px 18px;border-radius:14px;background:white;box-shadow:0 12px 40px rgba(15,39,64,.18);display:grid;gap:8px}
+/* The lowest pin opens upward, clear of the numbers under the screen. */
+#outcomes .opens-above .strategy-metric-card{top:auto;bottom:40px}
 #outcomes .strategy-metric-card[hidden]{display:none}
 #outcomes .strategy-metric-header{display:flex;align-items:flex-start;gap:8px}
 #outcomes .strategy-metric-header strong{font-size:17px;font-weight:600;line-height:1.5}
@@ -156,6 +160,7 @@
 #outcomes .mobile-outcomes{display:none}
 @media(max-width:1023.98px){
  #outcomes .strategy-metric-card{width:min(300px,60vw)}
+ #outcomes .opens-above .strategy-metric-card{left:-190px}
  #outcomes .strategy-outcomes-closing{max-width:none;width:100%}
 }
 @media(max-width:639.98px){
