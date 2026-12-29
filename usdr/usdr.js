@@ -140,7 +140,7 @@ const strategyItems=[
    {text:"Well-connected grant applicants and coordinators reported greater success in finding and applying for grants.",isQuote:false},
  ],principle:'Interest over Intention',description:'Collaboration starts with showing interest early, long before anyone commits. Beyond tracking applications, we wanted to help applicants make new connections that could lead to stronger partnerships.'},
  {category:'Networking Barriers',title:'An Overwhelming Start',text:'For smaller or newer organizations, navigating the process felt like an uphill battle. They often struggled to find the expertise or support they needed.',heard:[
-   {text:"“...have to do with [our focus], if we have questions it will be useful to get help from other departments that know the grants process in general.”",cite:"Lisa, applicant",isQuote:true},
+   {text:"“...it will be useful to get help from other departments that know the grants process in general.”",cite:"Lisa, applicant",isQuote:true},
    {text:"“Sometimes the process of applying for grants is a little overwhelming because there are so many moving parts and deadlines that are hard to keep track of. I worry that I’m not doing it right.”",cite:"Abe, applicant",isQuote:true},
  ],principle:'People over Tools',description:'We focused on making the platform feel more human by helping applicants find partners who could actively support and strengthen their applications.'},
  {category:'Current Network',title:'Blind Spots in the Network',text:'Coordinators couldn’t see who was applying for what, so they had no reliable way to connect the right organizations in time.',heard:[
