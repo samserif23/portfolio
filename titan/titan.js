@@ -1,8 +1,8 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
-import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=webp1';
-import {SearchChapter, initializeSearchComparison} from './search.js?v=webp1';
-import {DashboardChapter} from './dashboard.js?v=webp1';
+import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=qa1';
+import {SearchChapter, initializeSearchComparison} from './search.js?v=qa1';
+import {DashboardChapter} from './dashboard.js?v=qa1';
 const hero = CaseStudyHero({
   project: 'NNSA',
   title: `Improving how 550+ enterprise users find information and prioritize work.`,

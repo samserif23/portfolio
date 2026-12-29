@@ -1,5 +1,5 @@
 // Part 1: Search (sections 1–6 of the V3 design).
-import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=webp1';
+import {TitanImage,TitanFrame,TitanFigure,TitanSplit,TitanSection,TitanLinearTabs} from './titan-blocks.js?v=qa1';
 import {initializeCarousel} from '../shared/responsive-viewers.js?v=tab-overflow1';
 
 function SearchIntro(){
@@ -9,12 +9,12 @@ function SearchIntro(){
   `<p>Our team spoke with users regularly, but structured, documented interviews were new to us. I proposed a usability study and shared the goals, interview plan, and draft questions with stakeholders to get their support.</p>`+
   `<p>I ran eight sessions with managers and individual contributors, recruited from what we knew about their search habits and the product owner’s recommendations. Some searched often and others tended to avoid it. In each session, I asked people to walk me through their usual searches and think aloud.</p>`
  );
- const sitemap=TitanFigure('search/search-sitemap.webp','Simplified sitemap of the Titan platform, showing search at the centre of work outputs','Simplified sitemap of Titan, showing how much of users’ work runs through search.',{width:'ten-center',frame:false});
+ const sitemap=TitanFigure('search/search-sitemap.webp','Simplified sitemap of the Titan platform, showing search at the center of work outputs','Simplified sitemap of Titan, showing how much of users’ work runs through search.',{width:'ten-center',frame:false});
  const findings=`<div class="titan-subsection">${TitanSplit('',
   '<h3 class="type-h3">The problems continued after users entered a query.</h3>'+
   '<p>Across the eight sessions, I saw users struggle at three points: choosing search fields, checking whether results were relevant, and opening records to understand their details.</p>'+
   '<p>Those findings shaped three changes I worked on with product and engineering: showing fewer fields up front, making searched values easier to verify in the results, and adding record previews so users could review details without leaving the page.</p>'
- )}${TitanFigure('search/search-journey-map.webp','Annotated journey map of the Titan search process','The Titan search process, annotated with the pain points and opportunities we found.',{frame:false})}</div>`;
+ )}${TitanFigure('search/search-journey-map.webp','Flow of the Titan search process from keyword or filter to an open or saved search, with red dots on four steps: selecting dropdown fields, selecting filter values, validating the query, and opening a record','The Titan search process. Red dots mark the steps where users struggled.',{frame:false})}</div>`;
  return TitanSection({id:'search',background:'fafafa',content:problem+sitemap+findings});
 }
 
@@ -122,13 +122,13 @@ function ReviewingRecords(){
      <p class="type-caption titan-flyout-note">${note}</p>
     </div>`).join('')}
    </div>
-   <figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner. In testing, users responded well to the preview.</figcaption></figure>`});
+   <figcaption class="type-caption">Record preview iterations, refined through user testing and weekly reviews with the product owner.</figcaption></figure>`});
 }
 
 function SearchOutcome(){
  return TitanSection({id:'search-outcome',background:'accent',className:'titan-dark',content:TitanSplit(
   `<p class="type-eyebrow">Outcome</p><p class="titan-metric">+46%</p><p class="titan-metric-note">Increase in average daily searches in the month following release.</p>`,
-  `<h3 id="search-outcome-title" class="type-h3">Average daily searches rose to 2,200.</h3><p>Internal analytics showed a 46% increase in average daily searches following release. We also received positive feedback from users.</p>`,
+  `<h3 id="search-outcome-title" class="type-h3">Average daily searches rose to 2,200.</h3><p>Measured through Titan’s internal analytics.</p>`,
   'titan-outcome'
  )});
 }

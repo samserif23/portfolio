@@ -1,4 +1,4 @@
-import {TitanFigure,TitanSplit,TitanSection} from './titan-blocks.js?v=webp1';
+import {TitanFigure,TitanSplit,TitanSection} from './titan-blocks.js?v=qa1';
 
 function exhibit(name,alt,options){
  return TitanFigure(`dashboard/dashboard-${name}.webp`,alt,'',{frame:false,...options});
@@ -14,7 +14,7 @@ function DashboardIntro(){
     <li>What are my upcoming priorities?</li>
     <li>What are my organization’s priorities?</li>
    </ul>`
- )+exhibit('task-radar','Task radar showing the work users need to track',{width:'ten-center'})});
+ )+TitanFigure('dashboard/dashboard-task-radar.webp','Chart placing tasks for individual contributors, managers, and executives by scope, from personal to division, and by time, from now to the future','How work differs by role, from an individual’s tasks today to a division’s long-term planning.',{width:'ten-center',frame:false})});
 }
 
 function Explorations(){
@@ -55,7 +55,7 @@ function DashboardDesign(){
  return TitanSection({id:'dashboard-design',background:'ffffff',content:TitanSplit('',
   `<h3 id="dashboard-design-title" class="type-h3">Organizing information around users’ priorities</h3>
    <p>I organized the dashboard around the three questions users raised during discovery. Each became a dedicated column, helping users distinguish between immediate responsibilities, upcoming deadlines, and organizational priorities. Within each column, users could customize widgets around their individual needs.</p>`
- )+exhibit('final','Final dashboard organized into customizable columns')+
+ )+exhibit('final','Final dashboard with columns for my to-dos, items coming due and overdue, and my organization, and a filter open on one widget')+
  exhibit('record-preview','Expanded record preview within the dashboard')+
  TitanSplit('',`<p>I also added record previews to the widgets, so users could go from the overview to the underlying records without leaving the dashboard.</p>`,'dashboard-takeaway')});
 }
