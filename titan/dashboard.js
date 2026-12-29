@@ -14,7 +14,7 @@ function DashboardIntro(){
     <li>What are my upcoming priorities?</li>
     <li>What are my organization’s priorities?</li>
    </ul>`
- )+exhibit('task-radar','Task radar showing the work users need to track',{width:'ten-center'})});
+ )+TitanFigure('dashboard/dashboard-task-radar.webp','Chart placing tasks for individual contributors, managers, and executives by scope, from personal to division, and by time, from now to the future','How work differs by role, from an individual’s tasks today to a division’s long-term planning.',{width:'ten-center',frame:false})});
 }
 
 function Explorations(){
