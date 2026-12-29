@@ -1,5 +1,5 @@
 import {grantCaptions} from './grant-viewer.js?v=webp1';
-import {initializeUSDRResponsive} from './responsive.js?v=webp1';
+import {initializeUSDRResponsive} from './responsive.js?v=qa1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
@@ -103,7 +103,7 @@ function CollaborationPreview(){
 }
 const outcomeMetrics=[
  {value:'3×',label:'grant detail page views over six weeks',explanation:'Increased activity where grant seekers could assess opportunities and discover potential partners.',x:24,y:30,offset:-20},
- {value:'70%',label:'conversion from shared grant emails to grant detail pages',explanation:'People followed shared opportunities into the product, connecting email sharing with further exploration.',x:82,y:85,offset:-150},
+ {value:'70%',label:'conversion from shared grant emails to grant detail pages',explanation:'People followed shared opportunities into the product, connecting email sharing with further exploration.',x:82,y:85,offset:-150,above:true},
  {value:'82',label:'notes across 27 grants in six weeks',explanation:'Early adoption of the feature designed to give potential partners context about one another’s interests and needs.',x:82,y:26,offset:-260}
 ];
 
@@ -134,7 +134,7 @@ function PartnerFeedback(){
 
 function OutcomesSection(){return `<section id="outcomes" class="section usdr-block"><div class="flow-container"><div class="v3-editorial dish-opening strategy-outcomes-intro"><h2 class="type-display-h2">Early signs of engagement</h2><div class="usdr-section-copy">
 <p>Following the release, we saw increased engagement with grant details and early use of the collaboration features.</p><p class="strategy-outcomes-helper">Select a numbered point on the screen to read the outcome behind it.</p>
-</div></div><figure class="strategy-outcomes-visual"><img class="strategy-outcomes-image" src="../assets/usdr/grant-iteration-final.webp" alt="Final Leave a Note grant collaboration design" loading="lazy">${outcomeMetrics.map((m,i)=>`<div class="strategy-metric-point" style="left:${m.x}%;top:${m.y}%;--card-left:${m.offset}px"><button class="strategy-metric-trigger" type="button" aria-label="Outcome ${i+1}: ${m.value} ${m.label}" aria-expanded="${i===0}" aria-controls="outcome-card-${i}">${i+1}</button><div id="outcome-card-${i}" class="strategy-metric-card" role="dialog" aria-label="${m.value} ${m.label}" ${i?'hidden':''}><div class="strategy-metric-header"><strong>${m.value} ${m.label}</strong><button type="button" class="strategy-metric-close" aria-label="Close">✕</button></div><p>${m.explanation}</p></div></div>`).join('')}</figure><ol class="mobile-outcomes" aria-label="Outcome metrics">${outcomeMetrics.map(m=>`<li><div class="mobile-outcome-header"><strong>${m.value}</strong><span>${m.label}</span></div><p>${m.explanation}</p></li>`).join('')}</ol><p class="type-caption analytics-source">Source: Datadog product analytics.</p><div class="strategy-outcomes-row" aria-label="Outcome metrics">${outcomeMetrics.map(m=>`<article><strong>${m.value}</strong><p>${m.label}</p></article>`).join('')}</div><div class="strategy-outcomes-closing usdr-section-copy"><p>Together, these results suggested that grant pages could become a starting point for partnership conversations. Our government partners in Nevada also reported new connections between organizations that hadn’t worked together before.</p></div>${PartnerFeedback()}</div></section>`;}
+</div></div><figure class="strategy-outcomes-visual"><img class="strategy-outcomes-image" src="../assets/usdr/grant-iteration-final.webp" alt="Final Leave a Note grant collaboration design" loading="lazy">${outcomeMetrics.map((m,i)=>`<div class="strategy-metric-point${m.above?' opens-above':''}" style="left:${m.x}%;top:${m.y}%;--card-left:${m.offset}px"><button class="strategy-metric-trigger" type="button" aria-label="Outcome ${i+1}: ${m.value} ${m.label}" aria-expanded="${i===0}" aria-controls="outcome-card-${i}">${i+1}</button><div id="outcome-card-${i}" class="strategy-metric-card" role="dialog" aria-label="${m.value} ${m.label}" ${i?'hidden':''}><div class="strategy-metric-header"><strong>${m.value} ${m.label}</strong><button type="button" class="strategy-metric-close" aria-label="Close">✕</button></div><p>${m.explanation}</p></div></div>`).join('')}</figure><ol class="mobile-outcomes" aria-label="Outcome metrics">${outcomeMetrics.map(m=>`<li><div class="mobile-outcome-header"><strong>${m.value}</strong><span>${m.label}</span></div><p>${m.explanation}</p></li>`).join('')}</ol><p class="type-caption analytics-source">Source: Datadog product analytics.</p><div class="strategy-outcomes-row" aria-label="Outcome metrics">${outcomeMetrics.map(m=>`<article><strong>${m.value}</strong><p>${m.label}</p></article>`).join('')}</div><div class="strategy-outcomes-closing usdr-section-copy"><p>Together, these results suggested that grant pages could become a starting point for partnership conversations. Our government partners in Nevada also reported new connections between organizations that hadn’t worked together before.</p></div>${PartnerFeedback()}</div></section>`;}
 const strategyItems=[
  {category:'Ideal Network',title:'Uncertainty Breeds Inaction',text:'Applicants were often unsure who was available to partner with, what expertise they could offer, or whether they would be a credible collaborator.',heard:[
    {text:"Well-connected grant applicants and coordinators reported greater success in finding and applying for grants.",isQuote:false},
@@ -195,8 +195,38 @@ function initializeStrategy(){
 function SectionBlock(chapter){if(chapter.id==='outcomes')return OutcomesSection();if(chapter.id==='rethinking-grant-discovery')return GrantDiscoverySection(chapter);if(chapter.id==='barriers')return StrategySection();if(chapter.id==='northstar')return '';if(chapter.reflections)return CaseStudyReflections(chapter.reflections);return CaseStudySection({id:chapter.id,theme:'usdr-block',content:`<div class="flow-container">${chapter.id==='designs'?'':`<div class="${chapter.id==='credits'?'case-study-closing-layout':'v3-editorial dish-opening'}"><h2 id="${chapter.id}-title" class="type-display-h2">${chapter.title}</h2>${chapter.blank?'':chapter.body?`<div class="usdr-section-copy">${chapter.body}</div>`:`<div><span class="draft-label type-eyebrow">Section placeholder</span><p>${chapter.note}</p></div>`}</div>`}${MediaSlots(chapter.slots)}${chapter.children?.map(child=>child.id==='grant-collaboration'?GrantCollaborationSection(child,chapter.title):child.id==='profiles'?HumanConnectionSection(child):child.id==='profile-pages'?NetworkActivitySection(child):`<section id="${child.id}" class="draft-subsection" aria-labelledby="${child.id}-title"><div class="v3-editorial dish-opening"><h3 id="${child.id}-title" class="type-h3">${child.title}</h3><div class="usdr-section-copy">${child.body||`<p>${child.note}</p>`}</div></div>${MediaSlots(child.slots)}</section>`).join('')||''}</div>`});}
 const chapterLinks = [['barriers','Research'],['designs','Design'],['outcomes','Outcomes']];
 document.querySelector('#app').innerHTML=hero+AtAGlance({headline:'I translated research into a UX strategy and a set of shipped tools that made it easier for grant seekers to identify potential partners.',metadata,chapterLinks})+'<main aria-label="USDR case study">'+CollaborationPreview()+chapters.map(SectionBlock).join('')+'</main>'+ThanksSection()+ContactFooter({project:"usdr"}).replace('href="../tanooki/"', 'href="../titan/"').replace('Tanooki <span', 'NNSA <span');
+// Images load lazily, so give each its size up front. Without it, the page grows
+// as images arrive and chapter links stop short of their section.
+const imageSizes={
+ 'dashboard-tab':[2940,1800],
+ 'fishbone':[2858,1488],
+ 'grant-before':[3016,1816],
+ 'grant-description':[874,1776],
+ 'grant-final':[874,1776],
+ 'grant-iteration-1':[3032,2552],
+ 'grant-iteration-2':[3032,2552],
+ 'grant-iteration-3':[3032,2552],
+ 'grant-iteration-final':[3032,2552],
+ 'grant-main':[874,1776],
+ 'insight-card':[3228,3228],
+ 'share-v0':[1320,978],
+ 'share-v1':[1320,1080],
+ 'share-v2':[1320,1200],
+ 'share-v3':[1320,1200],
+ 'team-profile-v3':[2940,2032],
+ 'teams-tab':[2940,1800],
+ 'user-profile-v3':[2940,1800],
+ 'users-tab':[2940,1800]
+};
+function reserveImageSpace(){
+ document.querySelectorAll('#app main img').forEach(image=>{
+  const size=imageSizes[image.getAttribute('src')?.split('/').pop().replace('.webp','')];
+  if(size) [image.width,image.height]=size;
+ });
+}
 initializeStrategy();
 initializeUSDRResponsive();
+reserveImageSpace();
 initializePatternReveal();
 initializeCaseNavigation();
 initializeGrantIterationViewer();

@@ -264,3 +264,8 @@
  .strategy-artifact-pair>.strategy-fishbone{padding-inline:4px}
  .strategy-artifact-pair>.strategy-fishbone>a{padding:8px}
 }
+
+/* Phones: size the research panel to the selected tab, not the tallest one. */
+@media(max-width:639.98px){
+ .strategy-panel[inert]{display:none}
+}
