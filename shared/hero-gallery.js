@@ -6,12 +6,13 @@ const galleries={
 };
 export function mountHeroGallery(name){
  const data=galleries[name],figure=document.createElement('figure');figure.className=data.mobilePhones?'hero-gallery has-mobile-phones':'hero-gallery';figure.setAttribute('aria-label',`${name==='usdr'?'USDR':'Tanooki'} product screens`);
- figure.innerHTML=`<div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../assets/${data.desktop}" alt="${data.desktopAlt}" loading="eager" fetchpriority="high"></div><div class="hero-gallery-phone"><img src="../assets/${data.phone}" alt="${data.phoneAlt}" loading="lazy"></div>${data.details.map(([position,alt],i)=>`<div class="hero-gallery-detail" data-detail="${i?'b':'a'}"><img src="../assets/${data.desktop}" alt="${alt}" loading="lazy" style="object-position:${position}"></div>`).join('')}</div>`;
+ const mobile=matchMedia('(max-width:639.98px)').matches;
+ figure.innerHTML=`<div class="hero-gallery-inner"><div class="hero-gallery-desktop"><div class="hero-gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../assets/${data.desktop}" alt="${data.desktopAlt}" loading="${mobile?'lazy':'eager'}" fetchpriority="${mobile?'auto':'high'}"></div><div class="hero-gallery-phone"><img src="../assets/${data.phone}" alt="${data.phoneAlt}" loading="lazy"></div>${data.details.map(([position,alt],i)=>`<div class="hero-gallery-detail" data-detail="${i?'b':'a'}"><img src="../assets/${data.desktop}" alt="${alt}" loading="lazy" style="object-position:${position}"></div>`).join('')}</div>`;
  if(data.mobilePhones){
   const phones=document.createElement('div');phones.className='hero-gallery-phones';
   for(const [src,alt] of data.mobilePhones){
    const item=document.createElement('div');item.className='hero-gallery-phones-item';
-   const img=document.createElement('img');img.src=`../assets/${src}`;img.alt=alt;[img.width,img.height]=data.mobilePhoneSize;img.loading='eager';
+   const img=document.createElement('img');img.loading=mobile?'eager':'lazy';if(mobile&&!phones.children.length)img.fetchPriority='high';img.alt=alt;[img.width,img.height]=data.mobilePhoneSize;img.src=`../assets/${src}`;
    item.append(img);phones.append(item);
   }
   figure.append(phones);

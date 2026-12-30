@@ -1,6 +1,6 @@
-/* Index page. Header, footer and page colors come from ../home/home.css. */
+/* Type and Image page. Header, footer and page colors come from ../home/home.css. */
 :root{--ix-radius-image:3px;--ix-radius-control:4px}
-.home-nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.portfolio-nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
 .mobile-menu-links a[aria-current=page]{color:var(--home-link)}
 .ix-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 

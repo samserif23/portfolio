@@ -1,5 +1,5 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
-import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage1';
+import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=qa1';
 import {SearchChapter, initializeSearchComparison} from './search.js?v=qa1';

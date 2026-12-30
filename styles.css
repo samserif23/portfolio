@@ -808,6 +808,18 @@ body.mobile-menu-open{overflow:hidden}
  .brightlines-mobile-gallery .feed-format-image{width:80%;margin-inline:auto}
 }
 
+/* Consistent portfolio links in the existing home and case-study headers. */
+.portfolio-nav{display:flex;flex-shrink:0;align-items:center;gap:24px;font:400 15px/1 var(--font-sans)}
+.site-header .portfolio-nav{gap:24px}
+.portfolio-nav>a{display:flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none}
+.portfolio-nav>a:not(.portfolio-contact):hover{text-decoration:underline;text-underline-offset:5px}
+.portfolio-nav>.portfolio-contact{padding:0 16px;border:1px solid color-mix(in srgb,currentColor 70%,transparent);border-radius:8px}
+.portfolio-nav>.portfolio-contact:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+@media(max-width:639.98px){.portfolio-nav,.hero .site-header>.portfolio-nav{display:none}}
+
+/* The mobile menu retains its existing editorial link style instead of the desktop outline. */
+.mobile-menu-links>a{min-height:44px;display:flex;align-items:center}
+
 /* Match the overlay wordmark to the original navigation branding. */
 .mobile-menu-name{font-family:'Source Sans 3',Arial,sans-serif;font-size:var(--type-caption-size);line-height:var(--type-caption-leading);font-weight:700;letter-spacing:normal}
 

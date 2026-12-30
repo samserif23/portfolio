@@ -1,11 +1,11 @@
-import {initializeTanookiResponsive} from './responsive.js?v=day1-qa1';
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
-import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
+import {initializeTanookiResponsive} from './responsive.js?v=perf1';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage1';
+import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 import {ElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {ElevatedSearch} from './elevated-search.js?v=webp1';
 import {ElevatedFeed} from './elevated-feed.js?v=caption1';
 import {StatusSection,initializeStatusComparison} from './status-section.js?v=day1-qa1';
-import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=caption1';
+import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=perf1';
 import {FeedComparison,FeedLayout} from '../shared-viewers.js?v=caption1';
 const copy = {
  hero: 'Bringing clarity to products as they take shape and grow.',
@@ -27,7 +27,7 @@ function SectionHeading({eyebrow,title,level=2}) { return `<div class="section-h
 function EditorialSplit({left,right,variant=''}) {return `<div class="editorial-split ${variant}"><div>${left}</div><div class="copy">${right}</div></div>`;}
 function PhoneGroup({labels,arrangement=''}) {return `<div class="phone-group ${arrangement}">${labels.map(label=>`<div class="phone"><span class="phone-mark" aria-hidden="true">＋</span><span>${label}</span><small>Screen placeholder</small></div>`).join('')}</div>`;}
 function FlowScreens({count,prefix='',offset=0,original=false}) {
- return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} onboarding flow">${Array.from({length:count},(_,i)=>`<div class="flow-phone ${original&&i<12?'has-screen-asset':''}" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===1?-1:i===10?1:0}">${original&&i<12?`<img src="../assets/fond-onboarding/${String(i+1).padStart(2,'0')}-screen.webp?v=1" alt="Fond original onboarding, step ${i+1}" width="1218" height="2580">`:`<span>[${prefix}${i+1}]</span>`}</div>`).join('')}</div>`;
+ return `<div class="flow-screens ${original?'original-screens':''}" ${original?'id="original-flow"':''} aria-label="${prefix || 'Original'} onboarding flow">${Array.from({length:count},(_,i)=>`<div class="flow-phone ${original&&i<12?'has-screen-asset':''}" style="--i:${i};--fill:${flowColors[i+offset]};--label:${i+offset<6?'#4A2A18':'#FFF1E6'};--col:${i<4?i+4:i-4};--row:${i<4?0:1};--v3-col:${i%6};--v3-row:${Math.floor(i/6)};--fan:${i===1?-1:i===10?1:0}">${original&&i<12?`<img src="../assets/fond-onboarding/${String(i+1).padStart(2,'0')}-screen.webp?v=1" alt="Fond original onboarding, step ${i+1}" width="1218" height="2580" loading="lazy" decoding="async">`:`<span>[${prefix}${i+1}]</span>`}</div>`).join('')}</div>`;
 }
 
 function Onboarding() {

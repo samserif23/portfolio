@@ -1,4 +1,4 @@
-import {ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=homemenu1';
+import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=typeimage1';
 
 const entries = [
   {year:'2025–2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
@@ -27,13 +27,13 @@ ${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</
 <p class="home-desc">${e.desc}</p>
 ${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">Read case study →</a>` : ''}</div>` : ''}
 </div>
-${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art.name}" href="${e.href}" aria-label="${e.org} case study">${e.art.layers.map(layer => `<img src="../assets/home/${layer}.webp?v=caption1" alt="">`).join('')}</a></div>` : ''}
+${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art.name}" href="${e.href}" aria-label="${e.org} case study">${e.art.layers.map(layer => `<img src="../assets/home/${layer}.webp?v=caption1" alt="" loading="${e.art.name==='tanooki'?'eager':'lazy'}" decoding="async">`).join('')}</a></div>` : ''}
 </li>`;
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
 <a class="home-wordmark" href="#top"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
 <button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
-<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a href="../index/">Index</a><a class="home-contact" href="#contact">Contact</a></nav>
+${PortfolioNavigation({home:true})}
 </div></header>`;
 
 const intro = `<section class="home-wrap home-intro" aria-label="Introduction">

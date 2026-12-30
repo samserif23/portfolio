@@ -1,7 +1,7 @@
-import {grantCaptions} from './grant-viewer.js?v=webp1';
-import {initializeUSDRResponsive} from './responsive.js?v=day1-qa1';
-import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
-import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
+import {grantCaptions} from './grant-viewer.js?v=perf1';
+import {initializeUSDRResponsive} from './responsive.js?v=perf1';
+import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage1';
+import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 // USDR copy review. Remove the temporary color rules after approval.
 const hero = CaseStudyHero({
   project:'US Digital Response',
@@ -86,7 +86,7 @@ function directoryPage({id,file,title,alt,profile,back}){
  const links=back ? [back] : directoryTabs.filter(([target])=>target!==id);
  if(profile) links.push(profile);
  return `<div class="usdr-directory-page" data-directory-page="${id}" ${id==='users'?'':'hidden'}>
-   <img class="usdr-network-screen" src="../assets/usdr/${file}.webp" alt="${alt}" data-title="${title}" loading="eager">
+   <img class="usdr-network-screen" src="../assets/usdr/${file}.webp" alt="${alt}" data-title="${title}" width="2940" height="${id==='team-profile'?2032:1800}" loading="lazy" decoding="async">
    ${links.map(([target,position,label])=>`<button type="button" class="usdr-directory-hotspot ${position}" data-directory-target="${target}" aria-label="${label}"><span class="usdr-hotspot-pulse" aria-hidden="true"></span></button>`).join('')}
  </div>`;
 }

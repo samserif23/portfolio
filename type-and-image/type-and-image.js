@@ -1,5 +1,5 @@
-import {ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=homemenu1';
-import {pieces, kinds, subjects} from './pieces.js?v=2';
+import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=typeimage1';
+import {pieces, kinds, subjects} from './pieces.js?v=3';
 
 const byId = new Map(pieces.map(piece => [piece.id, piece]));
 const state = {kind: null, subject: null, x: 0, y: 0};
@@ -8,7 +8,7 @@ const state = {kind: null, subject: null, x: 0, y: 0};
 const header = `<header class="home-wrap" id="top"><div class="home-header">
 <a class="home-wordmark" href="../home/"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
 <button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
-<nav class="home-nav" aria-label="Portfolio"><a href="../home/#work">Work</a><a href="#about">About</a><a href="./" aria-current="page">Index</a><a class="home-contact" href="#contact">Contact</a></nav>
+${PortfolioNavigation({current: 'type-and-image'})}
 </div></header>`;
 
 // A filter only shows once at least one piece uses it.
@@ -23,11 +23,11 @@ const tiles = pieces
 const tileMarkup = ({piece, image}, i, copy) => {
   const extra = piece.images.length - 1;
   const label = piece.client ? `${piece.title}, ${piece.client}` : piece.title;
-  return `<a class="ix-tile" data-tile="${i}" href="${piece.href ?? '#' + piece.id}" draggable="false"${copy ? ' tabindex="-1"' : ` aria-label="${label}"`}><img src="${piece.images[image].small}" alt="" draggable="false" decoding="async"${copy || i > 11 ? ' loading="lazy"' : ''}>${extra > 0 ? `<span class="ix-badge" aria-hidden="true">+${extra}</span>` : ''}</a>`;
+  return `<a class="ix-tile" data-tile="${i}" href="#${piece.id}" draggable="false"${copy ? ' tabindex="-1"' : ` aria-label="${label}"`}><img src="${piece.images[image].small}" alt="" draggable="false" decoding="async"${copy || i > 11 ? ' loading="lazy"' : ''}>${extra > 0 ? `<span class="ix-badge" aria-hidden="true">+${extra}</span>` : ''}</a>`;
 };
 
 document.querySelector('#app').innerHTML = `${header}<main>
-<section class="home-wrap ix-intro"><h1 class="home-section-title">Index</h1><p>Product, web and editorial design, plus experiments in layout and typography.</p>
+<section class="home-wrap ix-intro"><h1 class="home-section-title">Type and Image</h1><p>Web and editorial design, plus experiments in layout and typography.</p>
 ${chips(kinds, 'kind', 'Kind of work')}${chips(subjects, 'subject', 'Subject')}</section>
 <p class="ix-status" role="status"></p>
 <section class="ix-field" id="pieces" tabindex="-1" aria-label="Pieces"><div class="ix-pan"><div class="ix-copies" aria-hidden="true"></div><div class="ix-main">${tiles.map((tile, i) => tileMarkup(tile, i)).join('')}</div></div>
@@ -64,7 +64,7 @@ const empty = field.querySelector('.ix-empty');
 const status = document.querySelector('.ix-status');
 const intro = document.querySelector('.ix-intro');
 const nodes = [...main.children];
-const DESIGN = {width: 1352, period: 1440, height: 2250, hint: 582};
+const DESIGN = {width: 1352, period: 1440, height: 2060, hint: 582};
 let grid = null; // {px, py}: how far the scatter runs before it repeats. Null when dragging is off.
 
 const matches = ({piece}) => (!state.kind || piece.kinds.includes(state.kind)) && (!state.subject || piece.subjects.includes(state.subject));
@@ -275,7 +275,7 @@ function closePiece() {
 function syncToAddress() {
   const piece = byId.get(decodeURIComponent(location.hash.slice(1)));
   opened = !!history.state?.piece;
-  if (piece && !piece.href) showPiece(piece, history.state?.image ?? 0);
+  if (piece) showPiece(piece, history.state?.image ?? 0);
   else hidePiece();
 }
 window.addEventListener('popstate', syncToAddress);
@@ -285,7 +285,6 @@ field.addEventListener('click', event => {
   const link = event.target.closest('.ix-tile');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   const {piece, image} = tiles[link.dataset.tile];
-  if (piece.href) return;
   event.preventDefault();
   history.pushState({piece: piece.id, image}, '', '#' + piece.id);
   opened = true;
