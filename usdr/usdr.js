@@ -7,13 +7,13 @@ const hero = CaseStudyHero({
   project:'US Digital Response',
   title:`Breaking down barriers to federal grant collaboration.`,
   supporting:`I developed a UX strategy and designed new collaboration features for USDR’s Federal Grant Finder, which saw a threefold increase in grant detail views following launch.`,
-  role: 'Product Designer (Volunteer)',
+  role: 'Product Designer',
   contributions: ['UX strategy', 'Product design &amp; prototyping', 'Research synthesis', 'Design system management'],
   timeline: 'Jan 2024 – Nov 2024',
   portrait:'../assets/profile-picture.webp'
 });
 const metadata=[
- ['Role','Product Designer (Volunteer), collaborating with UX research, product management, and engineering.'],
+ ['Role','Product Designer, collaborating with UX research, product management, and engineering.'],
  ['Scope','UX strategy · Research synthesis · Product design &amp; prototyping · Design system management · Handoff &amp; QA'],
  ['Challenge','Make collaboration easier for grant seekers while creating enough value for government partners to choose the platform over free alternatives.'],
  ['Outcome','In the first six weeks after launch, grant detail views tripled and users left 82 notes across 27 grants. In Nevada, the platform supported a statewide network of 286 organizations.']
