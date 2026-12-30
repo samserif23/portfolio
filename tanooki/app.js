@@ -1,10 +1,10 @@
-import {initializeTanookiResponsive} from './responsive.js?v=caption1';
+import {initializeTanookiResponsive} from './responsive.js?v=day1-qa1';
 import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {ElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {ElevatedSearch} from './elevated-search.js?v=webp1';
 import {ElevatedFeed} from './elevated-feed.js?v=caption1';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=tidy1';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=day1-qa1';
 import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=caption1';
 import {FeedComparison,FeedLayout} from '../shared-viewers.js?v=caption1';
 const copy = {
@@ -107,7 +107,7 @@ function Reflections() {
  return CaseStudyReflections(items);
 }
 
-document.querySelector('#app').innerHTML = CaseStudyHero()+AtAGlance()+`<article class="dish-project" aria-label="The Fond App case study">${DishIntro()+Onboarding()+Feed()+Find()+FondOutcomes()}</article>`+Brightlines()+Reflections()+ThanksSection()+ContactFooter({project:"tanooki"});
+document.querySelector('#app').innerHTML = CaseStudyHero()+AtAGlance()+`<main aria-label="Tanooki Labs case study"><article class="dish-project" aria-label="The Fond App case study">${DishIntro()+Onboarding()+Feed()+Find()+FondOutcomes()}</article>`+Brightlines()+Reflections()+`</main>`+ThanksSection()+ContactFooter({project:"tanooki"});
 
 initializeStatusComparison();
 initializeTanookiResponsive();

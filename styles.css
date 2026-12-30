@@ -824,3 +824,6 @@ body.mobile-menu-open{overflow:hidden}
 .footer-projects a:focus-visible{outline:2px solid currentColor;outline-offset:8px}
 .footer-projects+.footer-bottom{margin-top:32px}
 @media(max-width:800px){.footer-projects{margin-top:48px;flex-wrap:wrap}}
+
+/* Keep the contact address intact at the smallest supported phone width. */
+@media(max-width:359.98px){.footer-email-row>span{font-size:20px}}

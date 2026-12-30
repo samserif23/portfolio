@@ -1,4 +1,4 @@
-import {mountHeroGallery} from '../shared/hero-gallery.js?v=webp1';
+import {mountHeroGallery} from '../shared/hero-gallery.js?v=day1-qa1';
 import {replaceGrantViewer} from './grant-viewer.js?v=webp1';
 import {initializeResponsiveViewers} from '../shared/responsive-viewers.js?v=tab-overflow1';
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');

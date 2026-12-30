@@ -37,7 +37,7 @@ function table(index,after){
   const kind=index===0?(col===1?'metadata':col===2?'user':'status'):index===2&&col===1?'concern':'status';
   return value.split(' + ').map(part=>badge(part,after,kind)).join(' ');
  };
- return `<figure class="badge-comparison-figure"><div class="badge-table-card">${index===1?'<div class="badge-table-toolbar"><strong>Clients</strong><span><span class="badge-filter">Filter By</span><span class="badge-create">Create Client</span></span></div>':''}<div role="table" aria-label="${after?'After':'Before'}: ${problems[index][0]}" class="badge-table badge-table-${index}"><div role="row" class="badge-table-header">${columns[index].map(c=>`<span role="columnheader">${c}</span>`).join('')}</div>${rows[index].map(row=>`<div role="row" class="badge-table-row">${row.map((value,col)=>`<div role="cell">${cell(value,col)}</div>`).join('')}</div>`).join('')}</div></div></figure>`;
+ return `<figure class="badge-comparison-figure"><div class="badge-table-card">${index===1?'<div class="badge-table-toolbar"><strong>Clients</strong><span><span class="badge-filter">Filter By</span><span class="badge-create">Create Client</span></span></div>':''}<div role="table" aria-label="${after?'After':'Before'}: ${problems[index][0]}" class="badge-table badge-table-${index}"><div role="row" class="badge-table-header">${columns[index].map(c=>`<span role="columnheader">${c}</span>`).join('')}</div>${rows[index].map(row=>`<div role="row" class="badge-table-row">${row.map((value,col)=>`<div role="cell">${cell(value,col)}</div>`).join('')}</div>`).join('')}</div></div><figcaption class="badge-table-hint type-caption"><span aria-hidden="true">↔</span> Scroll horizontally to see all columns.</figcaption></figure>`;
 }
 // Defaults render the case-study markup unchanged; the sandbox passes its own ids and modifier.
 export function ElevatedStatusViewer({id='badge-problem-exhibit',idPrefix='',modifier=''}={}){
@@ -49,6 +49,18 @@ export function ElevatedStatusViewer({id='badge-problem-exhibit',idPrefix='',mod
 // (at least desktopMin on desktop: 710px for the original layout), including after fonts load or the viewport changes.
 export function initializeBadgeExhibit(exhibit=document.querySelector('#badge-problem-exhibit'),{desktopMin=710}={}){
  initializeSegmentedTabs(exhibit.querySelector('[role=tablist]'));
+ const overflowObserver=new ResizeObserver(entries=>{
+  for(const {target:card} of entries){
+   if(!card.clientWidth)continue;
+   const overflows=card.scrollWidth>card.clientWidth+1;
+   card.closest('.badge-comparison-figure').dataset.overflow=String(overflows);
+   if(overflows){
+    card.tabIndex=0;card.setAttribute('role','region');
+    card.setAttribute('aria-label',`Scrollable comparison: ${card.querySelector('[role=table]').getAttribute('aria-label')}`);
+   }else{card.removeAttribute('tabindex');card.removeAttribute('role');card.removeAttribute('aria-label');}
+  }
+ });
+ exhibit.querySelectorAll('.badge-table-card').forEach(card=>overflowObserver.observe(card));
  if(exhibit.id==='badge-problem-exhibit')revealPriority(exhibit.querySelector('#badge-problem-panel-2'));
  const panels=[...exhibit.querySelectorAll('.badge-problem-panel')];
  const size=()=>{
