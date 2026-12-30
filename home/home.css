@@ -11,7 +11,8 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 /* Header */
 .home-header{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;border-bottom:1px solid var(--rule)}
 .home-header a{text-decoration:none;color:var(--ink)}
-.home-wordmark{display:flex;align-items:center;min-height:44px;font:600 15px/1.15 var(--font-sans)}
+.home-wordmark{display:flex;align-items:center;gap:10px;min-height:44px;font:600 15px/1.15 var(--font-sans)}
+.home-wordmark img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover}
 .home-nav{display:flex;flex-shrink:0;align-items:center;gap:24px;font:400 15px/1 var(--font-sans)}
 .home-nav a{display:flex;align-items:center;min-height:44px}
 .home-nav .home-contact{min-height:40px;padding:0 16px;border:1px solid rgba(42,37,35,.7);border-radius:8px}
@@ -86,7 +87,7 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 .home-edu>.home-section-title{margin-bottom:24px}
 .home-edu-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .home-edu-row{display:grid;grid-template-columns:var(--home-year) var(--home-node) minmax(0,1fr);column-gap:24px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.home-edu-row .home-year{padding-top:3px}
+.home-edu-row .home-year{padding-top:3px;text-align:left}
 .home-edu-row .name{font:500 17px/24px var(--font-sans);letter-spacing:-.01em}
 .home-edu-row .detail{margin-top:4px;font-size:15px;line-height:22px;color:var(--muted)}
 .home-edu-row .detail+.detail{margin-top:2px}
@@ -116,11 +117,17 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
  .home-proof{flex-wrap:wrap;border-radius:16px}
  .home-proof b{white-space:nowrap}
 }
-/* Small phones: keep name, Work, About and Contact on one row. */
-@media(max-width:400px){
+/* Phones: the name stacks beside the photo so the menu stays on one row. */
+@media(max-width:440px){
+ .home-wordmark span{width:min-content}
  .home-header{gap:8px}
  .home-nav{gap:10px}
  .home-nav .home-contact{padding:0 10px}
+}
+@media(max-width:343px){
+ .home-wordmark,.home-header,.home-nav{gap:6px}
+ .home-wordmark img{width:24px;height:24px}
+ .home-nav .home-contact{padding:0 6px}
 }
 @media(prefers-reduced-motion:reduce){.home-thumb,.home-node::before{transition:none}}
 

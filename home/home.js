@@ -31,7 +31,7 @@ ${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art
 </li>`;
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
-<a class="home-wordmark" href="#top"><span>Samuel Bendriem</span></a>
+<a class="home-wordmark" href="#top"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
 <nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a class="home-contact" href="#contact">Contact</a></nav>
 </div></header>`;
 
