@@ -49,7 +49,8 @@ body.ix-view-open{overflow:hidden}
 .ix-view-arrows{display:flex;flex:none;gap:8px}
 .ix-view-arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
 @media(hover:hover){.ix-view-close:hover,.ix-view-arrows button:hover{background:var(--ink);color:var(--paper)}}
-.ix-view-thumbs{position:relative;display:flex;gap:8px;margin:12px -4px 0;padding:4px;overflow-x:auto}
+.ix-view-thumbs{position:relative;display:flex;gap:8px;margin:12px -4px 0;padding:4px;overflow-x:auto;scrollbar-width:none}
+.ix-view-thumbs::-webkit-scrollbar{display:none}
 .ix-view-thumbs button{flex:none;width:88px;height:64px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#EFE8DE;opacity:.55;cursor:pointer;transition:opacity .2s ease}
 .ix-view-thumbs button:is(:hover,:focus-visible,[aria-current=true]){opacity:1}
 .ix-view-thumbs button[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px}

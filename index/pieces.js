@@ -36,8 +36,8 @@ export const pieces = [
       old('1515629108152-7EJB339V9K867A26W7I6/Close%2Bup%2B1.jpg', 1920, 1195, 'Close-up of the magazine', 'Detail'),
       old('1515629114626-NTJMBII361M83XYA5LN6/Inside%2BSpread%2B2.jpg', 2500, 1667, 'Inside spread of the magazine', 'Inside spread'),
       old('1515629119993-IGO6ENOJ4CDKFSCMWRC0/Inside%2BSpread%2B3.jpg', 2500, 1667, 'Inside spread of the magazine', 'Inside spread'),
-      old('1515629122892-0RBY5ZSWF7R03DIIWQPY/Inside%2BSpread%2B4.jpg', 2500, 1667, 'Inside spread of the magazine', 'Inside spread'),
-      old('1515629121862-22V49O6KL7XSYQS16JUR/Close%2Bup%2B2.jpg', 1164, 699, 'Close-up of the magazine', 'Detail')]},
+      old('1515629122892-0RBY5ZSWF7R03DIIWQPY/Inside%2BSpread%2B4.jpg', 2500, 1667, 'Inside spread with a full-bleed image across both pages', 'Inside spread'),
+      old('1515629121862-22V49O6KL7XSYQS16JUR/Close%2Bup%2B2.jpg', 1164, 699, 'Close-up of the hand-lettered From the Editor page', 'Detail')]},
   {id: 'gravois-safety-ride', title: 'Gravois Safety Ride poster', client: coalition, kinds: ['brand', 'editorial'], subjects: ['community', 'civic'],
     text: 'Poster for a 12-mile ride along Gravois Avenue. The cross streets spell out the name.', tiles: [[1130, 90, 222]],
     images: [old('1796656429908-FMWHI4DILPPXD1OSVGHZ/Gravois+SR+V3.png', 1200, 1684, 'Purple and cream poster where one orange letter from each street name spells Gravois')]},
@@ -77,7 +77,7 @@ export const pieces = [
     text: 'Student work: a book exploring remix culture in art and music.', tiles: [[720, 919, 310]],
     images: [
       old('1563850835607-OD75YVAZRFE22J0HSPKP/Slidroom+CPRC+1.png', 2500, 1778, 'Spiral-bound book open to large smeared letters reading Copy Paste Rip Create', 'Title spread'),
-      old('1563850830615-L7ERWK9OJZ0CJV3P9AGZ/Slidroom+CPRC+2.png', 2500, 1778, 'Inside spread of the book', 'Inside spread'),
+      old('1563850830615-L7ERWK9OJZ0CJV3P9AGZ/Slidroom+CPRC+2.png', 2500, 1778, 'Contents page with the letters of Table of Contents scattered in mixed typefaces', 'Table of contents'),
       old('1563850852987-3BIW4YTKBNEPEQJL3Z20/Slidroom+CPRC+3.png', 2500, 1778, 'Inside spread of the book', 'Inside spread'),
       old('1563850856621-UM57I4LEQ3I6AOCVZH9P/Slidroom+CPRC+4.png', 2500, 1778, 'Inside spread of the book', 'Inside spread'),
       old('1563850932556-PC11QILOXSWOE8HP8IKL/Slidroom+CPRC+5.png', 2500, 1778, 'Inside spread of the book', 'Inside spread')]},
@@ -93,9 +93,9 @@ export const pieces = [
       old('1515629368146-BW6WT1CH1NTMA336SP68/ph2.jpg', 1500, 957, 'Magazine cover with classical sculpture in blue on deep red, and a brush-lettered Phoenix title', 'Cover'),
       old('1515629367894-WZ36LVBNTV1FU30SDXF2/ph3.jpg', 1500, 1000, 'Inside spread of the magazine', 'Inside spread'),
       old('1515629369794-AKA64JXWM0ZXE4BO2NA2/ph6.jpg', 1500, 1000, 'Inside spread of the magazine', 'Inside spread'),
-      old('1515629369759-AP63AZQUBZE0ZK9QJ7YG/ph8.jpg', 1500, 900, 'Inside spread of the magazine', 'Inside spread'),
+      old('1515629369759-AP63AZQUBZE0ZK9QJ7YG/ph8.jpg', 1500, 900, 'Close-up of a full-page image inside the magazine', 'Detail'),
       old('1515629370769-D4TKXQNBALRKLOXU5EKY/ph9.jpg', 1500, 1000, 'Inside spread of the magazine', 'Inside spread'),
-      old('1515629370668-DXMA6ZIBIU109BUP5OC8/ph11.jpg', 1500, 900, 'Inside spread of the magazine', 'Inside spread'),
+      old('1515629370668-DXMA6ZIBIU109BUP5OC8/ph11.jpg', 1500, 900, 'Close-up of a hand-lettered title page inside the magazine', 'Detail'),
       old('1515629371725-1K4ZN20JFTZ3X3D3XAFL/ph12.jpg', 1500, 1000, 'Inside spread of the magazine', 'Inside spread')]},
   {id: 'icrw', title: 'ICRW website', client: 'International Center for Research on Women', kinds: ['web'], subjects: ['impact'],
     text: 'Lead designer on the website for a global research institute.', tiles: [[760, 1229, 260]],
@@ -129,8 +129,8 @@ export const pieces = [
   {id: 'sugarlands', title: 'Sugarlands website', client: 'Sugarlands Distilling Co.', kinds: ['web'], subjects: ['consumer'],
     text: 'Supporting assets for the distillery’s website.', tiles: [[780, 1748, 270]],
     images: [
-      old('1506216645257-B4BRRR8ELJ1WPSRJQLW4/Sugarlands%2BDistillery%2B1.jpg', 1024, 768, 'Sugarlands website with the heading Legendary Shiners above five men in work clothes'),
-      old('1506216645313-0UUS3QG8EJWPEUOU25U0/Sugarlands%2BDistillery%2B3.jpg', 1024, 768, 'Sugarlands website, second screen'),
-      old('1506216647509-YWBGV6FLD9IVJUPJF6WX/Sugarlands%2BDistillery%2B4.jpg', 1024, 768, 'Sugarlands website, third screen'),
-      old('1506216643981-AIPZFHL87IRYE0VVUDTN/Sugarlands%2BWhiskey%2BProject%2BAlt%2B1.jpg', 1024, 686, 'Sugarlands whiskey project page')]}
+      old('1506216645257-B4BRRR8ELJ1WPSRJQLW4/Sugarlands%2BDistillery%2B1.jpg', 1024, 768, 'Sugarlands website with the heading Legendary Shiners above five men in work clothes', 'Legendary Shiners page'),
+      old('1506216645313-0UUS3QG8EJWPEUOU25U0/Sugarlands%2BDistillery%2B3.jpg', 1024, 768, 'Decorative brown lettering reading Legendary Shiners', 'Legendary Shiners lettering'),
+      old('1506216647509-YWBGV6FLD9IVJUPJF6WX/Sugarlands%2BDistillery%2B4.jpg', 1024, 768, 'Sugarlands whiskey page on a desktop monitor', 'Whiskey page'),
+      old('1506216643981-AIPZFHL87IRYE0VVUDTN/Sugarlands%2BWhiskey%2BProject%2BAlt%2B1.jpg', 1024, 686, 'White lettering on brown reading Sugarlands Whiskey Project', 'Whiskey Project lettering')]}
 ];
