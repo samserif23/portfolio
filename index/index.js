@@ -27,7 +27,7 @@ const tileMarkup = ({piece, image}, i, copy) => {
 };
 
 document.querySelector('#app').innerHTML = `${header}<main>
-<section class="home-wrap ix-intro"><h1 class="home-section-title">Index</h1><p>Everything visual, in one place. Filter by kind of work.</p>
+<section class="home-wrap ix-intro"><h1 class="home-section-title">Index</h1><p>Posters, websites, magazines and apps, from student work to now.</p>
 ${chips(kinds, 'kind', 'Kind of work')}${chips(subjects, 'subject', 'Subject')}</section>
 <p class="ix-status" role="status"></p>
 <section class="ix-field" id="pieces" tabindex="-1" aria-label="Pieces"><div class="ix-pan"><div class="ix-copies" aria-hidden="true"></div><div class="ix-main">${tiles.map((tile, i) => tileMarkup(tile, i)).join('')}</div></div>
