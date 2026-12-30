@@ -13,9 +13,6 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 .home-header a{text-decoration:none;color:var(--ink)}
 .home-wordmark{display:flex;align-items:center;gap:10px;min-height:44px;font:600 15px/1.15 var(--font-sans)}
 .home-wordmark img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover}
-.home-nav{display:flex;flex-shrink:0;align-items:center;gap:24px;font:400 15px/1 var(--font-sans)}
-.home-nav a{display:flex;align-items:center;min-height:44px}
-.home-nav .home-contact{min-height:40px;padding:0 16px;border:1px solid rgba(42,37,35,.7);border-radius:8px}
 
 /* Intro */
 .home-intro{display:grid;grid-template-columns:minmax(0,1fr);row-gap:24px;padding-top:72px;padding-bottom:56px;align-items:start}
