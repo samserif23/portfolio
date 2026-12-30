@@ -1,7 +1,7 @@
 import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=chapters1';
 
 const entries = [
-  {year:'2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
+  {year:'2025–2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
    desc:'Led user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
    href:'../tanooki/', art:{name:'tanooki', layers:['fond-find','brightlines-contract','fond-feed']}},
   {year:'2024', org:'US Digital Response', role:'Product Designer', title:'Breaking down barriers to federal grant collaboration.',
@@ -14,9 +14,9 @@ const entries = [
    desc:'Designed for clients including Mediacom and the Ad Council.'}
 ];
 const education = [
-  {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid design work on Phoenix Magazine and ASAP journals']},
+  {year:'2021', name:'Ask Like A Pro', details:['UX research certification']},
   {year:'2018–2019', name:'Paris College of Art', details:['Master of Arts, Design for Social Impact']},
-  {year:'2021', name:'Ask Like A Pro', details:['UX research certification']}
+  {year:'2011–2015', name:'University of Tennessee', details:['Bachelor of Fine Arts, Graphic Design','Paid design work on Phoenix Magazine and ASAP journals']}
 ];
 
 const entry = (e) => `<li class="home-entry${e.art ? ' has-art' : ''}">
@@ -31,14 +31,13 @@ ${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art
 </li>`;
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
-<a class="home-wordmark" href="#top"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
-<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about" class="optional">About</a><a class="home-contact" href="#contact">Contact</a></nav>
+<a class="home-wordmark" href="#top"><span>Samuel Bendriem</span></a>
+<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a class="home-contact" href="#contact">Contact</a></nav>
 </div></header>`;
 
 const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <h1 class="type-display-h3">I’m a senior product designer with a soft spot for complicated problems and a knack for making them simpler.</h1>
 <p class="home-sub">8+ years helping teams work out what matters to their users, then making it come together.</p>
-<img class="home-portrait" src="../assets/profile-picture.webp" alt="Samuel Bendriem" width="160" height="160">
 <div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
 </section>`;
 
