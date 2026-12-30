@@ -37,8 +37,9 @@ function initializeHeaderScroll(header, menu) {
  }, {passive:true});
 }
 
-export function initializeCaseNavigation() {
- const header = document.querySelector('.site-header');
+// Defaults are the case study header; the homepage passes its own selectors and stays put on scroll.
+export function initializeCaseNavigation({headerSelector = '.site-header', nameSelector = '.wordmark', hideOnScroll = true} = {}) {
+ const header = document.querySelector(headerSelector);
  const trigger = header.querySelector('.mobile-menu-trigger');
  const desktopNav = header.querySelector('nav');
  const menu = document.createElement('dialog');
@@ -49,7 +50,7 @@ export function initializeCaseNavigation() {
    <button type="button" class="mobile-menu-close type-caption" autofocus>Close</button>
   </div>
   <nav class="mobile-menu-links" aria-label="Mobile portfolio"></nav>`;
- const home = header.querySelector('.wordmark').cloneNode(true);
+ const home = header.querySelector(nameSelector).cloneNode(true);
  home.className = 'mobile-menu-name';
  menu.querySelector('.mobile-menu-header').prepend(home);
  const links = menu.querySelector('.mobile-menu-links');
@@ -59,7 +60,7 @@ export function initializeCaseNavigation() {
   links.append(item);
  });
  document.body.append(menu);
- initializeHeaderScroll(header, menu);
+ if (hideOnScroll) initializeHeaderScroll(header, menu);
 
  const phone = matchMedia('(max-width:639.98px)');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -89,6 +90,7 @@ export function initializeCaseNavigation() {
  }
  menu.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
  menu.querySelector('.mobile-menu-close').addEventListener('click', dismiss);
+ if (home.getAttribute('href').startsWith('#')) home.addEventListener('click', closeMenu);
  links.addEventListener('click', event => {
   if (event.target.closest('a')) closeMenu();
  });

@@ -11,24 +11,23 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 /* Header */
 .home-header{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;border-bottom:1px solid var(--rule)}
 .home-header a{text-decoration:none;color:var(--ink)}
-.home-wordmark{display:flex;align-items:center;gap:10px;min-height:44px;font:600 15px/1 var(--font-sans)}
-.home-wordmark img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.home-nav{display:flex;align-items:center;gap:24px;font:400 15px/1 var(--font-sans)}
+.home-wordmark{display:flex;align-items:center;gap:10px;min-height:44px;font:600 15px/1.15 var(--font-sans)}
+.home-wordmark img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover}
+.home-nav{display:flex;flex-shrink:0;align-items:center;gap:24px;font:400 15px/1 var(--font-sans)}
 .home-nav a{display:flex;align-items:center;min-height:44px}
 .home-nav .home-contact{min-height:40px;padding:0 16px;border:1px solid rgba(42,37,35,.7);border-radius:8px}
 
 /* Intro */
-.home-intro{display:grid;grid-template-columns:minmax(0,1fr) 160px;column-gap:64px;row-gap:24px;padding-top:72px;padding-bottom:56px;align-items:start}
-.home-intro h1{grid-column:1;margin:0;max-width:983px;letter-spacing:-.04em;font-weight:500}
-.home-intro .home-sub{grid-column:1;margin:0;max-width:776px;font-size:19px;line-height:28px;font-weight:300;color:var(--muted)}
-.home-portrait{grid-column:2;grid-row:1 / span 2;width:160px;height:160px;border-radius:12px;object-fit:cover;background:rgba(42,37,35,.08)}
-.home-next{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
+.home-intro{display:grid;grid-template-columns:minmax(0,1fr);row-gap:24px;padding-top:72px;padding-bottom:56px;align-items:start}
+.home-intro h1{margin:0;max-width:983px;letter-spacing:-.04em;font-weight:500}
+.home-intro .home-sub{margin:0;max-width:776px;font-size:19px;line-height:28px;font-weight:300;color:var(--muted)}
+.home-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
 .home-email{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 14px/20px var(--font-sans);text-decoration:none}
 .home-email:hover{opacity:.85}
 
 /* Selected work */
 .home-section-title{margin:0;font-family:var(--font-editorial);font-weight:500;font-size:32px;line-height:38px;letter-spacing:-.03em}
-.home-work{padding-bottom:56px}
+.home-work{padding-bottom:56px;scroll-margin-top:32px}
 .home-work>.home-section-title{margin-bottom:28px}
 .home-timeline{position:relative;list-style:none;margin:0;padding:0}
 .home-timeline::before,.home-timeline::after{content:'';position:absolute;left:calc(var(--home-year) + 24px + var(--home-node)/2 - 1px);width:2px;top:30px;pointer-events:none}
@@ -88,15 +87,14 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 .home-edu>.home-section-title{margin-bottom:24px}
 .home-edu-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .home-edu-row{display:grid;grid-template-columns:var(--home-year) var(--home-node) minmax(0,1fr);column-gap:24px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.home-edu-row .home-year{padding-top:3px}
+.home-edu-row .home-year{padding-top:3px;text-align:left}
 .home-edu-row .name{font:500 17px/24px var(--font-sans);letter-spacing:-.01em}
 .home-edu-row .detail{margin-top:4px;font-size:15px;line-height:22px;color:var(--muted)}
 .home-edu-row .detail+.detail{margin-top:2px}
 
 @media(max-width:900px){
  html[data-case-study="home"]{--home-gutter:24px;--home-year:56px;--home-node:20px}
- .home-intro{grid-template-columns:minmax(0,1fr) 96px;column-gap:24px;padding-top:48px;padding-bottom:40px}
- .home-portrait{width:96px;height:96px}
+ .home-intro{padding-top:48px;padding-bottom:40px}
  .home-entry{grid-template-columns:var(--home-year) var(--home-node) minmax(0,1fr);min-height:0}
  .home-thumb-cell{grid-column:3;padding:0 0 28px}
  .home-thumb{max-width:480px}
@@ -105,8 +103,6 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 }
 @media(max-width:600px){
  .home-header{height:72px}
- .home-nav{gap:12px}
- .home-nav .optional{display:none}
  .home-section-title{font-size:28px;line-height:34px}
  .home-org{flex-wrap:wrap;gap:4px 10px}
  /* Phones: the year sits above the entry, so text and screens get the full column. */
@@ -120,7 +116,20 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
  .home-proof{flex-wrap:wrap;border-radius:16px}
  .home-proof b{white-space:nowrap}
 }
+/* Phones: the shared full-screen menu replaces the inline links. */
+@media(max-width:639.98px){
+ .home-nav{display:none}
+ html[data-case-study="home"] .mobile-menu{padding-inline:var(--home-gutter);background:var(--paper)}
+ html[data-case-study="home"] .mobile-menu-header{min-height:88px;padding-block:0;box-sizing:border-box;border-color:var(--rule)}
+ html[data-case-study="home"] .mobile-menu-name{gap:10px;min-height:44px;color:var(--ink);font:600 15px/1.15 var(--font-sans)}
+ html[data-case-study="home"] .mobile-menu-name span{max-width:none}
+ html[data-case-study="home"] .mobile-menu-name img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+}
+@media(max-width:600px){html[data-case-study="home"] .mobile-menu-header{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.home-thumb,.home-node::before{transition:none}}
 
 /* Home footer: black instead of the case-study red. */
 .contact-footer.home-footer{background:#000}
+/* Line the footer up with the page. Case studies keep their wider margins. */
+.contact-footer.home-footer{padding-inline:0}
+.contact-footer.home-footer>.flow-container{width:min(1440px,100%);max-width:none;margin-inline:auto;padding-inline:var(--home-gutter);box-sizing:border-box}
