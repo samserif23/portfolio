@@ -23,6 +23,9 @@
 .tanooki-responsive .flow-count{position:static;text-align:center;margin:16px 0 0}
 .tanooki-responsive .onboarding-images{overflow:visible}
 .tanooki-responsive .flow-toggle{min-height:44px}
+.tanooki-responsive .onboarding-linear .linear-prototype-link{min-height:44px;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tanooki-responsive .linear-prototype-link:hover{text-decoration-thickness:2px}
+.tanooki-responsive .linear-prototype-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 .feed-state-viewer .prototype-content{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0}
 

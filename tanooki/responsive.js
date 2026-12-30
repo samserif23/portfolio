@@ -1,5 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=webp1';
-import {prototypeLink} from './onboarding-viewer.js?v=webp1';
+import {prototypeLink,syncPrototypeLink} from './onboarding-viewer.js?v=fond2';
 import {initializeBadgeExhibit} from './elevated-status.js?v=tidy1';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {initializeScrollLag} from '../shared/scroll-lag.js?v=1';
@@ -79,9 +79,14 @@ export function initializePathViewer(viewer,{rationaleInPanel=false,aside=''}={}
   const maxOffset=()=>Math.max(0,track.lastElementChild.offsetLeft+track.lastElementChild.offsetWidth+(parseFloat(getComputedStyle(track).paddingRight)||0)-viewport.clientWidth);
   const lastIndex=()=>desktop.matches?Math.ceil(maxOffset()/266):track.children.length-1;
   function paint(index){
-   active=Math.min(index,lastIndex());counter.textContent=`${active+1} / ${track.children.length}`;
+   active=Math.min(index,lastIndex());
+   const total=track.children.length;
+   const offset=Math.min(active*266,maxOffset());
+   const first=desktop.matches?Math.ceil(offset/266)+1:active+1;
+   const last=desktop.matches?Math.min(total,Math.floor((offset+viewport.clientWidth+24)/266)):first;
+   counter.textContent=last>first?`${first}–${last} / ${total}`:`${first} / ${total}`;
    [previous,next].forEach((button,i)=>{button.disabled=i?active===lastIndex():active===0;button.setAttribute('aria-disabled',String(button.disabled));});
-   track.style.transform=desktop.matches?`translateX(${-Math.min(active*266,maxOffset())}px)`:'';
+   track.style.transform=desktop.matches?`translateX(${-offset}px)`:'';
   }
   // Keep the shared native swipe carousel on smaller screens.
   const carousel=initializeCarousel(track,{endAtLast:true,onChange:index=>{if(!desktop.matches)paint(index);}});
@@ -95,7 +100,8 @@ export function initializePathViewer(viewer,{rationaleInPanel=false,aside=''}={}
   const reset=()=>{carousel.reset();paint(0);};
   desktop.addEventListener('change',reset);new ResizeObserver(()=>{if(!panel.hidden)paint(active);}).observe(viewport);carousels.push({reset});
  });
- initializeSegmentedTabs(tablist,index=>{if(!rationaleInPanel)paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
+ const link=intro.querySelector('.linear-prototype-link');
+ initializeSegmentedTabs(tablist,index=>{if(link)syncPrototypeLink(link,index);if(!rationaleInPanel)paragraphs.forEach((p,i)=>p.hidden=i!==index);carousels[index].reset();});
  // Reserve the taller description at each width without changing the 3-line minimum.
  const sizeDescriptions=()=>{
   const hidden=paragraphs.map(p=>p.hidden);
