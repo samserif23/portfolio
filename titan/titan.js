@@ -1,4 +1,5 @@
 import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
+import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=qa1';
 import {SearchChapter, initializeSearchComparison} from './search.js?v=qa1';
@@ -49,15 +50,20 @@ function mountHeroImage(){
  document.querySelector('.hero').classList.add('has-hero-gallery');
  glance.classList.add('after-hero-gallery');
 }
-document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ContactFooter({project:'titan'});
+document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ThanksSection()+ContactFooter({project:'titan'});
 mountHeroImage();
 initializeCaseNavigation();
 initializeTitanTabs();
 initializeSearchComparison();
 initializeTabOverflow(document.querySelector('main'));
 initializePatternReveal();
+initializeThanksSection();
 const header=document.querySelector('.site-header');
-function updateHeader(){header.classList.toggle('over-content',document.querySelector('.hero').getBoundingClientRect().bottom<=header.getBoundingClientRect().height/2);}
+function updateHeader(){
+ const midpoint=header.getBoundingClientRect().height/2;
+ header.classList.toggle('over-content',document.querySelector('.hero').getBoundingClientRect().bottom<=midpoint);
+ header.classList.toggle('over-contact',document.querySelector('#thanks-reading').getBoundingClientRect().top<=midpoint);
+}
 window.addEventListener('scroll',updateHeader,{passive:true});window.addEventListener('resize',updateHeader);updateHeader();
 
 const copyButton=document.querySelector('.copy-email');

@@ -7,6 +7,9 @@ html[data-case-study="titan"] .hero .site-header .wordmark{color:var(--cream)}
 html[data-case-study="titan"] .hero .site-header{background:var(--red)}
 html[data-case-study="titan"] .hero .site-header.over-content{background:var(--paper);color:var(--ink)}
 html[data-case-study="titan"] .hero .site-header.over-content .wordmark{color:var(--ink)}
+html[data-case-study="titan"] .hero .site-header.over-content.over-contact{background:var(--red);color:var(--cream)}
+html[data-case-study="titan"] .hero .site-header.over-contact .wordmark{color:var(--cream)}
+html[data-case-study="titan"] .thanks-section,html[data-case-study="titan"] .thanks-section .thanks-grid{background:var(--red);color:var(--cream)}
 html[data-case-study="titan"] .hero::before{filter:grayscale(1)}
 html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:calc(48px + var(--gallery-overlap))}
 html[data-case-study="titan"] .hero-gallery-desktop{border-color:#D4D4D4;box-shadow:0 16px 48px #0002}

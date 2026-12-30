@@ -41,3 +41,9 @@
  :is(.tanooki-responsive,.usdr-responsive) .hero-gallery.has-mobile-phones{margin-top:-100px;padding:0 20px;position:relative;z-index:1}
  :is(.tanooki-responsive,.usdr-responsive) .hero-gallery.has-mobile-phones+#at-a-glance{padding-top:40px}
 }
+
+/* Fond's source already includes its device bezel and transparent exterior. */
+@media(min-width:640px){
+ .tanooki-responsive .hero-gallery-phone{aspect-ratio:812/1720;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 16px 24px rgba(60,40,20,.18))}
+ .tanooki-responsive .hero-gallery-phone>img{object-fit:contain}
+}

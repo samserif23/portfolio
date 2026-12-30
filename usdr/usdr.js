@@ -1,5 +1,5 @@
 import {grantCaptions} from './grant-viewer.js?v=webp1';
-import {initializeUSDRResponsive} from './responsive.js?v=qa1';
+import {initializeUSDRResponsive} from './responsive.js?v=day1-qa1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=chapters1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=viewer-label1';
 // USDR copy review. Remove the temporary color rules after approval.
