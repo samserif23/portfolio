@@ -130,3 +130,6 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 
 /* Home footer: black instead of the case-study red. */
 .contact-footer.home-footer{background:#000}
+/* Line the footer up with the page. Case studies keep their wider margins. */
+.contact-footer.home-footer{padding-inline:0}
+.contact-footer.home-footer>.flow-container{width:min(1440px,100%);max-width:none;margin-inline:auto;padding-inline:var(--home-gutter);box-sizing:border-box}
