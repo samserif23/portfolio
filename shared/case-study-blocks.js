@@ -1,6 +1,6 @@
 // Shared case study presentation blocks. Project wording stays in each page.
 
-export function CaseStudySection({id,theme='',content,bleed=false}) {return `<section id="${id}" class="section ${theme} ${bleed?'bleed':''}" aria-labelledby="${id}-title">${content}</section>`;}
+export function CaseStudySection({id,theme='',content,bleed=false,skipTarget=false}) {return `<section id="${id}"${skipTarget?' tabindex="-1"':''} class="section ${theme} ${bleed?'bleed':''}" aria-labelledby="${id}-title">${content}</section>`;}
 
 // Global destinations are shared; contact stays local because every page has the same contact footer.
 export function PortfolioNavigation({home=false}={}) {
@@ -106,7 +106,7 @@ export function AtAGlance({headline,metadata,chapterLinks}) {
  const index = `<nav class="project-index" aria-label="Case study sections">${chapterLinks.map(([id,label]) =>
   `<a href="#${id}">${label}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M5 16h11V5"/></svg></a>`
  ).join('')}</nav>`;
- return CaseStudySection({id:'at-a-glance',theme:'glance-white',content:`<div class="flow-container"><p class="type-eyebrow v3-label">At a glance</p><div class="v3-overview"><h2 id="at-a-glance-title" class="type-display-h2">${headline}</h2><dl class="v3-meta">${metadata.map(([label,text])=>`<div><dt class="type-eyebrow v3-label">${label}</dt><dd class="type-body">${text}</dd></div>`).join('')}</dl></div>${index}</div>`});
+ return CaseStudySection({id:'at-a-glance',theme:'glance-white',skipTarget:true,content:`<div class="flow-container"><p class="type-eyebrow v3-label">At a glance</p><div class="v3-overview"><h2 id="at-a-glance-title" class="type-display-h2">${headline}</h2><dl class="v3-meta">${metadata.map(([label,text])=>`<div><dt class="type-eyebrow v3-label">${label}</dt><dd class="type-body">${text}</dd></div>`).join('')}</dl></div>${index}</div>`});
 }
 
 export function ContactFooter({project="usdr"}={}) {

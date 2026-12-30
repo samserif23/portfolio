@@ -1,4 +1,4 @@
-import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=perf1';
+import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=a11y1';
 
 const entries = [
   {year:'2025–2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
@@ -25,7 +25,7 @@ const entry = (e) => `<li class="home-entry${e.art ? ' has-art' : ''}">
 <div class="home-org"><span class="name">${e.org}</span><span class="role">· ${e.role}</span></div>
 ${e.title ? `<h3 class="home-title">${e.href ? `<a href="${e.href}">${e.title}</a>` : e.title}</h3>` : ''}
 <p class="home-desc">${e.desc}</p>
-${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}">Read case study →</a>` : ''}</div>` : ''}
+${(e.proof || e.href) ? `<div class="home-proof-row">${e.proof ? `<span class="home-proof"><b>${e.proof[0]}</b><span>${e.proof[1]}</span></span>` : ''}${e.href ? `<a class="home-case" href="${e.href}" aria-label="Read case study: ${e.org}">Read case study →</a>` : ''}</div>` : ''}
 </div>
 ${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art.name}" href="${e.href}" aria-label="${e.org} case study">${e.art.layers.map(layer => `<img src="../assets/home/${layer}.webp?v=caption1" alt="" loading="${e.art.name==='tanooki'?'eager':'lazy'}" decoding="async">`).join('')}</a></div>` : ''}
 </li>`;
@@ -42,7 +42,7 @@ const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
 </section>`;
 
-const work = `<section class="home-wrap home-work" id="work" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;
+const work = `<section class="home-wrap home-work" id="work" tabindex="-1" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;
 
 const edu = `<section class="home-wrap home-edu" aria-labelledby="edu-title"><h2 id="edu-title" class="home-section-title">Education &amp; credentials</h2><ul class="home-edu-list">${education.map(e => `<li class="home-edu-row"><div class="home-year type-eyebrow">${e.year}</div><div></div><div><div class="name">${e.name}</div>${e.details.map(d => `<div class="detail">${d}</div>`).join('')}</div></li>`).join('')}</ul></section>`;
 
