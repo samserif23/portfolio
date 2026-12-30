@@ -1,5 +1,5 @@
 import {ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=homemenu1';
-import {pieces, kinds, subjects} from './pieces.js?v=1';
+import {pieces, kinds, subjects} from './pieces.js?v=2';
 
 const byId = new Map(pieces.map(piece => [piece.id, piece]));
 const state = {kind: null, subject: null, x: 0, y: 0};
@@ -36,7 +36,7 @@ ${chips(kinds, 'kind', 'Kind of work')}${chips(subjects, 'subject', 'Subject')}<
 </main>${ContactFooter({project: 'home'})}
 <dialog class="ix-view" aria-labelledby="ix-view-title"><div class="ix-view-in">
 <div class="ix-view-bar"><span class="ix-view-count" aria-live="polite"></span><button type="button" class="ix-view-close">Close <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
-<div class="ix-view-media"><div class="ix-view-stage"><img alt=""></div>
+<div class="ix-view-media"><div class="ix-view-stage"><img alt=""><video muted loop playsinline controls preload="metadata" hidden></video></div>
 <div class="ix-view-controls"><div class="ix-view-row"><p class="ix-view-caption"></p><div class="ix-view-arrows">
 <button type="button" data-step="-1" aria-label="Previous image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4m5-5-5 5 5 5"/></svg></button>
 <button type="button" data-step="1" aria-label="Next image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
@@ -64,7 +64,7 @@ const empty = field.querySelector('.ix-empty');
 const status = document.querySelector('.ix-status');
 const intro = document.querySelector('.ix-intro');
 const nodes = [...main.children];
-const DESIGN = {width: 1352, period: 1440, height: 2040, hint: 582};
+const DESIGN = {width: 1352, period: 1440, height: 2250, hint: 582};
 let grid = null; // {px, py}: how far the scatter runs before it repeats. Null when dragging is off.
 
 const matches = ({piece}) => (!state.kind || piece.kinds.includes(state.kind)) && (!state.subject || piece.subjects.includes(state.subject));
@@ -209,6 +209,9 @@ main.addEventListener('focusin', event => {
 const view = document.querySelector('.ix-view');
 const part = name => view.querySelector('.ix-view-' + name);
 const stage = part('stage').querySelector('img');
+const video = part('stage').querySelector('video');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function stopVideo() { video.pause(); video.removeAttribute('src'); video.load(); }
 let current = null, shownImage = 0, opened = false;
 
 function showImage(index) {
@@ -216,9 +219,20 @@ function showImage(index) {
   shownImage = (index + images.length) % images.length;
   const image = images[shownImage];
   stage.removeAttribute('src'); // Never leave the last picture under a new caption while loading.
+  stopVideo();
+  stage.hidden = !!image.video;
+  video.hidden = !image.video;
+  if (image.video) {
+    video.width = image.w;
+    video.height = image.h;
+    video.poster = image.large;
+    video.setAttribute('aria-label', image.alt);
+    video.src = image.video;
+    if (!reduceMotion.matches) video.play().catch(() => {});
+  }
   stage.width = image.w;
   stage.height = image.h;
-  stage.src = image.large;
+  if (!image.video) stage.src = image.large;
   stage.alt = image.alt;
   part('count').textContent = images.length > 1 ? `${shownImage + 1} / ${images.length}` : '';
   part('caption').textContent = image.caption;
@@ -247,6 +261,7 @@ function showPiece(piece, image = 0) {
 function hidePiece() {
   if (!view.open) return;
   view.close();
+  stopVideo();
   document.body.classList.remove('ix-view-open');
 }
 
@@ -288,7 +303,7 @@ part('arrows').addEventListener('click', event => {
 });
 view.addEventListener('cancel', event => { event.preventDefault(); closePiece(); });
 view.addEventListener('keydown', event => {
-  if (current.images.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  if (event.target === video || current.images.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   showImage(shownImage + (event.key === 'ArrowRight' ? 1 : -1));
 });
