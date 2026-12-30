@@ -1,4 +1,4 @@
-import {ContactFooter, initializePatternReveal} from '../shared/case-study-blocks.js?v=chapters1';
+import {ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=homemenu1';
 
 const entries = [
   {year:'2025–2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
@@ -32,6 +32,7 @@ ${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art
 
 const header = `<header class="home-wrap" id="top"><div class="home-header">
 <a class="home-wordmark" href="#top"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
+<button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
 <nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a class="home-contact" href="#contact">Contact</a></nav>
 </div></header>`;
 
@@ -51,6 +52,7 @@ document.querySelector('#app').innerHTML = header + '<main>' + intro + work + ed
 document.querySelector('#contact')?.classList.add('home-footer');
 document.querySelector('.footer-projects')?.remove();
 
+initializeCaseNavigation({headerSelector:'.home-header', nameSelector:'.home-wordmark', hideOnScroll:false});
 initializePatternReveal();
 
 const copyButton = document.querySelector('.copy-email');
