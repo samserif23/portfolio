@@ -33,7 +33,7 @@ ${e.art ? `<div class="home-thumb-cell"><a class="home-thumb home-thumb--${e.art
 const header = `<header class="home-wrap" id="top"><div class="home-header">
 <a class="home-wordmark" href="#top"><img src="../assets/profile-picture.webp" alt="" width="32" height="32"><span>Samuel Bendriem</span></a>
 <button class="mobile-menu-trigger type-caption" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
-<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a class="home-contact" href="#contact">Contact</a></nav>
+<nav class="home-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a href="../index/">Index</a><a class="home-contact" href="#contact">Contact</a></nav>
 </div></header>`;
 
 const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
