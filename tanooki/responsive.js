@@ -1,5 +1,5 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=webp1';
-import {prototypeLink,syncPrototypeLink} from './onboarding-viewer.js?v=fond2';
+import {prototypeLink,syncPrototypeLink} from './onboarding-viewer.js?v=caption1';
 import {initializeBadgeExhibit} from './elevated-status.js?v=tidy1';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {initializeScrollLag} from '../shared/scroll-lag.js?v=1';
