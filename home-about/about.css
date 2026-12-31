@@ -1,0 +1,35 @@
+/* Longer About section (option B2). Loads after ../home/home.css. */
+.home-about{padding-top:56px;padding-bottom:112px;scroll-margin-top:0;outline:none}
+.home-about p{margin:0;text-wrap:pretty}
+.home-about h3{margin:0;color:var(--ink)}
+/* Text starts at the halfway mark, as in the case studies. */
+.about-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-split>:first-child{padding-right:40px}
+.about-lead{display:grid;gap:28px;align-content:start}
+.about-lead p{max-width:560px;text-wrap:balance}
+.about-text{display:grid;gap:20px;align-content:start;max-width:640px}
+/* Lines the story up with the lead sentence, below the 38px heading and 28px gap. */
+.about-story{padding-top:66px}
+.about-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:72px 0}
+.about-image{display:block;width:100%;aspect-ratio:1200/1684;object-fit:cover;border-radius:12px}
+.about-placeholder{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px;background:#E3DACD;color:#4A433E;text-align:center}
+.about-edu{list-style:none;max-width:560px;margin:20px 0 0;padding:0;border-top:1px solid var(--rule)}
+.about-edu li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:24px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.about-edu .home-year{padding-top:3px;text-align:left}
+.about-edu .name{font:500 17px/24px var(--font-sans);letter-spacing:-.01em}
+.about-edu .detail{margin-top:4px;font-size:15px;line-height:22px;color:var(--muted)}
+
+@media(max-width:900px){
+ .home-about{padding-top:40px;padding-bottom:80px}
+ .about-split{grid-template-columns:minmax(0,1fr);row-gap:40px}
+ .about-split>:first-child{padding-right:0}
+ .about-story{padding-top:0}
+ .about-images{margin:48px 0}
+ .about-edu{max-width:none}
+}
+@media(max-width:600px){
+ .about-lead{gap:24px}
+ .about-images{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:40px 0}
+ .about-image:first-child{grid-column:1/-1;aspect-ratio:1}
+ .about-edu li{grid-template-columns:76px minmax(0,1fr)}
+}
