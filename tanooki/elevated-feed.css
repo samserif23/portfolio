@@ -51,6 +51,3 @@
  .feed-review-pair{display:flex;overflow-x:auto;max-width:100%;padding:20px 22px;scroll-snap-type:x mandatory;scroll-padding-inline:22px;overscroll-behavior-x:contain}
  .feed-review-pair>.feed-review-phone{flex:0 0 200px;scroll-snap-align:start}
 }
-
-/* Keep the small reflection numerals legible without changing the accent palette. */
-.tanooki-responsive .reflection-number{color:#A93624}

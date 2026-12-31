@@ -565,14 +565,13 @@ html[data-case-study] .contact-footer :is(a,button):focus-visible{outline:3px so
 
 .reflection-item{border-top:1px solid var(--project-rule)}
 .reflection-item:last-child{border-bottom:1px solid var(--project-rule)}
-.reflection-item summary{display:grid;grid-template-columns:28px minmax(0,1fr) 24px;gap:16px;align-items:start;padding:24px 0;cursor:pointer;list-style:none}
+.reflection-item summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:16px;align-items:start;padding:24px 0;cursor:pointer;list-style:none}
 .reflection-item summary::-webkit-details-marker{display:none}
-.reflection-number{color:var(--project-accent);padding-top:6px}
 .reflection-toggle::before{content:'+';font-size:26px;line-height:32px}
 .reflection-item[open] .reflection-toggle::before{content:'−'}
-.reflection-item>p{margin:0 40px 28px 44px}
+.reflection-item>p{margin:0 40px 28px 0}
 .reflection-item summary:focus-visible{outline:2px solid var(--project-accent);outline-offset:4px}
-@media(max-width:600px){.reflection-item summary{gap:12px}.reflection-item>p{margin-left:40px;margin-right:0}}
+@media(max-width:600px){.reflection-item summary{gap:12px}.reflection-item>p{margin-right:0}}
 
 .footer-email-row a{ text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:5px }
 
