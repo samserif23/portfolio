@@ -1,5 +1,5 @@
-/* Homepage color options, for review. Nothing here applies without
-   data-home-color on <html>. */
+/* Homepage color options, for review. Palette overrides require
+   data-home-color or data-home-titan on <html>. */
 html[data-home-color]{
  --paper:#FAFAFA;--ink:#1C1C1A;--muted:#5C5D59;--rule:#D4D4D4;
  --home-line:#D4D4D4;--home-progress:#1C1C1A;--home-link:#1C1C1A;
@@ -18,6 +18,14 @@ html[data-home-color] .home-intro .home-sub{font-weight:400}
 html[data-home-color] .home-email{color:var(--intro-button-text)}
 html[data-home-color] .home-work{padding-top:56px;scroll-margin-top:0}
 html[data-home-color] .home-thumb--titan{background:var(--nnsa-card)}
+
+/* Independent Titan overrides; Auto leaves the intro's default card color intact. */
+html[data-home-titan="original"]{--nnsa-card:#123F2D}
+html[data-home-titan="marigold"]{--nnsa-card:#F2B33D}
+html[data-home-titan="slate-blue"]{--nnsa-card:#52677B}
+html[data-home-titan="aubergine"]{--nnsa-card:#63445D}
+html[data-home-titan="ochre"]{--nnsa-card:#B58A47}
+html[data-home-titan] .home-thumb--titan{background:var(--nnsa-card)}
 @media(max-width:900px){
  html[data-home-color] .home-intro{padding-bottom:48px}
  html[data-home-color] .home-work{padding-top:40px}
@@ -26,12 +34,27 @@ html[data-home-color] .home-thumb--titan{background:var(--nnsa-card)}
 /* Review controls only; independent of the page palette. */
 .home-color-review{
  position:fixed;z-index:1001;bottom:max(12px,env(safe-area-inset-bottom));
- left:50%;transform:translateX(-50%);display:flex;gap:4px;
+ left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
  width:max-content;max-width:calc(100% - 16px);padding:4px;
  border:1px solid #D4D4D4;border-radius:8px;background:#FFF;color:#1C1C1A;
  box-shadow:0 2px 12px #0002;
 }
 .home-color-review[hidden]{display:none}
+.home-color-review-intros{display:flex;gap:4px;width:100%}
+.home-titan-review{
+ display:flex;align-items:center;gap:8px;padding-left:8px;border-left:1px solid #D4D4D4;
+ color:#1C1C1A;font:500 13px/1.2 var(--font-sans);white-space:nowrap;
+}
+.home-titan-review select{
+ min-height:44px;min-width:0;padding:0 8px;border:1px solid #D4D4D4;border-radius:8px;
+ background:#FFF;color:#1C1C1A;font:500 13px/1.2 var(--font-sans);cursor:pointer;
+}
+.home-titan-review select:focus-visible{outline:2px solid #1C1C1A;outline-offset:2px}
+@media(max-width:650px){
+ .home-color-review{flex-direction:column;gap:4px}
+ .home-titan-review{width:100%;padding:4px 0 0;border-left:0;border-top:1px solid #D4D4D4}
+ .home-titan-review select{flex:1}
+}
 .home-color-review button{
  flex:1 1 auto;min-width:44px;min-height:44px;padding:0 10px;
  border:1px solid transparent;border-radius:8px;background:transparent;
