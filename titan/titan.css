@@ -1,6 +1,6 @@
-/* Label trial: Krona One caps at 10px, this page only. */
+/* Type trial, this page only: Krona One caps at 10px, body text at 16px. */
 @font-face{font-family:'Krona One';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/krona-one.woff2') format('woff2')}
-html[data-case-study="titan"]{--type-eyebrow-font:"Krona One","Inter",Arial,sans-serif;--type-eyebrow-size:10px;--type-eyebrow-weight:400;--tracking-eyebrow:.04em}
+html[data-case-study="titan"]{--type-eyebrow-font:"Krona One","Inter",Arial,sans-serif;--type-eyebrow-size:10px;--type-eyebrow-weight:400;--tracking-eyebrow:.04em;--type-body-size:16px;--type-body-leading:26px}
 
 html[data-case-study="titan"] {
  --project-accent:#123F2D;--red:var(--project-accent);--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-rule:#D4D4D4;
@@ -70,7 +70,7 @@ html[data-case-study="titan"] .titan-metric-note{margin:16px 0 0;max-width:400px
 html[data-case-study="titan"] .titan-linear{--linear-pad-block:32px;--linear-pad-inline:48px;--linear-inset:calc(var(--linear-pad-inline) + 1px);--linear-canvas:#FFFFFF;margin-top:48px}
 html[data-case-study="titan"] .titan-linear-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding:0 var(--linear-inset);margin-bottom:-1px;position:relative;z-index:1}
 html[data-case-study="titan"] .titan-linear-tabs{display:flex;flex-wrap:nowrap;gap:0;padding:0;margin:0;background:none;width:auto;max-width:100%;overflow-x:auto}
-html[data-case-study="titan"] .titan-linear [role=tab]{display:flex;align-items:center;flex:none;min-height:48px;padding:0 16px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#5C5C5C;font:500 17px/1.55 var(--font-sans);white-space:nowrap;box-shadow:none;cursor:pointer}
+html[data-case-study="titan"] .titan-linear [role=tab]{display:flex;align-items:center;flex:none;min-height:48px;padding:0 16px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#5C5C5C;font:500 16px/1.55 var(--font-sans);white-space:nowrap;box-shadow:none;cursor:pointer}
 html[data-case-study="titan"] .titan-tab-short{display:none}
 html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=false]:hover{background:color-mix(in srgb,var(--project-accent) 3%,transparent)}
 html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=true]{background:color-mix(in srgb,var(--project-accent) 5%,transparent);border-bottom-color:var(--project-accent);color:var(--project-accent);font-weight:600}
@@ -82,7 +82,7 @@ html[data-case-study="titan"] .titan-linear-panels{min-width:0;padding:var(--lin
 html[data-case-study="titan"] .titan-linear-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;align-content:start;min-width:0}
 html[data-case-study="titan"] .titan-linear-panel[hidden]{display:none}
 html[data-case-study="titan"] .titan-linear-panel:focus-visible{outline:2px solid var(--project-accent);outline-offset:4px;border-radius:4px}
-html[data-case-study="titan"] .titan-linear-copy p{margin:0;font:400 17px/1.55 var(--font-sans);color:#2B2A28}
+html[data-case-study="titan"] .titan-linear-copy p{margin:0;font:400 16px/1.55 var(--font-sans);color:#2B2A28}
 html[data-case-study="titan"] .titan-linear-copy strong{font-weight:600}
 html[data-case-study="titan"] .titan-linear-media{min-width:0}
 /* Share the same annotated views between the wide layout and the phone carousel. */
@@ -154,7 +154,7 @@ html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{lef
  html[data-case-study="titan"] .titan-linear{--linear-pad-block:20px;--linear-pad-inline:20px;display:flex;flex-direction:column}
  html[data-case-study="titan"] .titan-linear-bar{display:contents}
  html[data-case-study="titan"] .titan-linear .tab-overflow{position:relative;z-index:1;margin:0 0 -1px!important;align-self:flex-start}
- html[data-case-study="titan"] .titan-linear [role=tab]{padding-inline:clamp(8px,5vw - 8px,16px);font-size:clamp(15px,4.25vw,17px)}
+ html[data-case-study="titan"] .titan-linear [role=tab]{padding-inline:clamp(8px,5vw - 8px,16px);font-size:clamp(15px,4.25vw,16px)}
  html[data-case-study="titan"] .titan-tab-full{display:none}
  html[data-case-study="titan"] .titan-tab-short{display:inline}
  html[data-case-study="titan"] .titan-linear-panels{border-radius:12px}
