@@ -4,7 +4,7 @@ const entries = [
   {year:'2025–2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',
    desc:'Led user experience and visual direction for three new consumer apps and expanded client-facing features on an established enterprise platform.',
    href:'../tanooki/', art:{name:'tanooki', layers:['fond-find','brightlines-contract','fond-feed']}},
-  {year:'2024–2026', org:'US Digital Response', role:'Product Designer', title:'Breaking down barriers to federal grant collaboration.',
+  {year:'2024–2025', org:'US Digital Response', role:'Product Designer', title:'Breaking down barriers to federal grant collaboration.',
    desc:'Developed the UX strategy and designed collaboration features for a grant platform serving 530+ state and local governments.',
    href:'../usdr/', art:{name:'usdr', layers:['usdr-grant','usdr-notes']}},
   {year:'2019–2023', org:'Cadre5', role:'Lead UX Designer', title:'Improving how 550+ enterprise users find information and prioritize work.',
