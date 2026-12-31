@@ -1,4 +1,4 @@
-import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=a11y1';
+import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=typeimage2';
 
 const entries = [
   {year:'2025–2026', org:'Tanooki Labs', role:'Senior Product Designer', title:'Bringing clarity to products as they take shape and grow.',

@@ -3,6 +3,7 @@
 Static site: HTML, CSS and JavaScript modules, with no build step.
 
 - `home/`: homepage
+- `type-and-image/`: graphic and web work, with filters. Pieces are listed in `type-and-image/pieces.js`
 - `titan/`, `tanooki/`, `usdr/`: case studies
 - `shared/`: blocks and viewers used by the case studies
 - `assets/`, `cadre5/`, `fonts/`, `vendor/`: images, fonts and p5.js
@@ -19,9 +20,9 @@ When you change a JavaScript or CSS file, update its `?v=` value everywhere it i
 
 ## SEO and sharing at launch
 
-The root redirect and four portfolio pages have static descriptions, canonical URLs,
+The root redirect and five portfolio pages have static descriptions, canonical URLs,
 Open Graph and large Twitter/X card metadata. The homepage also has Person structured
-data. All four sharing images live in `assets/share/` and are 1200 × 630 JPEGs.
+data. All five sharing images live in `assets/share/` and are 1200 × 630 JPEGs.
 
 Before public launch:
 
@@ -31,7 +32,7 @@ Before public launch:
   if the production address changes.
 - Keep `noindex` on all preview/staging deployments. Only remove it on the approved
   public production deployment; `publish.py` currently enforces it for private builds.
-- Create the production sitemap (four canonical pages, plus About when it exists)
+- Create the production sitemap (five canonical pages, plus About when it exists)
   and robots.txt using the confirmed public URLs. Do not submit preview URLs for indexing.
 - Verify the deployed HTML, redirects, metadata, image responses and rendered content,
   and test actual social previews before submitting the production sitemap.

@@ -3,9 +3,9 @@
 export function CaseStudySection({id,theme='',content,bleed=false,skipTarget=false}) {return `<section id="${id}"${skipTarget?' tabindex="-1"':''} class="section ${theme} ${bleed?'bleed':''}" aria-labelledby="${id}-title">${content}</section>`;}
 
 // Global destinations are shared; contact stays local because every page has the same contact footer.
-export function PortfolioNavigation({home=false}={}) {
+export function PortfolioNavigation({home=false,current=''}={}) {
  const homeBase=home?'':'../home/';
- return `<nav class="portfolio-nav${home?' home-nav':''}" aria-label="Portfolio"><a href="${homeBase}#work">Work</a><a href="${homeBase}#about">About</a><a class="portfolio-contact" href="#contact">Contact</a></nav>`;
+ return `<nav class="portfolio-nav${home?' home-nav':''}" aria-label="Portfolio"><a href="${homeBase}#work">Work</a><a href="../type-and-image/"${current==='type-and-image'?' aria-current="page"':''}>Type and Image</a><a href="${homeBase}#about">About</a><a class="portfolio-contact" href="#contact">Contact</a></nav>`;
 }
 
 export function CaseStudyHero({project,title,supporting,role,contributions,timeline,portrait="../assets/profile-picture.webp"}) {

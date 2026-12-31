@@ -20,6 +20,7 @@ for name in ('assets', 'fonts', 'shared', 'tanooki', 'usdr'):
 # Keep local blue highlighting out of the assembled pages.
 for page, files in {
     'home': ('home.css', 'home.js'),
+    'type-and-image': ('type-and-image.css', 'type-and-image.js', 'pieces.js'),
     'titan': ('titan.css', 'titan.js', 'titan-blocks.js', 'search.js', 'dashboard.js'),
 }.items():
     (public / page).mkdir()
