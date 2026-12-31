@@ -1,15 +1,15 @@
 /* Longer About section (option B2). Loads after ../home/home.css. */
 .home-about{padding-top:56px;padding-bottom:112px;scroll-margin-top:0;outline:none}
 .home-about p{margin:0;text-wrap:pretty}
-.home-about h3{margin:0;color:var(--ink)}
+.home-about :is(h2,h3){margin:0;color:var(--ink)}
 /* Text starts at the halfway mark, as in the case studies. */
 .about-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .about-split>:first-child{padding-right:40px}
 .about-lead{display:grid;gap:28px;align-content:start}
 .about-lead p{max-width:560px;text-wrap:balance}
 .about-text{display:grid;gap:20px;align-content:start;max-width:640px}
-/* Lines the story up with the lead sentence, below the 38px heading and 28px gap. */
-.about-story{padding-top:66px}
+/* Lines the story up with the lead sentence, below the 30px heading and 28px gap. */
+.about-story{padding-top:58px}
 .about-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:72px 0}
 .about-image{display:block;width:100%;aspect-ratio:1200/1684;object-fit:cover;border-radius:12px}
 .about-placeholder{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px;background:#E3DACD;color:#4A433E;text-align:center}

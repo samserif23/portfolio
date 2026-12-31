@@ -57,7 +57,7 @@ const aboutImage = (i) => i.src
 
 const about = `<section class="home-wrap home-about" id="about" tabindex="-1" aria-labelledby="about-title">
 <div class="about-split">
-<div class="about-lead"><h2 id="about-title" class="home-section-title">About</h2>
+<div class="about-lead"><h2 id="about-title" class="type-h4">About</h2>
 <p class="type-display-h3">I start with the people a product is for, and carry the work through to a working interface.</p></div>
 <div class="about-story about-text type-body">
 <p>In 2017, I joined an Ad Council workshop and interviewed mothers about the weeks after their child’s autism diagnosis. We turned what we heard into rough concepts, and a panel that included those mothers chose my team’s idea.</p>
