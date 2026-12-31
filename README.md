@@ -22,7 +22,7 @@ When you change a JavaScript or CSS file, update its `?v=` value everywhere it i
 
 The root redirect and five portfolio pages have static descriptions, canonical URLs,
 Open Graph and large Twitter/X card metadata. The homepage also has Person structured
-data. All four sharing images live in `assets/share/` and are 1200 × 630 JPEGs.
+data. All five sharing images live in `assets/share/` and are 1200 × 630 JPEGs.
 
 Before public launch:
 

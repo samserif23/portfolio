@@ -1,3 +1,6 @@
+# Local full-size artwork
+/index/
+
 # Dependencies and generated builds
 node_modules/
 public/

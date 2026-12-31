@@ -1,5 +1,5 @@
 import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=typeimage2';
-import {pieces, kinds, subjects} from './pieces.js?v=3';
+import {pieces, kinds, subjects} from './pieces.js?v=5';
 
 const byId = new Map(pieces.map(piece => [piece.id, piece]));
 const state = {kind: null, subject: null, x: 0, y: 0};
@@ -22,8 +22,13 @@ const tiles = pieces
 
 const tileMarkup = ({piece, image}, i, copy) => {
   const extra = piece.images.length - 1;
-  const label = piece.client ? `${piece.title}, ${piece.client}` : piece.title;
-  return `<a class="ix-tile" data-tile="${i}" href="#${piece.id}" draggable="false"${copy ? ' tabindex="-1"' : ` aria-label="${label}"`}><img src="${piece.images[image].small}" alt="" draggable="false" decoding="async"${copy || i > 11 ? ' loading="lazy"' : ''}>${extra > 0 ? `<span class="ix-badge" aria-hidden="true">+${extra}</span>` : ''}</a>`;
+  const item = piece.images[image];
+  const label = piece.tiles.length > 1 ? `${piece.title} — ${item.caption || item.alt}`
+    : piece.client && !piece.title.includes(piece.client) ? `${piece.title}, ${piece.client}` : piece.title;
+  const contents = `<img src="${item.small}" alt="" draggable="false" decoding="async"${copy || i > 11 ? ' loading="lazy"' : ''}>${extra > 0 ? `<span class="ix-badge" aria-hidden="true">+${extra}</span>` : ''}`;
+  // Repeats share the click handler, but must never become a dialog's focus return target.
+  if (copy) return `<span class="ix-tile" data-tile="${i}">${contents}</span>`;
+  return `<a class="ix-tile" data-tile="${i}" href="#${piece.id}" draggable="false" aria-label="${label}${extra ? `, +${extra} more` : ''}">${contents}</a>`;
 };
 
 document.querySelector('#app').innerHTML = `${header}<main>
@@ -41,7 +46,7 @@ ${chips(kinds, 'kind', 'Kind of work')}${chips(subjects, 'subject', 'Subject')}<
 <button type="button" data-step="-1" aria-label="Previous image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4m5-5-5 5 5 5"/></svg></button>
 <button type="button" data-step="1" aria-label="Next image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
 </div></div><div class="ix-view-thumbs"></div></div></div>
-<div class="ix-view-text"></div>
+<div class="ix-view-text"><h2 id="ix-view-title"></h2></div>
 </div></dialog>`;
 
 document.querySelector('#contact').classList.add('home-footer');
@@ -64,7 +69,7 @@ const empty = field.querySelector('.ix-empty');
 const status = document.querySelector('.ix-status');
 const intro = document.querySelector('.ix-intro');
 const nodes = [...main.children];
-const DESIGN = {width: 1352, period: 1440, height: 2060, hint: 582};
+const DESIGN = {width: 1352, period: 1440, height: 2060, hint: 594};
 let grid = null; // {px, py}: how far the scatter runs before it repeats. Null when dragging is off.
 
 const matches = ({piece}) => (!state.kind || piece.kinds.includes(state.kind)) && (!state.subject || piece.subjects.includes(state.subject));
@@ -197,12 +202,19 @@ field.addEventListener('pointerup', endDrag);
 field.addEventListener('pointercancel', endDrag);
 window.addEventListener('pointerup', endDrag);
 field.addEventListener('dragstart', event => event.preventDefault());
-// Tabbing to a piece brings the scatter back to its starting position, where every piece is reachable.
+function insideField(node) {
+  const tile = node.getBoundingClientRect(), bounds = field.getBoundingClientRect();
+  return tile.left >= bounds.left && tile.right <= bounds.right && tile.top >= bounds.top && tile.bottom <= bounds.bottom;
+}
+// Only reset a dragged scatter if a keyboard user reaches a clipped tile.
 main.addEventListener('focusin', event => {
-  if (!grid || !event.target.matches(':focus-visible')) return;
+  // Native dialog close can briefly refocus a partially visible opener.
+  if (!grid || document.body.classList.contains('ix-view-open')) return;
+  if (!event.target.matches(':focus-visible') || insideField(event.target)) return;
   field.scrollLeft = 0;
   state.x = state.y = 0;
   movePan();
+  event.target.scrollIntoView({block: 'nearest', behavior: 'instant'});
 });
 
 /* Larger view. Each piece has its own address (#case-for-support), so Back closes it and links can be shared. */
@@ -213,6 +225,7 @@ const video = part('stage').querySelector('video');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function stopVideo() { video.pause(); video.removeAttribute('src'); video.load(); }
 let current = null, shownImage = 0, opened = false;
+let returnTile;
 
 function showImage(index) {
   const {images} = current;
@@ -244,11 +257,12 @@ function showImage(index) {
 
 function showPiece(piece, image = 0) {
   current = piece;
+  returnTile = nodes[tiles.findIndex(tile => tile.piece === piece && tile.image === image)];
   const names = piece.kinds.map(key => kinds.find(([kind]) => kind === key)[1]);
   part('text').innerHTML = `<p class="type-eyebrow">${names.join(', ')}</p><h2 id="ix-view-title">${piece.title}</h2><p class="ix-view-about">${piece.text}</p>${
     piece.client || piece.live ? `<div class="ix-view-credit">${piece.client ? `<p>Client: ${piece.client}</p>` : ''}${piece.live ? `<a href="${piece.live}" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="ix-status"> (opens in a new tab)</span></a>` : ''}</div>` : ''}`;
   part('controls').hidden = piece.images.length < 2;
-  part('thumbs').innerHTML = piece.images.length < 2 ? '' : piece.images.map((item, i) => `<button type="button" aria-label="Image ${i + 1}${item.caption ? ', ' + item.caption : ''}"><img src="${item.thumb}" alt=""></button>`).join('');
+  part('thumbs').innerHTML = piece.images.length < 2 ? '' : piece.images.map((item, i) => `<button type="button" aria-label="Image ${i + 1}, ${item.caption || item.alt}"><img src="${item.thumb}" alt=""></button>`).join('');
   if (!view.open) {
     view.showModal();
     document.body.classList.add('ix-view-open');
@@ -263,6 +277,14 @@ function hidePiece() {
   view.close();
   stopVideo();
   document.body.classList.remove('ix-view-open');
+  // A repeat can be visible while its real link is outside the dragged field.
+  const target = returnTile && !returnTile.classList.contains('is-out') && insideField(returnTile) ? returnTile : field;
+  // Let Back finish restoring the skip-link fragment (#pieces) before moving focus.
+  requestAnimationFrame(() => {
+    if (view.open) return;
+    target.focus({preventScroll: true});
+    if (target !== field) target.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  });
 }
 
 function closePiece() {
@@ -281,9 +303,13 @@ function syncToAddress() {
 window.addEventListener('popstate', syncToAddress);
 
 field.addEventListener('click', event => {
-  if (dragged) { event.preventDefault(); dragged = false; return; }
+  if (dragged && event.detail) { event.preventDefault(); dragged = false; return; }
   const link = event.target.closest('.ix-tile');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (!link) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey) {
+    if (copies.contains(link)) window.open(nodes[link.dataset.tile].href, '_blank', 'noopener');
+    return;
+  }
   const {piece, image} = tiles[link.dataset.tile];
   event.preventDefault();
   history.pushState({piece: piece.id, image}, '', '#' + piece.id);
