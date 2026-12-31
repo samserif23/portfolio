@@ -1,6 +1,6 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=perf1';
 import {prototypeLink,syncPrototypeLink} from './onboarding-viewer.js?v=perf1';
-import {initializeBadgeExhibit} from './elevated-status.js?v=a11y2';
+import {initializeBadgeExhibit} from './elevated-status.js?v=headers1';
 import {initializeElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {initializeScrollLag} from '../shared/scroll-lag.js?v=1';
 import {initializeResponsiveViewers,initializeCarousel,initializeSegmentedTabs,ResponsiveViewer} from '../shared/responsive-viewers.js?v=tab-overflow1';

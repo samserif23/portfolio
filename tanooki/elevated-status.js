@@ -1,6 +1,6 @@
 import {initializeSegmentedTabs} from '../shared/responsive-viewers.js?v=tanooki1';
 const problems=[
- ['Every badge looked the same',['All badges used the same shape and color intensity'],['Mix of rounded and square badges, fills and outlines, and color lightness to create hierarchical patterns']],
+ ['One style for everything',['All badges used the same shape and color intensity'],['Mix of rounded and square badges, fills and outlines, and color lightness to create hierarchical patterns']],
  ['Orange meant two things',['Orange used for both interactive elements and statuses'],['Orange remained associated with actions','“Sent” moved to a lighter treatment to distinguish a completed state']],
  ['Red wasn’t urgent',['Red used for both concern categories and priority, blurring what was urgent'],['Concern categories moved to neutral outlines','Red reserved for high-priority items that need attention']]
 ];
