@@ -131,3 +131,39 @@ html[data-case-study="home"][data-copy-review] .copy-review-new{color:#1D4ED8}
 /* Line the footer up with the page. Case studies keep their wider margins. */
 .contact-footer.home-footer{padding-inline:0}
 .contact-footer.home-footer>.flow-container{width:min(1440px,100%);max-width:none;margin-inline:auto;padding-inline:var(--home-gutter);box-sizing:border-box}
+
+/* V1 About section and homepage-specific footer refinements. */
+.home-about{padding-top:56px;padding-bottom:56px;scroll-margin-top:0;outline:none}
+.home-about p{margin:0;text-wrap:pretty}
+.home-about :is(h2,h3){margin:0;color:var(--ink)}
+/* V1 uses the same readable column as the homepage introduction. */
+.about-main{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.about-intro,.about-lower{display:grid;grid-template-columns:minmax(0,1fr);max-width:776px;gap:32px;align-items:start}
+.about-lead{display:grid;gap:28px;align-content:start}
+.about-lead p{max-width:776px;text-wrap:pretty;font-size:32px;line-height:38px}
+.about-text{display:grid;gap:20px;align-content:start;max-width:776px}
+.about-lower{margin-top:40px}
+
+@media(max-width:900px){
+ .home-about{padding-top:40px;padding-bottom:40px}
+ .about-intro,.about-lower{gap:28px}
+}
+@media(max-width:600px){
+ .about-lead{gap:24px}
+ .about-lead p{font-size:26px;line-height:32px}
+ .about-lower{margin-top:32px}
+}
+
+/* Greeting above the homepage headline: 16px apart (the grid's 24px gap, less 8). */
+.home-intro .home-hello{margin:0 0 -8px;color:var(--muted)}
+
+/* Selected work in the sans serif, matching the About headings. Keeps the shared title's spacing. */
+.home-section-title--sans{font-family:var(--font-sans);font-size:22px;line-height:30px;font-weight:500;letter-spacing:normal}
+
+/* Homepage footer: a compact contact row instead of the duplicate About blurb. */
+.home-footer .footer-columns{grid-template-columns:minmax(0,1fr);gap:0}
+.home-footer .footer-email-row{flex-wrap:wrap}
+.home-footer .footer-email-row .footer-social-link{margin-top:0;flex:none;text-decoration:none}
+.home-footer .footer-availability{margin-bottom:32px}
+.home-footer .footer-bottom{margin-top:56px}
+@media(max-width:800px){.home-footer .footer-bottom{margin-top:40px}}

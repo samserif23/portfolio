@@ -32,7 +32,7 @@ Before public launch:
   if the production address changes.
 - Keep `noindex` on all preview/staging deployments. Only remove it on the approved
   public production deployment; `publish.py` currently enforces it for private builds.
-- Create the production sitemap (five canonical pages, plus About when it exists)
+- Create the production sitemap (five canonical pages; About is a homepage section)
   and robots.txt using the confirmed public URLs. Do not submit preview URLs for indexing.
 - Verify the deployed HTML, redirects, metadata, image responses and rendered content,
   and test actual social previews before submitting the production sitemap.
