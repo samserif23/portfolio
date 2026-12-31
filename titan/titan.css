@@ -42,7 +42,7 @@ html[data-case-study="titan"] .titan-figure-ten{width:calc((100% - 264px) * 10 /
 html[data-case-study="titan"] .titan-frame{background:#FFFFFF;padding:16px;border:1px solid #D4D4D4;border-radius:16px}
 html[data-case-study="titan"] .titan-frame img{display:block;width:100%;height:auto}
 html[data-case-study="titan"] .titan-figure figcaption{margin:16px 0 0;padding:0;color:var(--muted);max-width:780px}
-html[data-case-study="titan"] .titan-frame-label{margin:0 0 12px;color:var(--muted)}
+html[data-case-study="titan"] .titan-frame-label{margin:0 0 12px;color:var(--ink)}
 /* Caption left, image right (section 4). */
 html[data-case-study="titan"] .titan-figure-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 html[data-case-study="titan"] .titan-figure-split figcaption{grid-column:1 / 6;grid-row:1;align-self:end;margin:0}
@@ -56,7 +56,7 @@ html[data-case-study="titan"] .titan-flyout-note{margin:12px 0 0}
 html[data-case-study="titan"] .titan-flyouts figcaption{margin-top:24px}
 /* Outcome bands */
 html[data-case-study="titan"] .titan-dark{color:#FFFFFF}
-html[data-case-study="titan"] .titan-dark .type-eyebrow{margin:0 0 16px;color:rgb(255 255 255 / 80%)}
+html[data-case-study="titan"] .titan-dark .type-eyebrow{margin:0 0 16px;color:#fff}
 html[data-case-study="titan"] .titan-dark .titan-split-body>h3{margin:0 0 16px}
 html[data-case-study="titan"] #search-outcome .titan-split-label{border-right:1px solid rgb(255 255 255 / 35%);padding-right:24px}
 html[data-case-study="titan"] .titan-metric{margin:0;font-family:var(--font-editorial);font-size:var(--type-display-size);line-height:var(--type-display-leading);font-weight:var(--type-display-weight);letter-spacing:var(--tracking-editorial)}
@@ -66,7 +66,7 @@ html[data-case-study="titan"] .titan-metric-note{margin:16px 0 0;max-width:400px
 html[data-case-study="titan"] .titan-linear{--linear-pad-block:32px;--linear-pad-inline:48px;--linear-inset:calc(var(--linear-pad-inline) + 1px);--linear-canvas:#FFFFFF;margin-top:48px}
 html[data-case-study="titan"] .titan-linear-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding:0 var(--linear-inset);margin-bottom:-1px;position:relative;z-index:1}
 html[data-case-study="titan"] .titan-linear-tabs{display:flex;flex-wrap:nowrap;gap:0;padding:0;margin:0;background:none;width:auto;max-width:100%;overflow-x:auto}
-html[data-case-study="titan"] .titan-linear [role=tab]{display:flex;align-items:center;flex:none;min-height:48px;padding:0 16px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#5C5C5C;font:500 17px/1.55 var(--font-sans);white-space:nowrap;box-shadow:none;cursor:pointer}
+html[data-case-study="titan"] .titan-linear [role=tab]{display:flex;align-items:center;flex:none;min-height:48px;padding:0 16px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#5C5C5C;font:500 16px/1.55 var(--font-sans);white-space:nowrap;box-shadow:none;cursor:pointer}
 html[data-case-study="titan"] .titan-tab-short{display:none}
 html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=false]:hover{background:color-mix(in srgb,var(--project-accent) 3%,transparent)}
 html[data-case-study="titan"] .titan-linear [role=tab][aria-selected=true]{background:color-mix(in srgb,var(--project-accent) 5%,transparent);border-bottom-color:var(--project-accent);color:var(--project-accent);font-weight:600}
@@ -78,7 +78,7 @@ html[data-case-study="titan"] .titan-linear-panels{min-width:0;padding:var(--lin
 html[data-case-study="titan"] .titan-linear-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;align-content:start;min-width:0}
 html[data-case-study="titan"] .titan-linear-panel[hidden]{display:none}
 html[data-case-study="titan"] .titan-linear-panel:focus-visible{outline:2px solid var(--project-accent);outline-offset:4px;border-radius:4px}
-html[data-case-study="titan"] .titan-linear-copy p{margin:0;font:400 17px/1.55 var(--font-sans);color:#2B2A28}
+html[data-case-study="titan"] .titan-linear-copy p{margin:0;font:400 16px/1.55 var(--font-sans);color:#2B2A28}
 html[data-case-study="titan"] .titan-linear-copy strong{font-weight:600}
 html[data-case-study="titan"] .titan-linear-media{min-width:0}
 /* Share the same annotated views between the wide layout and the phone carousel. */
@@ -125,7 +125,7 @@ html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{lef
  html[data-case-study="titan"] .titan-comparison-controls{display:flex;align-items:center;gap:8px;margin-bottom:12px}
  html[data-case-study="titan"] .titan-comparison-controls span{margin-right:auto}
  html[data-case-study="titan"] .titan-comparison-controls button{
-  width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:transparent;
+  width:44px;height:44px;border:1px solid currentColor;border-radius:var(--radius-control);background:transparent;
   color:var(--ink);font:400 22px/1 var(--font-sans);cursor:pointer
  }
  html[data-case-study="titan"] .titan-comparison-controls button[aria-disabled="true"]{color:var(--muted);border-color:var(--project-rule);cursor:default}
@@ -150,7 +150,7 @@ html[data-case-study="titan"] .titan-before-after [data-view="selected"] img{lef
  html[data-case-study="titan"] .titan-linear{--linear-pad-block:20px;--linear-pad-inline:20px;display:flex;flex-direction:column}
  html[data-case-study="titan"] .titan-linear-bar{display:contents}
  html[data-case-study="titan"] .titan-linear .tab-overflow{position:relative;z-index:1;margin:0 0 -1px!important;align-self:flex-start}
- html[data-case-study="titan"] .titan-linear [role=tab]{padding-inline:clamp(8px,5vw - 8px,16px);font-size:clamp(15px,4.25vw,17px)}
+ html[data-case-study="titan"] .titan-linear [role=tab]{padding-inline:clamp(8px,5vw - 8px,16px);font-size:clamp(15px,4.25vw,16px)}
  html[data-case-study="titan"] .titan-tab-full{display:none}
  html[data-case-study="titan"] .titan-tab-short{display:inline}
  html[data-case-study="titan"] .titan-linear-panels{border-radius:12px}

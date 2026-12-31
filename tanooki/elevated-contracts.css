@@ -8,12 +8,12 @@
 .review-caption-top{display:flex;flex-direction:column;gap:12px}
 .review-caption p{margin:0;font:var(--type-body-small-weight) var(--type-body-small-size)/var(--type-body-small-leading) var(--type-body-small-font);color:#3D3B37}
 .review-caption .review-points{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:1.2em;color:#3D3B37}
-.review-caption .review-eyebrow{font:600 13px/1.4 var(--font-sans);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:#A8361B}
+.review-caption .review-eyebrow{font:400 10px/18px var(--font-label);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:#A8361B}
 .review-caption h4{margin:0;font:600 var(--type-h4-size)/1.3 var(--type-h4-font);color:#1C1C1A}
 .review-caption-bottom{display:flex;flex-direction:column;gap:20px}
 .review-screen-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #DDDAD4;padding-top:20px;font:600 var(--type-body-small-size)/var(--type-body-small-leading) var(--type-body-small-font);color:#5C5852}
 .review-screen-controls>div{display:flex;gap:10px}
-.review-screen-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #CFCAC2;border-radius:50%;background:#FFF;color:#1C1C1A;cursor:pointer}
+.review-screen-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #CFCAC2;border-radius:var(--radius-control);background:#FFF;color:#1C1C1A;cursor:pointer}
 .review-screen-controls button:disabled{opacity:.4;cursor:default}
 .review-exhibit-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
 .review-exhibit-bar .review-tabs{margin-bottom:0}
@@ -67,7 +67,7 @@
  display:flex;align-items:center;flex:none;min-height:48px;margin:0;padding:0 16px;
  border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;
  background:transparent;color:#5C5852;box-shadow:none;cursor:pointer;
- font:500 17px/1.55 var(--font-sans);white-space:nowrap;
+ font:500 16px/1.55 var(--font-sans);white-space:nowrap;
 }
 .review-linear .review-tabs button[aria-selected=false]:hover{background:rgba(28,28,26,.03)}
 .review-linear .review-tabs button[aria-selected=true]{background:rgba(28,28,26,.05);border-bottom-color:#1C1C1A;color:#1C1C1A;font-weight:600;box-shadow:none}
@@ -75,7 +75,7 @@
 .review-linear .tab-overflow::before{background:linear-gradient(to right,var(--linear-canvas),transparent)}
 .review-linear .tab-overflow::after{background:linear-gradient(to left,var(--linear-canvas),transparent)}
 
-.review-linear .linear-prototype-link{display:inline-flex;align-items:center;gap:6px;flex:none;font:500 17px/1.55 var(--font-sans);color:#8A857D;text-decoration:none;white-space:nowrap;cursor:not-allowed}
+.review-linear .linear-prototype-link{display:inline-flex;align-items:center;gap:6px;flex:none;font:500 16px/1.55 var(--font-sans);color:#8A857D;text-decoration:none;white-space:nowrap;cursor:not-allowed}
 .review-linear .linear-prototype-link svg{flex:none;width:16px;height:16px}
 
 /* Container (tab panel): caption and browser frame keep their layout. */

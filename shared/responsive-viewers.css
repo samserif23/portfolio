@@ -11,7 +11,7 @@
 .rv-card-copy h3{margin:0 0 12px}.rv-card-copy p{margin:0}
 .rv-card-number{display:none;margin-bottom:12px}
 .rv-status{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px}
-.rv-status button{min-width:44px;min-height:44px;font:inherit;background:transparent;color:inherit;border:1px solid var(--project-rule);border-radius:50%;cursor:pointer}
+.rv-status button{min-width:44px;min-height:44px;font:inherit;background:transparent;color:inherit;border:1px solid var(--project-rule);border-radius:var(--radius-control);cursor:pointer}
 .rv-status button:disabled{opacity:.4;cursor:default}
 .rv-dots{display:none}
 .rv-dots button{border:0;background:transparent;position:relative;width:44px;height:44px;padding:0}
@@ -21,12 +21,12 @@
 .rv-carousel>*{flex:none;scroll-snap-align:start}
 .expand-image{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;cursor:zoom-in;text-align:inherit}
 .expand-image img{display:block;width:100%;height:auto}
-.expand-icon{position:absolute;bottom:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--project-accent);color:white;font-size:24px}
+.expand-icon{position:absolute;bottom:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius-control);background:var(--project-accent);color:white;font-size:24px}
 .expand-narrow{cursor:default}.expand-narrow .expand-icon{display:none}
 .image-expand-dialog{width:calc(100% - 32px);max-width:1400px;max-height:94dvh;padding:20px;background:#101923;color:white;border:0;border-radius:12px}
 .image-expand-dialog::backdrop{background:#000b}
 .image-expand-dialog header{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.image-expand-dialog button{flex:none;min-width:44px;min-height:44px;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+.image-expand-dialog button{flex:none;min-width:44px;min-height:44px;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:var(--radius-control);background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
 .image-expand-dialog button:hover{background:rgba(255,255,255,.12)}
 .image-expand-dialog button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .expanded-image-scroll{overflow:auto;max-height:70dvh}.expanded-image-scroll img{display:block;max-width:none;width:max(100%,1100px);height:auto}
@@ -50,7 +50,7 @@
 .screen-inspection header{position:static}
 .screen-inspection header p{margin:0;color:inherit}
 .screen-inspection button{
- flex:none;border:1px solid #ffffff66;border-radius:24px;
+ flex:none;border:1px solid #ffffff66;border-radius:var(--radius-control);
  color:white;background:transparent;font:500 16px/1.2 var(--font-sans)
 }
 .screen-inspection button:disabled{opacity:.45}
