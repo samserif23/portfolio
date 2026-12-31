@@ -37,6 +37,7 @@ ${PortfolioNavigation({home:true})}
 </div></header>`;
 
 const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
+<p class="home-hello type-eyebrow">Hello &amp; Bonjour</p>
 <h1 class="type-display-h3">I’m a senior product designer with a soft spot for complicated problems and a knack for making them simpler.</h1>
 <p class="home-sub">8+ years helping teams work out what matters to their users, then making it come together.</p>
 <div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
@@ -56,7 +57,7 @@ const aboutImage = (i) => i.src
 
 const about = `<section class="home-wrap home-about" id="about" tabindex="-1" aria-labelledby="about-title">
 <div class="about-split">
-<div class="about-lead"><h2 id="about-title" class="home-section-title">Hello &amp; Bonjour</h2>
+<div class="about-lead"><h2 id="about-title" class="home-section-title">About</h2>
 <p class="type-display-h3">I start with the people a product is for, and carry the work through to a working interface.</p></div>
 <div class="about-story about-text type-body">
 <p>In 2017, I joined an Ad Council workshop and interviewed mothers about the weeks after their child’s autism diagnosis. We turned what we heard into rough concepts, and a panel that included those mothers chose my team’s idea.</p>

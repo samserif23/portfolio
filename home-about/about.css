@@ -33,3 +33,6 @@
  .about-image:first-child{grid-column:1/-1;aspect-ratio:1}
  .about-edu li{grid-template-columns:76px minmax(0,1fr)}
 }
+
+/* Greeting above the homepage headline: 16px apart (the grid's 24px gap, less 8). */
+.home-intro .home-hello{margin:0 0 -8px;color:var(--muted)}
