@@ -57,3 +57,23 @@ for initial-load comparisons, and repeat on the production address once deployed
   checks alone are not a production Core Web Vitals measurement.
 - Repeat the final link/metadata checks and local `python publish.py --output
   <fresh-directory>` build before deployment.
+
+## Accessibility regression before launch
+
+After adding About, repeat the structural and keyboard checks on every page:
+
+- Verify one main landmark and primary H1, a logical heading order, unique IDs,
+  valid ARIA references, accessible control names, and meaningful alternatives
+  to informational images.
+- Test the skip link with keyboard focus and Enter. Verify actual focus reaches
+  its destination (not merely that the page scrolls).
+- Check visible focus, arrow-key tab navigation, mobile menu dismissal/focus
+  restoration, expandable image dialogs (Escape, previous/next, zoom), and
+  horizontally scrollable comparison regions.
+- Check text contrast in default and selected tab states, including
+  pseudo-element backgrounds and overlays. Inspect text embedded in screenshots
+  separately; an HTML contrast scan cannot verify rasterized content.
+- Repeat at 320px, 390px, 640px and 1440px. Use an actual touch device,
+  screen reader, reduced-motion setting, browser zoom/text resizing, and a
+  full accessibility scanner before claiming WCAG conformance. Review whether
+  the continuous decorative animations need an explicit pause control.

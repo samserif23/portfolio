@@ -1,10 +1,10 @@
-import {initializeTanookiResponsive} from './responsive.js?v=perf1';
-import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage1';
+import {initializeTanookiResponsive} from './responsive.js?v=a11y2';
+import {CaseStudyHero as SharedHero,AtAGlance as SharedGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage2';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 import {ElevatedContracts} from './elevated-contracts.js?v=tidy1';
 import {ElevatedSearch} from './elevated-search.js?v=webp1';
 import {ElevatedFeed} from './elevated-feed.js?v=caption1';
-import {StatusSection,initializeStatusComparison} from './status-section.js?v=day1-qa1';
+import {StatusSection,initializeStatusComparison} from './status-section.js?v=a11y2';
 import {PrototypeViewer,flowColors,onboardingCopy} from './onboarding-viewer.js?v=perf1';
 import {FeedComparison,FeedLayout} from '../shared-viewers.js?v=caption1';
 const copy = {
@@ -107,7 +107,7 @@ function Reflections() {
  return CaseStudyReflections(items);
 }
 
-document.querySelector('#app').innerHTML = CaseStudyHero()+AtAGlance()+`<main aria-label="Tanooki Labs case study"><article class="dish-project" aria-label="The Fond App case study">${DishIntro()+Onboarding()+Feed()+Find()+FondOutcomes()}</article>`+Brightlines()+Reflections()+`</main>`+ThanksSection()+ContactFooter({project:"tanooki"});
+document.querySelector('#app').innerHTML = CaseStudyHero()+`<main aria-label="Tanooki Labs case study">`+AtAGlance()+`<article class="dish-project" aria-label="The Fond App case study">${DishIntro()+Onboarding()+Feed()+Find()+FondOutcomes()}</article>`+Brightlines()+Reflections()+ThanksSection()+`</main>`+ContactFooter({project:"tanooki"});
 
 initializeStatusComparison();
 initializeTanookiResponsive();

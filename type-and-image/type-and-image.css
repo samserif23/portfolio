@@ -17,6 +17,7 @@
 
 /* Pieces */
 .ix-field{--ix-move:.6s cubic-bezier(.22,.8,.24,1);position:relative;overflow:hidden;overflow:clip;margin-bottom:96px;outline:none;transition:height var(--ix-move)}
+.ix-field:focus-visible{outline:2px solid var(--home-link);outline-offset:-2px}
 .ix-field.is-draggable{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ix-field.is-dragging,.ix-field.is-dragging .ix-tile{cursor:grabbing}
 .ix-pan,.ix-main,.ix-copies,.ix-copy{position:absolute;top:0;left:0;width:0;height:0}

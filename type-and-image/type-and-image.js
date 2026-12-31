@@ -1,4 +1,4 @@
-import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=typeimage1';
+import {PortfolioNavigation, ContactFooter, initializeCaseNavigation, initializePatternReveal} from '../shared/case-study-blocks.js?v=typeimage2';
 import {pieces, kinds, subjects} from './pieces.js?v=3';
 
 const byId = new Map(pieces.map(piece => [piece.id, piece]));

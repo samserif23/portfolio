@@ -1,4 +1,4 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=typeimage2';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=qa1';
@@ -50,7 +50,7 @@ function mountHeroImage(){
  document.querySelector('.hero').classList.add('has-hero-gallery');
  glance.classList.add('after-hero-gallery');
 }
-document.querySelector('#app').innerHTML=hero+glance+'<main aria-label="Titan case study">'+SearchChapter()+DashboardChapter()+reflections+credits+'</main>'+ThanksSection()+ContactFooter({project:'titan'});
+document.querySelector('#app').innerHTML=hero+'<main aria-label="Titan case study">'+glance+SearchChapter()+DashboardChapter()+reflections+credits+ThanksSection()+'</main>'+ContactFooter({project:'titan'});
 mountHeroImage();
 initializeCaseNavigation();
 initializeTitanTabs();
