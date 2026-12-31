@@ -112,7 +112,7 @@
  #brightlines-contracts-elevated .review-browser-bar{display:none}
  #brightlines-contracts-elevated .review-browser-viewport img{margin-top:0;cursor:zoom-in}
  .contract-expand{
-  display:block;min-height:44px;border:0;border-top:1px solid #E2E0DB;
+  display:block;min-height:44px;border:0;border-top:1px solid #E2E0DB;border-radius:var(--radius-control);
   background:white;color:#353330;font-weight:600;cursor:zoom-in
  }
  .contract-expand:focus-visible{outline-offset:-4px}
