@@ -1,10 +1,3 @@
-/* Type trial, this page only: labels are Krona One caps at 10px, body 16px, notes under images 14px, image captions 12px. */
-@font-face{font-family:'Krona One';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/krona-one.woff2') format('woff2')}
-html[data-case-study="titan"]{--type-eyebrow-font:"Krona One","Inter",Arial,sans-serif;--type-eyebrow-size:10px;--type-eyebrow-weight:400;--tracking-eyebrow:.04em;--type-body-size:16px;--type-body-leading:26px}
-html[data-case-study="titan"] main figcaption.type-caption{font-size:12px;line-height:18px}
-html[data-case-study="titan"] main p.type-caption{font-size:14px;line-height:21px}
-html[data-case-study="titan"] .hero-engagement .type-eyebrow{opacity:1}
-
 html[data-case-study="titan"] {
  --project-accent:#123F2D;--red:var(--project-accent);--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-rule:#D4D4D4;
 }
