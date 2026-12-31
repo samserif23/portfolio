@@ -43,7 +43,7 @@ const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
 </section>`;
 
-const work = `<section class="home-wrap home-work" id="work" tabindex="-1" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;
+const work = `<section class="home-wrap home-work" id="work" tabindex="-1" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title home-section-title--sans">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;
 
 // Preview of the longer About section (option B2). It replaces the separate Education section.
 // Swap a placeholder for {src, alt} once the images are chosen.

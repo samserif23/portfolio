@@ -36,3 +36,6 @@
 
 /* Greeting above the homepage headline: 16px apart (the grid's 24px gap, less 8). */
 .home-intro .home-hello{margin:0 0 -8px;color:var(--muted)}
+
+/* Selected work in the sans serif, matching the About headings. Keeps the shared title's spacing. */
+.home-section-title--sans{font-family:var(--font-sans);font-size:22px;line-height:30px;font-weight:500;letter-spacing:normal}
