@@ -1,0 +1,43 @@
+/* Homepage color options, for review. Nothing here applies without
+   data-home-color on <html>. */
+html[data-home-color]{
+ --paper:#FAFAFA;--ink:#1C1C1A;--muted:#5C5D59;--rule:#D4D4D4;
+ --home-line:#D4D4D4;--home-progress:#1C1C1A;--home-link:#1C1C1A;
+}
+html[data-home-color="aubergine"]{--intro-bg:#4A1D3D;--intro-ink:#FFFFFF;--intro-rule:#8D6681;--intro-button-text:#1C1C1A;--nnsa-card:#123F2D}
+html[data-home-color="marigold"]{--intro-bg:#F2B33D;--intro-ink:#1C1C1A;--intro-rule:#B9821A;--intro-button-text:#FFFFFF;--nnsa-card:#123F2D}
+html[data-home-color="green"]{--intro-bg:#123F2D;--intro-ink:#FFFFFF;--intro-rule:#6F8A7E;--intro-button-text:#1C1C1A;--nnsa-card:#F2B33D}
+
+html[data-home-color] :is(#top,.home-intro){
+ --ink:var(--intro-ink);--muted:var(--intro-ink);--rule:var(--intro-rule);
+ color:var(--ink);background:var(--intro-bg);
+ box-shadow:0 0 0 100vmax var(--intro-bg);clip-path:inset(0 -100vmax);
+}
+html[data-home-color] .home-intro{padding-bottom:72px}
+html[data-home-color] .home-intro .home-sub{font-weight:400}
+html[data-home-color] .home-email{color:var(--intro-button-text)}
+html[data-home-color] .home-work{padding-top:56px;scroll-margin-top:0}
+html[data-home-color] .home-thumb--titan{background:var(--nnsa-card)}
+@media(max-width:900px){
+ html[data-home-color] .home-intro{padding-bottom:48px}
+ html[data-home-color] .home-work{padding-top:40px}
+}
+
+/* Review controls only; independent of the page palette. */
+.home-color-review{
+ position:fixed;z-index:1001;bottom:max(12px,env(safe-area-inset-bottom));
+ left:50%;transform:translateX(-50%);display:flex;gap:4px;
+ width:max-content;max-width:calc(100% - 16px);padding:4px;
+ border:1px solid #D4D4D4;border-radius:8px;background:#FFF;color:#1C1C1A;
+ box-shadow:0 2px 12px #0002;
+}
+.home-color-review[hidden]{display:none}
+.home-color-review button{
+ flex:1 1 auto;min-width:44px;min-height:44px;padding:0 10px;
+ border:1px solid transparent;border-radius:8px;background:transparent;
+ color:#1C1C1A;font:500 13px/1.2 var(--font-sans);cursor:pointer;
+}
+.home-color-review button:hover{background:#F0F0F0}
+.home-color-review button[aria-pressed="true"]{background:#1C1C1A;color:#FFF}
+.home-color-review button:focus-visible{outline:2px solid #1C1C1A;outline-offset:2px}
+@media(max-width:360px){.home-color-review button{padding-inline:5px}}
