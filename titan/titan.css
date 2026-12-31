@@ -1,3 +1,7 @@
+/* Label trial: Krona One caps at 10px, this page only. */
+@font-face{font-family:'Krona One';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/krona-one.woff2') format('woff2')}
+html[data-case-study="titan"]{--type-eyebrow-font:"Krona One","Inter",Arial,sans-serif;--type-eyebrow-size:10px;--type-eyebrow-weight:400;--tracking-eyebrow:.04em}
+
 html[data-case-study="titan"] {
  --project-accent:#123F2D;--red:var(--project-accent);--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-rule:#D4D4D4;
 }
