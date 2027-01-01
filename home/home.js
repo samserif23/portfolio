@@ -63,7 +63,7 @@ const about = `<section class="home-wrap home-about" id="about" tabindex="-1" ar
 </div>
 <div class="about-lower">
 <div class="about-text type-body"><h3 class="type-h4">Outside of work</h3>
-<p>I enjoy cycling, photography, architecture, and exploring what makes cities better places to live. In St. Louis, I’m involved in safer-streets advocacy and the local Jewish community. I’m curious about design across disciplines and interested in mastering the process rather than any one medium.</p>
+<p>I enjoy cycling, photography and architecture, partly because each one is a way of getting to know a city. I also do graphic design for groups I care about in St. Louis, including safer-streets advocates and Jewish community organizations.</p>
 </div>
 </div>
 </section>`;
