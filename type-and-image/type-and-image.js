@@ -51,6 +51,9 @@ ${chips(kinds, 'kind', 'Kind of work')}${chips(subjects, 'subject', 'Subject')}<
 
 document.querySelector('#contact').classList.add('home-footer');
 document.querySelector('.footer-projects')?.remove();
+// LinkedIn sits beside Copy, as on the homepage.
+const footerLinkedIn = document.querySelector('.home-footer .footer-social-link');
+if (footerLinkedIn) document.querySelector('.home-footer .footer-email-row')?.append(footerLinkedIn);
 initializeCaseNavigation({headerSelector: '.home-header', nameSelector: '.home-wordmark', hideOnScroll: false});
 initializePatternReveal();
 const copyButton = document.querySelector('.copy-email');

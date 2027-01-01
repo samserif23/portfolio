@@ -81,3 +81,6 @@ body.ix-view-open{overflow:hidden}
  .ix-field{margin-bottom:64px}
 }
 @media(prefers-reduced-motion:reduce){.ix-field,.ix-tile,.ix-hint,.ix-filter,.ix-view-thumbs button{transition:none}.ix-view[open]{animation:none}}
+
+/* The footer keeps its About text here, so it needs space below the contact row. */
+.home-footer #about{margin-top:40px}
