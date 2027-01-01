@@ -1,4 +1,4 @@
-import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=reflections1';
+import {CaseStudyHero, AtAGlance, CaseStudySection, CaseStudyReflections, ContactFooter, initializePatternReveal, initializeCaseNavigation} from '../shared/case-study-blocks.js?v=launchqa1';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 import {initializeTabOverflow} from '../shared/responsive-viewers.js?v=tab-overflow1';
 import {TitanImage, initializeTitanTabs} from './titan-blocks.js?v=qa1';
