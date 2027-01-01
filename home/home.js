@@ -57,7 +57,7 @@ const about = `<section class="home-wrap home-about" id="about" tabindex="-1" ar
 <div class="about-story about-text type-body">
 <p>I started my career in graphic design, working across print and digital media. In 2017, I joined an Ad Council workshop and interviewed mothers about the weeks following their child’s autism diagnosis. We translated what we heard into rough concepts, and a panel that included those mothers selected my team’s idea.</p>
 <p>What stayed with me was the experience of arriving at a design solution by listening to the people it was intended for. I wanted to explore how design could address social issues more directly, which led me to pursue a master’s degree in design for social impact at Paris College of Art. There, I explored how research and design could work together to address challenges beyond traditional visual communication.</p>
-<p>Since then, I’ve worked across enterprise software, civic technology and consumer products. What connects these experiences is my interest in understanding how people experience a problem, then working with others to develop and refine a solution that can make a tangible difference.</p>
+<p>Since then, I've worked across enterprise software, civic technology and consumer products. The medium keeps changing, but the process is what I want to master: understanding how people experience a problem, then working with others on how to solve it.</p>
 </div>
 </div>
 </div>
