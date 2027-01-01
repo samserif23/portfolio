@@ -40,7 +40,10 @@ const intro = `<section class="home-wrap home-intro" aria-label="Introduction">
 <p class="home-hello type-eyebrow">Hello &amp; Bonjour</p>
 <h1 class="type-display-h3">I’m a senior product designer with a soft spot for complicated problems and a knack for making them simpler.</h1>
 <p class="home-sub">8+ years helping teams work out what matters to their users, then making it come together.</p>
-<div class="home-next"><a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a></div>
+<div class="home-next">
+<a class="home-email" href="mailto:hello@sam-serif.com">hello@sam-serif.com <span aria-hidden="true">→</span></a>
+<span class="home-availability">Open to full-time roles and contract work.</span>
+</div>
 </section>`;
 
 const work = `<section class="home-wrap home-work" id="work" tabindex="-1" aria-labelledby="work-title"><h2 id="work-title" class="home-section-title home-section-title--sans">Selected work</h2><ol class="home-timeline">${entries.map(entry).join('')}</ol></section>`;
