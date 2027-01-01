@@ -1,4 +1,5 @@
-/* Type and Image page. Header, footer and page colors come from ../home/home.css. */
+/* Type and Image shares the homepage header and footer layout. */
+:root{--paper:#FAF5EE;--ink:#2A2523;--muted:#6B6560;--rule:#D9D2C8;--home-link:#A84113}
 :root{--ix-radius-image:3px;--ix-radius-control:var(--radius-control)}
 .portfolio-nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
 .mobile-menu-links a[aria-current=page]{color:var(--home-link)}
