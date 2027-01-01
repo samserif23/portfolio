@@ -7,7 +7,7 @@
 .hero-gallery-bar{height:36px;display:flex;align-items:center;gap:7px;padding-inline:14px;background:#F4F2EE;border-bottom:1px solid #E2DED8}
 .hero-gallery-bar i{width:10px;height:10px;border-radius:50%;background:#D6D2CB}
 .hero-gallery img{display:block;width:100%;object-fit:cover}
-.hero-gallery-desktop>img{aspect-ratio:16/10;object-position:top}
+.hero-gallery-desktop>img{height:auto;aspect-ratio:16/10;object-position:top}
 .hero-gallery-phone{position:absolute;right:0;bottom:calc(-1 * var(--gallery-overhang));width:21%;max-width:290px;aspect-ratio:9/19.5;border:7px solid #1C1C1A;border-radius:38px;overflow:hidden;background:white;box-shadow:0 16px 48px rgba(60,40,20,.18)}
 .hero-gallery-phone>img{height:100%;object-position:top}
 .hero-gallery-detail,.hero-gallery-phones{display:none}
