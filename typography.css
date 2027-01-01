@@ -42,3 +42,14 @@ body{font-family:var(--type-body-font);font-size:var(--type-body-size);line-heig
 /* Small text on every page: labels 10px, image captions 12px, notes that explain an image 14px, body 16px. */
 main figcaption:not(.type-body){font-size:12px;line-height:18px}
 main p.type-caption{font-size:14px;line-height:21px}
+
+/* Shared tablet and phone sizes for the homepage and contact footer. */
+.about-lead p{font-size:32px;line-height:38px}
+@media(max-width:1024px){
+ .home-intro h1,.contact-footer h2{font-size:32px;line-height:38px;text-wrap:balance}
+ .about-lead p,.footer-invitation{font-size:28px;line-height:34px}
+}
+@media(max-width:600px){
+ .home-intro h1,.contact-footer h2{font-size:27px;line-height:33px}
+ .about-lead p,.footer-invitation{font-size:24px;line-height:30px}
+}
