@@ -51,5 +51,6 @@ main p.type-caption{font-size:14px;line-height:21px}
 }
 @media(max-width:600px){
  .home-intro h1,.contact-footer h2{font-size:27px;line-height:33px}
- .about-lead p,.footer-invitation{font-size:24px;line-height:30px}
+ .about-lead p{font-size:24px;line-height:30px}
+ .footer-invitation{font-size:18px;line-height:24px}
 }

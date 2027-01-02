@@ -112,7 +112,8 @@ html[data-case-study="home"] body{background:var(--paper);color:var(--ink)}
 @media(max-width:600px){
  .home-header{height:72px}
  .home-title{font-size:24px;line-height:28px}
- .home-availability{flex-basis:100%}
+ .home-intro .home-sub{font-size:16px;line-height:24px;text-wrap:balance}
+ .home-availability{order:-1;flex-basis:100%}
  .home-section-title{font-size:28px;line-height:34px}
  .home-org{flex-wrap:wrap;gap:4px 10px}
  /* Phones: the year sits above the entry, so text and screens get the full column. */

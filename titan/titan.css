@@ -1,14 +1,16 @@
 html[data-case-study="titan"] {
  --project-accent:#123F2D;--red:var(--project-accent);--cream:#FFFFFF;--paper:#FFFFFF;--subtle:#F5F5F5;--media:#EBEBEB;--ink:#111111;--muted:#5C5C5C;--rule:#9A9A9A;--dish-paper:#F5F5F5;--project-rule:#D4D4D4;
 }
+/* Match the homepage Titan tile while keeping the footer and body accents forest. */
+html[data-case-study="titan"][data-palette="marigold"] .hero{--red:#F2B33D;--cream:var(--ink)}
 html[data-case-study="titan"] .hero .site-header,
 html[data-case-study="titan"] .hero .project-label,
 html[data-case-study="titan"] .hero .site-header .wordmark{color:var(--cream)}
 html[data-case-study="titan"] .hero .site-header{background:var(--red)}
 html[data-case-study="titan"] .hero .site-header.over-content{background:var(--paper);color:var(--ink)}
 html[data-case-study="titan"] .hero .site-header.over-content .wordmark{color:var(--ink)}
-html[data-case-study="titan"] .hero .site-header.over-content.over-contact{background:var(--red);color:var(--cream)}
-html[data-case-study="titan"] .hero .site-header.over-contact .wordmark{color:var(--cream)}
+html[data-case-study="titan"] .hero .site-header.over-content.over-contact{background:var(--project-accent);color:var(--paper)}
+html[data-case-study="titan"] .hero .site-header.over-contact .wordmark{color:inherit}
 html[data-case-study="titan"] .thanks-section,html[data-case-study="titan"] .thanks-section .thanks-grid{background:var(--red);color:var(--cream)}
 html[data-case-study="titan"] .hero::before{filter:grayscale(1)}
 html[data-case-study="titan"] .hero.has-hero-gallery{padding-bottom:calc(48px + var(--gallery-overlap))}
@@ -180,18 +182,15 @@ html[data-case-study="titan"] .titan-figure-plain img{display:block;width:100%;h
 
 html[data-case-study="titan"] .dashboard-questions{margin:12px 0 0;padding-left:1.3em}
 html[data-case-study="titan"] #dashboard .titan-figure{max-width:680px}
-html[data-case-study="titan"] .dashboard-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:48px}
+html[data-case-study="titan"] .dashboard-comparison{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:48px}
 html[data-case-study="titan"] .dashboard-comparison article{display:flex;flex-direction:column;border-top:1px solid var(--project-rule);padding-top:24px}
 html[data-case-study="titan"] .dashboard-comparison h4{margin:0 0 12px;max-width:none}
-html[data-case-study="titan"] .dashboard-comparison p{margin:0 0 24px}
+html[data-case-study="titan"] .dashboard-comparison p{margin:0 0 24px;max-width:780px}
 html[data-case-study="titan"] .dashboard-comparison figure{margin-top:auto}
 html[data-case-study="titan"] .dashboard-needs{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;overflow-wrap:anywhere;margin-top:24px}
 html[data-case-study="titan"] .dashboard-needs caption{text-align:left;margin-bottom:12px}
 html[data-case-study="titan"] .dashboard-needs :is(th,td){vertical-align:top;text-align:left;border-bottom:1px solid var(--project-rule);padding:16px 0}
 html[data-case-study="titan"] .dashboard-needs :is(th,td):first-child{padding-right:20px}
-@media(max-width:1023.98px){
- html[data-case-study="titan"] .dashboard-comparison{grid-template-columns:minmax(0,1fr)}
-}
 
 html[data-case-study="titan"] .titan-full-size{display:block;cursor:zoom-in}
 html[data-case-study="titan"] .titan-full-size:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
