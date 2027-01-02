@@ -18,24 +18,45 @@ Open http://127.0.0.1:4173/.
 
 When you change a JavaScript or CSS file, update its `?v=` value everywhere it is loaded so browsers fetch the new version.
 
-## SEO and sharing at launch
+## Preparing sam-serif.com
 
-The root redirect and five portfolio pages have static descriptions, canonical URLs,
-Open Graph and large Twitter/X card metadata. The homepage also has Person structured
-data. All five sharing images live in `assets/share/` and are 1200 × 630 JPEGs.
+The planned address is `https://sam-serif.com/`. Keep the existing redirect from
+`/` to `/home/`, including query strings and fragments. About lives at
+`/home/#about`. The five canonical pages are `/home/`, `/tanooki/`, `/usdr/`,
+`/titan/` and `/type-and-image/`.
 
-Before public launch:
+The assembler writes local files only. Use a fresh output directory for each run.
+The default build used by CI keeps the GitHub Pages URLs, including the
+`/portfolio/` prefix, and the `noindex` tag on all six documents.
 
-- Confirm the final public hostname and base path. The metadata currently uses
-  `https://samserif23.github.io/portfolio/`. Update canonical URLs, Open Graph URLs,
-  sharing image URLs, Twitter/X image URLs, and the homepage Person URLs together
-  if the production address changes.
-- Keep `noindex` on all preview/staging deployments. Only remove it on the approved
-  public production deployment; `publish.py` currently enforces it for private builds.
-- Create the production sitemap (five canonical pages; About is a homepage section)
-  and robots.txt using the confirmed public URLs. Do not submit preview URLs for indexing.
-- Verify the deployed HTML, redirects, metadata, image responses and rendered content,
-  and test actual social previews before submitting the production sitemap.
+For local review, run these commands from the repository root with Python 3.9+.
+
+```sh
+python3 publish.py --target migration --output build/migration
+python3 -m http.server 4173 --bind 127.0.0.1 --directory build/migration
+```
+
+Open http://127.0.0.1:4173/ to check the site at the domain root. The migration
+build keeps `noindex` while preparing canonical URLs, Open Graph and Twitter/X
+metadata, homepage Person data, `sitemap.xml` and `robots.txt` for sam-serif.com.
+The crawler files are drafts for the future domain. Keep this build local.
+The sitemap excludes the root redirect and homepage fragments. The five share
+images are 1200 × 630 JPEGs.
+
+Run `python3 -m unittest discover -s tests` to verify build isolation and metadata.
+These checks use temporary directories and never deploy.
+
+### After launch approval
+
+- Use the explicit `--target production` option with a fresh `--output` outside
+  `public/` for the final domain build. Only that target removes `noindex`.
+  Keep all previews on the default target.
+- Confirm hosting, HTTPS and redirects for the apex domain, www and previous
+  URLs. Preserve email records when configuring the domain. Keep page paths,
+  query strings and fragments intact.
+- Verify the served HTML, social previews, share images, redirects, sitemap and
+  robots file on the final host. Check that no response header prevents indexing
+  before submitting the production sitemap.
 
 ## Performance regression before launch
 
