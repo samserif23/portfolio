@@ -1,5 +1,6 @@
 import {mountHeroGallery} from '../shared/hero-gallery.js?v=perf1';
 import {replaceGrantViewer} from './grant-viewer.js?v=perf1';
+import {initializeScrollLag} from '../shared/scroll-lag.js?v=1';
 import {initializeCarousel,initializeResponsiveViewers} from '../shared/responsive-viewers.js?v=tab-overflow1';
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 function viewer(id,label,items,{phones=false}={}){
@@ -22,6 +23,7 @@ function initializeScreenCarousels(){
   const track=viewer.querySelector('.responsive-track');
   const dots=viewer.querySelector('[data-dots]');
   initializeCarousel(track,{dots,counter:viewer.querySelector('[data-count]'),endAtLast:true});
+  if(viewer.matches('.phone-viewer'))initializeScrollLag(track);
   [...dots.children].forEach((button,i)=>{
    const title=track.children[i].querySelector('h3').textContent;
    button.setAttribute('aria-label',`Show ${title}`);

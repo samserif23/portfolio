@@ -28,6 +28,9 @@
 .carousel-dots{display:none}
 .phone-viewer .carousel-status{display:none}
 .phone-viewer .responsive-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+ .phone-viewer .has-scroll-lag{padding-bottom:var(--scroll-lag-max)}
+}
 .phone-viewer .responsive-track article{max-width:300px;margin-inline:auto}
 .phone-viewer .responsive-card-copy h3{font:inherit;font-size:var(--type-caption-size)}
 .network-mobile,.victory-bento,.mobile-outcomes{display:none}
