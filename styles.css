@@ -40,9 +40,12 @@
 @media(max-width:600px){.site-header nav{column-gap:12px;row-gap:0}.palette-toggle{padding-block:4px}}
 
 .hero,.contact-footer{position:relative;isolation:isolate}
-.hero::before,.contact-footer::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url('assets/hero-topography.svg?v=2');background-size:cover;background-position:center;opacity:0;--reveal-mask:radial-gradient(circle 200px at var(--cursor-x,-100px) var(--cursor-y,-100px),#000 0%,rgba(0,0,0,.7) 20%,rgba(0,0,0,.25) 55%,transparent 100%);-webkit-mask-image:var(--reveal-mask);mask-image:var(--reveal-mask)}
+.hero::before,.contact-footer::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center;opacity:0;--reveal-mask:radial-gradient(circle 200px at var(--cursor-x,-100px) var(--cursor-y,-100px),#000 0%,rgba(0,0,0,.7) 20%,rgba(0,0,0,.25) 55%,transparent 100%);-webkit-mask-image:var(--reveal-mask);mask-image:var(--reveal-mask)}
 
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero.pattern-revealed::before,.contact-footer.pattern-revealed::before{opacity:.6}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hero::before,.contact-footer::before{background-image:url('assets/hero-topography.svg?v=2');}
+ .hero.pattern-revealed::before,.contact-footer.pattern-revealed::before{opacity:.6}
+}
 
 /* Claude onboarding reference, implemented with shared typography and sections. */
 .flow-container{width:min(1312px,calc(100% - 64px));margin:auto}

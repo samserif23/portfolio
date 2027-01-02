@@ -1,5 +1,5 @@
 import {grantCaptions} from './grant-viewer.js?v=perf1';
-import {initializeUSDRResponsive} from './responsive.js?v=perf1';
+import {initializeUSDRResponsive} from './responsive.js?v=a11y1';
 import {GrantIterationViewer,initializeGrantIterationViewer,CaseStudyHero,AtAGlance,CaseStudySection,CaseStudyReflections,ContactFooter,initializePatternReveal,initializeCaseNavigation} from '../shared/case-study-blocks.js?v=launchqa2';
 import {ThanksSection,initializeThanksSection} from '../thanks-section.js?v=perf1';
 // USDR copy review. Remove the temporary color rules after approval.
@@ -149,7 +149,7 @@ const strategyItems=[
  ],principle:'Traction leads to action',description:'By making grant activity visible, we aimed to help coordinators spot opportunities for collaboration and rally support before deadlines passed.'}
 ];
 function strategyPanel(item,i){
- return `<article class="strategy-panel" id="research-panel-${i}" role="tabpanel" aria-labelledby="research-tab-${i}" tabindex="0" ${i?'inert':''}>
+ return `<div class="strategy-panel" id="research-panel-${i}" role="tabpanel" aria-labelledby="research-tab-${i}" tabindex="0" ${i?'inert':''}>
   <div class="strategy-row"><span>The barrier</span><p>${item.text}</p></div>
   <div class="strategy-row"><span>What we heard</span>
    <div class="strategy-quotes">${item.heard.map(({text,cite,isQuote})=>
@@ -159,7 +159,7 @@ function strategyPanel(item,i){
   <div class="strategy-row"><span>Design implication</span>
    <div class="strategy-principle"><h3>${item.principle}</h3><p>${item.description}</p></div>
   </div>
- </article>`;
+ </div>`;
 }
 function StrategySection(){return `<section id="barriers" class="strategy-shell flow-container"><div class="v3-editorial dish-opening"><h2 class="type-display-h2">Why finding a grant wasn’t enough</h2><div><p>Our team spoke with grant coordinators and applicants across the country to understand how organizations collaborated and what got in their way.</p>
 <p>I synthesized the team’s research into three barriers that made it harder for organizations to identify, assess, and connect with potential partners.</p></div></div></section><section class="strategy-shell strategy-insight-shell flow-container">
